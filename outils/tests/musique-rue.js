@@ -1,0 +1,4 @@
+module.exports = async (p, shot, ev) => { await p.mouse.click(5, 5);
+ await ev(async () => { const g = G.game; g.post.render = () => {}; G.audio.start(); const w = ms => new Promise(r => setTimeout(r, ms)); window.tourne = async (n, dt = .05) => { for (let i = 0; i < n; i++) { g.tick(dt); await w(dt*1000*.5); } }; window.manq = []; G.sons.manque = (i, t) => manq.push(i+' '+t); await tourne(10); G.UI.ingame = 1; G.UI.close(); await tourne(10); });
+ for (const [n, x, z] of [['marché', 120, 10], ['Yop', -560, -850], ['Plateau', 40, -735]]) console.log(await ev(async ([n, x, z]) => { const g = G.game; g.player.tp(x, z, 0); g.busy = 0; await tourne(+(420)); return n+' : '+JSON.stringify(G.sons.airRue())+' '+JSON.stringify(G.sons.etat()).slice(0, 260); }, [n, x, z]));
+ console.log('manque', await ev(() => window.manq.join(' / ')), 'FINI'); };

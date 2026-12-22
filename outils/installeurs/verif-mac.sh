@@ -1,0 +1,4 @@
+ICI=$(cd "$(dirname "$0")" && pwd); DEPOT=$(cd "$ICI/../.." && pwd); S=${BABI_TRAVAIL:-$DEPOT/travail}; INSTALLEURS=${INSTALLEURS:-$DEPOT/installeurs}; O=$S/outils/libdmg-hfsplus/b; n=$1; a=$2; D=$S/ver_$a; rm -rf $D; mkdir -p $D/x; cd $D
+$O/dmg/dmg extract $INSTALLEURS/$n v.img >/dev/null 2>&1; echo "$n : $(fsck.hfsplus -n -f v.img 2>&1 | grep -o 'appears to be OK' || echo MAUVAIS)"; $O/hfs/hfsplus v.img extractall / x >/dev/null 2>&1; rm v.img
+echo "$a différences avec l’original : $(diff -rq --no-dereference "x/Babi Libre.app" "$S/cons/mac-$a/vol/Babi Libre.app" | wc -l) ; $(python3 -I "$ICI/signatures.py" "x/Babi Libre.app") ; $(file -b "x/Babi Libre.app/Contents/MacOS/Babi Libre" | cut -c1-34)"
+(cd $S/outils && node node_modules/@electron/asar/bin/asar.* extract "$D/x/Babi Libre.app/Contents/Resources/app.asar" $D/asar) && diff -rq $D/asar $S/cons/app | wc -l; rm -rf $D

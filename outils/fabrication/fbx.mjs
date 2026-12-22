@@ -1,0 +1,13 @@
+import { fileURLToPath } from 'url'; const DEPOT = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, ''), TRAVAIL = process.env.BABI_TRAVAIL || DEPOT+'/travail';
+// node fbx.mjs in.fbx out  → out.json + out.bin (positions, normales, uv, os, poids, indices)
+import fs from 'fs'; const T = TRAVAIL+'/npm/package/';
+globalThis.self = globalThis; globalThis.window = globalThis; const im = () => ({ addEventListener() {}, removeEventListener() {}, style: {} }); globalThis.document = { createElementNS: im, createElement: im };
+const THREE = await import(T+'build/three.module.js'), { FBXLoader } = await import(T+'examples/jsm/loaders/FBXLoader.js');
+const [, , inp, out] = process.argv, b = fs.readFileSync(inp), g = new FBXLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset+b.length), ''); g.updateMatrixWorld(true);
+const J = { meshes: [], bones: [], scale: g.scale.x }, B = []; let off = 0; const put = a => { const o = off, q = Buffer.from(a.buffer, a.byteOffset, a.byteLength); B.push(q); off += q.length; return [o, a.length]; };
+const nm = [], ix = new Map(); g.traverse(o => { if (o.isBone) { ix.set(o, nm.length); nm.push(o); } }); J.bones = nm.map(o => ({ n: o.name, p: ix.has(o.parent) ? ix.get(o.parent) : -1, w: o.matrixWorld.toArray() }));
+g.traverse(o => { if (!o.isMesh) return; const G = o.geometry, m = { name: o.name, skinned: !!o.isSkinnedMesh, world: o.matrixWorld.toArray(), mats: [o.material].flat().map(q => ({ n: q.name, map: q.map?.name, nm: q.normalMap?.name, a: q.alphaMap?.name, op: q.opacity, tr: q.transparent })), groups: G.groups };
+  m.pos = put(new Float32Array(G.attributes.position.array)); if (G.attributes.normal) m.nor = put(new Float32Array(G.attributes.normal.array)); if (G.attributes.uv) m.uv = put(new Float32Array(G.attributes.uv.array)); if (G.index) m.idx = put(new Uint32Array(G.index.array));
+  if (o.isSkinnedMesh) { m.si = put(new Uint32Array(G.attributes.skinIndex.array)); m.sw = put(new Float32Array(G.attributes.skinWeight.array)); m.bones = o.skeleton.bones.map(q => q.name); m.inv = o.skeleton.boneInverses.map(q => q.toArray()); m.bind = o.bindMatrix.toArray(); }
+  if (G.morphAttributes.position) { m.rel = G.morphTargetsRelative; m.morphs = Object.keys(o.morphTargetDictionary || {}); m.mp = G.morphAttributes.position.map(q => put(new Float32Array(q.array))); } J.meshes.push(m); });
+fs.writeFileSync(out+'.json', JSON.stringify(J)); fs.writeFileSync(out+'.bin', Buffer.concat(B)); console.log(inp.split('/').pop(), J.meshes.map(m => `${m.name}:${m.pos[1]/3}v m=${m.mats.map(q => q.n+'|'+q.map).join('+')} morph=${m.morphs?.length||0}`).join(' ; '), 'os', J.bones.length);

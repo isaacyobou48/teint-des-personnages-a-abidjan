@@ -1,0 +1,60 @@
+/* Babi Libre — application Mac et Windows : une fenêtre qui affiche le jeu, sans connexion internet */
+const { app, BrowserWindow, Menu, protocol, session, ipcMain, screen } = require('electron');
+const fs = require('fs'), path = require('path');
+const JEU = path.join(__dirname, 'jeu'), ORIGINE = 'babi://jeu', MAC = process.platform === 'darwin';
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:";
+
+app.setName('Babi Libre');
+app.setAboutPanelOptions({ applicationName: 'Babi Libre', applicationVersion: app.getVersion(), credits: 'Un jeu conçu par Isaac Yobou', copyright: '© 2026 Isaac Yobou' });
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+app.commandLine.appendSwitch('force_high_performance_gpu');
+app.commandLine.appendSwitch('disable-component-update');
+app.commandLine.appendSwitch('disable-background-networking');
+protocol.registerSchemesAsPrivileged([{ scheme: 'babi', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+
+let win = null;
+const memo = () => path.join(app.getPath('userData'), 'fenetre.json');
+const lire = () => { try { return JSON.parse(fs.readFileSync(memo(), 'utf8')); } catch { return { plein: true }; } };
+const ecrire = () => { try { fs.writeFileSync(memo(), JSON.stringify({ plein: win.isFullScreen() })); } catch { /* sans gravité */ } };
+const basculer = () => { if (win) win.setFullScreen(!win.isFullScreen()); };
+
+const servir = async req => {
+  const u = new URL(req.url), f = path.normalize(path.join(JEU, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)));
+  if (u.host !== 'jeu' || !f.startsWith(JEU + path.sep)) return new Response('', { status: 403 });
+  try { return new Response(await fs.promises.readFile(f), { headers: { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'content-security-policy': CSP } }); }
+  catch { return new Response('', { status: 404 }); }
+};
+
+const ouvrir = () => {
+  const { width, height } = screen.getPrimaryDisplay().workAreaSize;
+  win = new BrowserWindow({
+    width: Math.min(1440, width), height: Math.min(900, height), minWidth: 800, minHeight: 500, title: 'Babi Libre', backgroundColor: '#120a22', show: false,
+    fullscreen: lire().plein, fullscreenable: true, autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: true, spellcheck: false, devTools: !app.isPackaged },
+  });
+  win.once('ready-to-show', () => { win.show(); win.focus(); });
+  win.on('enter-full-screen', ecrire); win.on('leave-full-screen', ecrire); win.on('closed', () => { win = null; });
+  const w = win.webContents;
+  w.setWindowOpenHandler(() => ({ action: 'deny' })); w.on('will-navigate', (e, u) => { if (!u.startsWith(ORIGINE)) e.preventDefault(); });
+  w.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && !i.isAutoRepeat && i.key === 'F11') { e.preventDefault(); basculer(); } });
+  win.loadURL(ORIGINE + '/index.html');
+};
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('window-all-closed', () => app.quit());
+  app.whenReady().then(() => {
+    protocol.handle('babi', servir); session.defaultSession.setSpellCheckerDictionaryDownloadURL('babi://jeu/aucun/'); session.defaultSession.setSpellCheckerEnabled(false); if (!MAC) session.defaultSession.setSpellCheckerLanguages([]);
+    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_, cb) => cb({ cancel: true }));
+    const ok = new Set(['pointerLock', 'fullscreen']);
+    session.defaultSession.setPermissionRequestHandler((_, p, cb) => cb(ok.has(p))); session.defaultSession.setPermissionCheckHandler((_, p) => ok.has(p));
+    Menu.setApplicationMenu(MAC ? Menu.buildFromTemplate([
+      { label: 'Babi Libre', submenu: [{ role: 'about', label: 'À propos de Babi Libre' }, { type: 'separator' }, { role: 'hide', label: 'Masquer Babi Libre' }, { type: 'separator' }, { role: 'quit', label: 'Quitter Babi Libre' }] },
+      { label: 'Présentation', submenu: [{ label: 'Plein écran', accelerator: 'Ctrl+Command+F', click: basculer }, { role: 'minimize', label: 'Placer dans le Dock' }] },
+    ]) : null);
+    ipcMain.on('quitter', () => app.quit()); ipcMain.on('plein', basculer);
+    ouvrir();
+  });
+}

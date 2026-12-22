@@ -1,1 +1,60 @@
 # teint-des-personnages-a-abidjan
+
+**BABI LIBRE — Abidjan, c’est notre terrain !**
+Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.0.0.
+
+Isaac revient à Abidjan : 7 chapitres, 27 missions, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
+
+## Ce que contient le dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 661 voix, musiques) |
+| `babi-libre-app/` | l’application Mac et Windows (Electron) et `construire.sh`, qui fabrique les installeurs |
+| `scenario-babi-libre.md` | le scénario complet (dévoile les fins) |
+| `outils/tests/` | le programme qui joue les missions et contrôle le jeu |
+| `outils/voix/` | les scripts qui fabriquent les voix, les ambiances et la musique |
+| `outils/images/` | les scripts des affiches, des portraits et de l’icône |
+| `outils/installeurs/` | les contrôles des installeurs Mac et Windows |
+| `outils/fabrication/` | les scripts qui ont servi pour les textures, les modèles et les animations, gardés pour mémoire |
+
+Les installeurs (`.dmg`, `.exe`) ne sont pas dans le dépôt : ils se refabriquent avec `construire.sh`, et GitHub refuse les fichiers de plus de 100 Mo.
+
+## Jouer depuis les sources
+
+```
+node outils/tests/serveur.mjs
+```
+
+puis ouvrir <http://localhost:8123/g/index.html> dans un navigateur récent.
+
+## Tester les missions
+
+Il faut Node et Playwright, et le serveur ci-dessus lancé.
+
+```
+outils/tests/suite.sh "01 02 03" 300 0
+```
+
+Le premier nombre est la durée maximale en secondes, le second le choix de réponse (0, 1 ou 2).
+
+## Fabriquer les installeurs
+
+```
+OUTILS=… ZIPS=… TMP=… babi-libre-app/construire.sh prep
+OUTILS=… ZIPS=… TMP=… babi-libre-app/construire.sh mac-arm64    # ou mac-x64, ou win
+```
+
+- `OUTILS` : dossier où `outils/installeurs/package.json` est installé, avec `rcodesign` et `libdmg-hfsplus` ;
+- `ZIPS` : archives officielles d’Electron 45.8.2 ;
+- `TMP` : dossier de travail. Pour Windows, il faut aussi NSIS et 7-Zip.
+
+Les applications ne sont pas enregistrées auprès d’Apple : au premier lancement, macOS demande une confirmation dans Réglages Système > Confidentialité et sécurité.
+
+## Outils et dossier de travail
+
+Les scripts de `outils/` écrivent dans `travail/` (ignoré par git), ou dans le dossier donné par la variable `BABI_TRAVAIL`. Les modèles de voix, les échantillons d’instruments et les textures d’origine se téléchargent à part.
+
+## Licences
+
+Les éléments libres utilisés (personnages, textures, moteur 3D, polices, sons) et leurs licences sont dans [`babi-libre/licences.txt`](babi-libre/licences.txt).

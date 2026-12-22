@@ -1,0 +1,15 @@
+# fabriqués ou téléchargés : jamais dans le dépôt
+/installeurs/
+/travail/
+node_modules/
+*.dmg
+*.exe
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+# secrets
+.env
+.env.*
+*.pem
+*.key

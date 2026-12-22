@@ -1,0 +1,16 @@
+BABI LIBRE — un jeu conçu par Isaac Yobou
+
+1. Faites glisser « Babi Libre » sur le dossier « Applications ».
+2. Ouvrez « Babi Libre » depuis Applications.
+
+La première fois, macOS affiche un avertissement, car le jeu n’est pas
+encore enregistré auprès d’Apple :
+  - fermez le message (ne mettez pas le jeu à la corbeille) ;
+  - ouvrez Réglages Système > Confidentialité et sécurité ;
+  - descendez jusqu’à « Babi Libre » et cliquez sur « Ouvrir quand même ».
+Ensuite, le jeu s’ouvre normalement.
+
+Le jeu fonctionne sans connexion internet. Plein écran : Ctrl + Cmd + F.
+
+Votre musique dans la voiture et à moto : Paramètres > Audio > Ma musique
+> Ajouter des chansons. Touche R en conduisant pour changer de station.
