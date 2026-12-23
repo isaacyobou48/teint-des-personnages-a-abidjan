@@ -15,7 +15,7 @@ Le jeu marche sans Internet. Seule exception : la station de radio « Mes clips 
 
 | Dossier | Contenu |
 |---|---|
-| `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 661 voix, musiques) |
+| `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 754 voix, musiques) |
 | `babi-libre/assets/sons/moi/` | absent du dépôt : voix enregistrées par de vraies personnes ; sans elles, le jeu prend la voix habituelle |
 | `babi-libre-app/` | l’application Mac et Windows (Electron) et `construire.sh`, qui fabrique les installeurs |
 | `scenario-babi-libre.md` | le scénario complet (dévoile les fins) |
