@@ -420,3 +420,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+======================================================================
+CONVERSATIONS LIBRES (application Mac et Windows)
+
+Moteur de parole local, placé à côté du jeu dans le dossier « parole » (textes complets dans son sous-dossier « licences ») :
+- Voix : Supertonic 3 (Supertone Inc.), code sous licence MIT, modèle sous licence OpenRAIL-M avec interdictions d’usage ; timbres mélangés pour Babi Libre, aucune voix de personne réelle copiée.
+- Micro : NVIDIA NeMo Canary 180M Flash, licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/deed.fr), converti en int8.
+- sherpa-onnx (k2-fsa), licence Apache 2.0 (texte plus haut) ; ONNX Runtime, Copyright (c) Microsoft Corporation, licence MIT (texte plus haut).
+Conversation en ligne facultative : @anthropic-ai/sdk, Copyright 2023 Anthropic, PBC, licence MIT (texte plus haut).

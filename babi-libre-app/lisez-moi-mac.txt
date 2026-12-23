@@ -13,5 +13,11 @@ Ensuite, le jeu s’ouvre normalement.
 Le jeu fonctionne sans connexion internet (sauf la station « Mes clips »,
 qui passe par YouTube). Plein écran : Ctrl + Cmd + F.
 
+Parler aux habitants : touche E pour aborder quelqu’un, T pour écrire,
+V pour parler au micro. La première fois, macOS demande l’accès au micro.
+Votre voix est comprise sur l’ordinateur, elle n’est envoyée nulle part.
+
+Commander un taxi : flèche haut (téléphone), puis Taxi.
+
 Votre musique dans la voiture et à moto : Paramètres > Audio > Ma musique
 > Ajouter des chansons (fichiers mp3 ou vidéos mp4). Touche R en conduisant pour changer de station.

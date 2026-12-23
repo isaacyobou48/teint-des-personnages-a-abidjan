@@ -1,7 +1,7 @@
 {
   "name": "babi-libre",
   "productName": "Babi Libre",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Babi Libre — Abidjan, c’est notre terrain !",
   "main": "main.js",
   "author": "Isaac Yobou",

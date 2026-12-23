@@ -1,0 +1,14 @@
+Babi Libre — moteur de parole (conversations libres, sans connexion)
+
+Voix : Supertonic 3, Supertone Inc. — https://huggingface.co/Supertone/supertonic-3
+  Code sous licence MIT, modèle sous licence OpenRAIL-M (textes dans ce dossier). La licence du modèle interdit certains usages
+  (tromper, nuire, imiter une personne sans son accord…) : ces interdictions s’appliquent aussi à toute personne qui utilise ou redistribue ce dossier.
+  Modifications : modèle converti en int8 pour sherpa-onnx ; 30 timbres obtenus en mélangeant ceux du modèle. Aucune voix d’une personne réelle n’a été copiée.
+
+Micro : NVIDIA NeMo Canary 180M Flash — https://huggingface.co/nvidia/canary-180m-flash
+  Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/deed.fr). © NVIDIA. Modification : converti en int8 pour sherpa-onnx.
+
+Moteur : sherpa-onnx — https://github.com/k2-fsa/sherpa-onnx — licence Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+Calcul : ONNX Runtime, Microsoft — https://github.com/microsoft/onnxruntime — licence MIT
+
+La voix du joueur est transcrite sur son ordinateur. Elle n’est ni enregistrée ni envoyée.
