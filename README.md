@@ -9,6 +9,8 @@ Depuis la version 2.1 : voyages dans six villes de l’intérieur (Yamoussoukro,
 
 Nouveau dans la version 2.2 : interface refaite d’après les maquettes d’Isaac Yobou, boutique Blanchon, 36 espèces d’animaux et leurs cris, le parc de la Comoé (éléphants, lions, hippopotames, crocodiles, chimpanzés… loin des villes), la route nationale, et cinq missions de plus : quatre dans le pays (« Sur la piste du nord », « Le convoi de Man », « Les quais de San-Pédro », « Safari photo ») et « Direction Plateau ».
 
+Nouveau dans la version 2.2.1 : la mission 6 ne se fige plus, et tous les personnages parlent avec des voix tirées de l’enregistrement d’Isaac Yobou (dans les installeurs seulement, pas dans ce dépôt public).
+
 Le jeu marche sans Internet et avec Internet. Une seule station de radio demande une connexion : « Mes clips », qui affiche le lecteur officiel YouTube avec les liens du joueur ; hors connexion, la radio du jeu prend le relais. Les chansons ajoutées par le joueur (mp3 ou mp4) restent sur son ordinateur.
 
 ## Ce que contient le dépôt
@@ -16,7 +18,7 @@ Le jeu marche sans Internet et avec Internet. Une seule station de radio demande
 | Dossier | Contenu |
 |---|---|
 | `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 754 voix, musiques) |
-| `babi-libre/assets/sons/moi/` | absent du dépôt : voix enregistrées par de vraies personnes ; sans elles, le jeu prend la voix habituelle |
+| `babi-libre/assets/sons/moi/` | absent du dépôt : l’enregistrement d’Isaac Yobou et les voix des personnages qui en sont tirées ; sans ce dossier, le jeu prend les voix de `assets/sons/v/` |
 | `babi-libre-app/` | l’application Mac et Windows (Electron) et `construire.sh`, qui fabrique les installeurs |
 | `scenario-babi-libre.md` | le scénario complet (dévoile les fins) |
 | `outils/tests/` | le programme qui joue les missions et contrôle le jeu |
@@ -44,6 +46,14 @@ outils/tests/suite.sh "01 02 03" 300 0
 ```
 
 Le premier nombre est la durée maximale en secondes, le second le choix de réponse (0, 1 ou 2).
+
+Pour jouer une mission comme un vrai joueur (à pied, au volant, avec la circulation et les dialogues) et relever la moindre erreur :
+
+```
+cd outils/tests && M=06 G=3 V=20 T=900 PAS=0.05 node jeu.cjs conduite.js 640x360
+```
+
+Pour vérifier la radio avec et sans connexion : `node jeu.cjs clips.js 1280x720`, puis la même commande avec `SANS=1` ou `REFUS=1`.
 
 Pour vérifier que chaque bouton de chaque page est visible et cliquable, à cinq tailles d’écran :
 

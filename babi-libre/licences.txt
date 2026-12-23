@@ -341,7 +341,8 @@ Apache License
 --------------------------------------------------------------------
 Voix, musiques et bruits (version 1.3)
 --------------------------------------------------------------------
-Voix : fabriquées par synthèse avec Kokoro-82M (hexgrad, licence Apache 2.0), puis retravaillées pour le jeu (timbres mélangés, accent, rythme). Aucune voix de personne réelle n'est imitée. Texte de la licence : https://www.apache.org/licenses/LICENSE-2.0
+Voix de la version 2.2.1 : la voix de tous les personnages vient d'un enregistrement d'Isaac Yobou, fourni pour ce jeu. Les répliques ont été dites par le modèle Chatterbox Multilingual (Resemble AI, licence MIT, Copyright (c) 2025 Resemble AI : https://github.com/resemble-ai/chatterbox), à partir de cet enregistrement, dont le timbre a été changé pour chaque personnage avec Praat (Paul Boersma et David Weenink). L'enregistrement a été nettoyé avec DeepFilterNet (Hendrik Schröter, licences MIT et Apache 2.0). Les voix portent une marque inaudible qui les signale comme voix de synthèse. Elles ne doivent pas être réutilisées hors du jeu sans l'accord d'Isaac Yobou.
+Voix des versions précédentes, encore utilisées si les nouvelles manquent : fabriquées par synthèse avec Kokoro-82M (hexgrad, licence Apache 2.0), puis retravaillées pour le jeu (timbres mélangés, accent, rythme). Aucune voix de personne réelle n'est imitée. Texte de la licence : https://www.apache.org/licenses/LICENSE-2.0
 Musiques : compositions originales écrites pour Babi Libre. Instruments : FluidR3 GM (Frank Wen, licence MIT) et percussions Versilian Community Sample Library (Versilian Studios, CC0 1.0).
 Bruits de rue : extraits du recueil ESC-50 (Karol J. Piczak), uniquement les prises placées par leurs auteurs sur Freesound sous CC0 1.0 (domaine public). Merci à :
   avion : UncleSigmund, blaukreuz, conleec, laribum, mffm, zolopher
@@ -368,6 +369,7 @@ Bruits de rue : extraits du recueil ESC-50 (Karol J. Piczak), uniquement les pri
   orage : chrscrwfrd18, daveincamas, kijjaz, raoul_slayer
 Cris des animaux sauvages et de la ferme (lion, éléphant, hippopotame, vache, âne, perroquet…, version 2.2) : fabriqués par calcul pour Babi Libre, sans enregistrement extérieur.
 Carte de la Côte d’Ivoire : dessinée pour le jeu à partir des contours de Natural Earth (domaine public).
+Vraies rues et vrais bâtiments (Blanchon, Bingerville, et les autres zones tirées d’une carte réelle) : © contributeurs OpenStreetMap, sous licence Open Database License (ODbL) 1.0 (https://www.openstreetmap.org/copyright, https://opendatacommons.org/licenses/odbl/1-0/) ; données réunies par Overture Maps Foundation (https://overturemaps.org). La base de données tirée de cette carte (fichiers js/carte-*.js) reste sous la même licence ODbL.
 Les chansons ajoutées par le joueur à « Ma musique » restent sur son ordinateur et ne sont pas distribuées avec le jeu.
 
 ======================================================================
@@ -385,3 +387,9 @@ Sous licence SIL Open Font License 1.1 (texte complet plus haut) :
 
 Sous licence Apache 2.0 (texte complet plus haut, police Permanent Marker) :
 - Luckiest Guy — Astigmatic (https://fonts.google.com/specimen/Luckiest+Guy)
+
+======================================================================
+IMAGE
+
+- Courbe de couleurs « AgX » : d’après le travail de Troy Sobotka et l’adaptation de three.js (licence MIT, texte plus haut).
+- Netteté : d’après AMD FidelityFX Super Resolution 1 (FSR 1), Copyright (c) 2021 Advanced Micro Devices, Inc., licence MIT.

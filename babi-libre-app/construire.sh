@@ -5,7 +5,8 @@ set -euo pipefail
 ICI=$(cd "$(dirname "$0")" && pwd); JEU=${JEU:-$ICI/../babi-libre}; SORTIE=${SORTIE:-$ICI/../installeurs}; EV=45.8.2; V=$(node -p "require('$ICI/package.json').version"); mkdir -p "$SORTIE" "$TMP"
 case $1 in
 prep)
-  cp "$ICI"/{exe,mac}.mjs "$OUTILS/"; rm -rf "$TMP/app"; mkdir -p "$TMP/app"; cp "$ICI"/{package.json,main.js,preload.js} "$TMP/app/"; cp -r "$JEU" "$TMP/app/jeu"; echo prêt ;;
+  cp "$ICI"/{exe,mac}.mjs "$OUTILS/"; rm -rf "$TMP/app"; mkdir -p "$TMP/app"; cp "$ICI"/{package.json,main.js,preload.js} "$TMP/app/"; cp -r "$JEU" "$TMP/app/jeu"
+  SO=$TMP/app/jeu/assets/sons; if [ -d "$SO/moi/v" ]; then for f in "$SO"/moi/v/*.mp3; do rm -f "$SO/v/$(basename "$f")"; done; echo "voix d’Isaac : $(ls "$SO/moi/v" | wc -l), voix du dépôt gardées : $(ls "$SO/v" | wc -l)"; fi; echo prêt ;;
 win)
   W=$TMP/win; rm -rf "$W"; mkdir -p "$W"; (cd "$W" && 7z x -y -bso0 "$ZIPS/electron-v$EV-win32-x64.zip"); rm "$W/resources/default_app.asar"
   (cd "$OUTILS" && node node_modules/@electron/asar/bin/asar.* pack "$TMP/app" "$W/resources/app.asar")

@@ -53,7 +53,7 @@ const VIE = [
 
 /* ================= boîte de réception ================= */
 const boite = () => { const s = g.sms || (g.sms = {}); s.f ||= {}; s.nl ||= {}; s.vu ||= {}; s.at ||= {}; return s; }, HR = { jour: [9, 8], soir: [18, 2], nuit: [21, 3] }; let mn = 0;
-const heure = () => { const [h, n] = HR[g.ambT || 'jour'] || HR.jour, m = Math.min(n*60-1, Math.floor((g.time || 0)/9+mn)); return `${h+(m/60|0)} h ${String(m%60).padStart(2, '0')}`; };
+const heure = () => { if (g.heureJ !== undefined && G.heureTexte) return G.heureTexte(); const [h, n] = HR[g.ambT || 'jour'] || HR.jour, m = Math.min(n*60-1, Math.floor((g.time || 0)/9+mn)); return `${h+(m/60|0)} h ${String(m%60).padStart(2, '0')}`; };
 const range = (qui, t, moi, o = {}) => { const s = boite(), f = s.f[qui] || (s.f[qui] = []); f.push([G.nom(typeof t === 'function' ? t() : t), moi ? 1 : 0, heure(), o.gps || 0]); if (f.length > 24) f.splice(0, f.length-24); s.der = [qui, ...(s.der || []).filter(q => q !== qui)].slice(0, 30); if (!moi) s.nl[qui] = (s.nl[qui] || 0)+1; s.at[qui] = o.r?.length ? o.r : 0; badge(); };
 const nonLus = TEL.nonLus = () => Object.values(boite().nl).reduce((a, b) => a+b, 0);
 /* ajoute un message à la file ; il arrive quand le joueur a les mains libres */
