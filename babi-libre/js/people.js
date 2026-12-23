@@ -31,6 +31,8 @@ class Anims {
     this.bones = meta.bones; this.par = meta.par; meta.bones.forEach((n, i) => B[n] = i);
     this.clips = meta.clips; this.q = new Int16Array(buf, 0, meta.frames * NB * 4); this.h = new Float32Array(buf, meta.hoff, meta.frames * 3);
     this.rest = meta.rest;
+    /* marche : la racine reste au-dessus de la position du personnage (les clips d’origine la portaient un mètre devant : on traversait les murs et les gens) */
+    for (const c of Object.values(this.clips)) if (c.loop) for (const k of [0, 2]) { let m = 0; for (let i = 0; i < c.n; i++) m += this.h[(c.o+i)*3+k]/c.n; for (let i = 0; i < c.n; i++) this.h[(c.o+i)*3+k] -= m; }
     for (const k in this.rest) this.rest[k] = Float32Array.from(this.rest[k]);
     this.upper = new Float32Array(NB);
     meta.bones.forEach((n, i) => { this.upper[i] = /thigh|calf|foot|ball|pelvis/.test(n) ? 0 : n === 'spine_01' ? .35 : n === 'spine_02' ? .75 : 1; });
@@ -172,7 +174,7 @@ const VRAIS = new Set(['isaac']);
 const MECHES = { isaac: 'c_isaac', dread: 'c_dread', junior: 'c_junior', fafro: 'c_fafro', fbun: 'c_fbun', flong: 'c_flong', f01: 'c_f01', fvoile: 'c_fvoile' };
 const GARS = ['m12', 'm18', 'mm1', 'mm6', 'mix1', 'dread', 'junior', 'cap17', 'jr'], FEMMES = ['f01', 'fafro', 'fbun', 'flong'], T3 = [TON.nuit, TON.cacao, TON.noix];
 const CAST = G.CAST = {
-  kevin: { s: 'm', h: 'isaac', b: 'isaac', x: ['k_casquette', 'x_cristal', 'x_foulard', 'x_poches'], t: [.415, .213, .088], k: 1.0, f: [1.0, .8] }, aicha: { s: 'f', h: 'aicha', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.noix, k: 1.0 },
+  kevin: { s: 'm', h: 'isaac', b: 'isaac', x: ['k_casquette', 'x_cristal', 'x_foulard', 'x_poches'], t: [.190, .112, .063], k: 1.0, f: [1.0, .8] }, aicha: { s: 'f', h: 'aicha', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.noix, k: 1.0 },
   abigael: { s: 'f', h: 'f01', b: 'tailleur', x: ['x_creoles'], t: TON.noix, k: 1.0 }, emmanuelle: { s: 'f', h: 'flong', b: 'ftee2', x: ['x_creoles'], t: TON.cacao, k: .98 },
   moussa: { pau: .24, s: 'm', h: 'cap17', b: 'chemise', t: TON.cacao }, junior: { s: 'm', h: 'jr', b: 'cuir', x: ['x_or', 'x_lunettes'], t: TON.cacao }, dago: { s: 'm', h: 'dago', b: 'boubou', x: ['k_chapeau'], t: TON.nuit, k: .98, poil: [.74, .72, .69] },
   bigsam: { s: 'm', h: 'sam', b: 'costume', t: TON.nuit, k: 1.08 }, zadi: { s: 'f', h: 'f01', b: 'tailleur', t: TON.cacao }, capi: { s: 'm', h: 'mm1', b: 'bureau', x: ['k_capitaine'], t: TON.nuit }, buzz: { s: 'm', h: 'dread', b: 'veste', t: TON.noix }, yacou: { s: 'm', h: 'mix1', b: 'foot', t: TON.cacao, k: .97 },
@@ -229,12 +231,17 @@ gN = texture2D(normalMap, vNormalMapUv);
  if (vSlot > 8.5) { // œil : iris, pupille, blanc, ombre des paupières
   vec2 e = vMapUv*2.-1.; float r = length(e), a = atan(e.y, e.x); float st = .5+.5*sin(a*37.+sin(a*11.)*2.5+r*30.); vec3 ir = mix(vec3(.018, .007, .004), vec3(.070, .028, .012), smoothstep(.09, .19, r)*(.45+.55*st)); ir *= 1.-.85*smoothstep(.175, .215, r);
   vec3 sc = vec3(.34, .30, .27)*(1.-.35*smoothstep(.22, .55, r)); sc = mix(sc, vec3(.26, .13, .10), smoothstep(.34, .72, r)*.6); vec3 c = mix(ir, sc, smoothstep(.200, .232, r)); c *= smoothstep(.066, .088, r); c *= 1.-.62*smoothstep(.02, -.34, e.y); c *= 1.-.25*smoothstep(.12, .4, e.y); tc = vec4(c, 1.); gEye = 1.; gRough = .07;
- } else if (vSlot > 6.5) { gRough = .35;
+ } else if (vSlot > 6.5) { gRough = .42; gBou = 1.;
   #ifdef VRAI
-  gBou = 1.; tc.rgb *= .62; gRough = .42;
+  tc.rgb *= .62;
+  #else
+  tc.rgb = pow(tc.rgb, vec3(.86))*vec3(1.12, .92, .84); // dents claires, gencives chaudes : le bleu du ciel n’entre pas dans la bouche
   #endif
  }
  else if (vSlot > 2.5) { tc.rgb *= vTint; gRough = .85; }
+ #ifndef FAR
+ else if (!gl_FrontFacing) { /* l’envers du visage, vu par la bouche ouverte : chair sombre */ tc = vec4(.060, .016, .013, 1.); gRough = .6; }
+ #endif
 
  #ifdef VRAI
  else { gSkin = 1.; tc.rgb *= vTon; float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(vec3(ly), tc.rgb, .78)*.95; tc.rgb *= 1.-vAge*.10*smoothstep(.45, .8, vno(vMapUv*vec2(9., 70.)+vEt.w*37.)); gRough = mix(.66, .30, gN.b); float mo = max(vEt.x*.9, vEt.y); gRough = mix(gRough, .24, mo*.62); if (mo > .05) { gouttes(vMapUv*vec2(150., 112.), mo*.55); gouttes(vMapUv*vec2(251., 190.)+4.3, mo*.7); gRough = mix(gRough, .06, gGou); tc.rgb *= 1.-.10*mo; } }
@@ -242,7 +249,7 @@ gN = texture2D(normalMap, vNormalMapUv);
  else { gSkin = 1.; float l = dot(tc.rgb, vec3(.3, .6, .1)); float poil = 1.-smoothstep(.06, .20, l); tc.rgb *= vTon; { float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(vec3(ly), tc.rgb, .70)*.95; } gSkin = 1.-poil; peau(tc.rgb, gSkin, vMapUv); gRough = mix(mix(.64, .40, gN.b), .85, poil); { float mo = max(vEt.x*.9, vEt.y); gRough = mix(gRough, .27, mo*.62*gSkin); if (mo > .05) { gouttes(vMapUv*vec2(74., 82.), mo*.55); gouttes(vMapUv*vec2(121., 131.)+4.3, mo*.7); gGou *= gSkin; gRough = mix(gRough, .06, gGou); tc.rgb *= 1.-.10*mo; } } }
  #endif
 #elif defined(FUR)
- { float h = fract(vSlot), l = dot(tc.rgb, vec3(.3, .6, .1)), dens = max(1.-smoothstep(.07, .17, l), (1.-smoothstep(.16, .42, (tc.r-tc.b)/max(tc.r, .01)))*step(.3, vTint.r)); float f = texture2D(uFur, vMapUv*vec2(11., 12.)).r, cov = smoothstep(0., .16, f*dens-h*.92-.05); if (cov < .06) discard; tc = vec4(vTint*(.18+1.1*h)*(.6+.8*f), cov); gRough = .8; }
+ { float h = fract(vSlot), l = dot(tc.rgb, vec3(.3, .6, .1)), dens = max(1.-smoothstep(.07, .17, l), (1.-smoothstep(.16, .42, (tc.r-tc.b)/max(tc.r, .01)))*step(.3, vTint.r)); float f = texture2D(uFur, vMapUv*vec2(11., 12.)).r, gris = step(.3, vTint.r), cov = smoothstep(0., .16, f*dens*mix(1., .70, gris)-h*.92-.05); if (cov < .06) discard; tc = vec4(vTint*(mix(.18, .26, gris)+1.1*h)*(.6+.8*f)*mix(1., mix(.75, 1.15, h21(floor(vMapUv*vec2(420., 210.)))), gris), cov); gRough = .8; }
 #elif defined(CARD)
  { float al = tc.a;
  #ifdef VRAI
@@ -359,7 +366,7 @@ class Crowd {
   /* une partie du corps n'est préparée qu'à son premier emploi */
   part(n) {
     if (this.parts[n]) return this.parts[n]; const A = this.A, [n0, sous] = n.split('~'), d = A.gens.parts[n0]; if (!d) { console.warn('partie', n); return this.parts[n] = { lods: [], all: [] }; } const kind = n[0] === 'h' ? 'HEAD' : n[0] === 'c' ? 'CARD' : 'BODY', T = this.parts[n] = { lods: [], kind };
-    const tx = sous ? this.part(n0).tx : A.tex(n0+'_c', true), nx = sous ? this.part(n0).nx : d.t[1] ? A.tex(n0+'_n', false) : null, mk = D => { const m = (G.lit || (x => x))(patch(new THREE.MeshStandardMaterial({ map: tx, normalMap: nx, roughness: .86, metalness: 0, side: kind === 'CARD' || DOUBLE.test(n) ? 2 : 0 }), D, this.u)); if (D.includes('FUR') || D.includes('CARD')) m.alphaToCoverage = true; if (D.includes('CRISTAL')) m.transparent = true; m.envMapIntensity = this.mats[0]?.envMapIntensity ?? 1; this.mats.push(m); return m; };
+    const tx = sous ? this.part(n0).tx : A.tex(n0+'_c', true), nx = sous ? this.part(n0).nx : d.t[1] ? A.tex(n0+'_n', false) : null, mk = D => { const m = (G.lit || (x => x))(patch(new THREE.MeshStandardMaterial({ map: tx, normalMap: nx, roughness: .86, metalness: 0, side: kind === 'CARD' || DOUBLE.test(n) || kind === 'HEAD' && !D.includes('FUR') && !D.includes('FAR') ? 2 : 0 }), D, this.u)); if (D.includes('FUR') || D.includes('CARD')) m.alphaToCoverage = true; if (D.includes('CRISTAL')) m.transparent = true; m.envMapIntensity = this.mats[0]?.envMapIntensity ?? 1; this.mats.push(m); return m; };
     const base = [kind, ...(d.vrai ? ['VRAI'] : []), ...(nx ? ['NMAP'] : []), ...(d.wax ? ['WAX'] : []), ...(d.print ? ['PRINT'] : []), ...(/^x_(chaine|or|creoles)$/.test(n) ? ['METAL'] : /^x_(lunettes|soleil)$/.test(n) ? ['LISSE'] : n === 'x_cristal' ? ['CRISTAL'] : LUSTRE.test(n) ? ['LUSTRE'] : [])], m0 = mk([...base, ...(kind === 'HEAD' || d.vrai ? ['MORPH'] : [])]), m2 = mk([...base.filter(x => x !== 'NMAP' || kind === 'BODY'), 'FAR']);
     const dep = far => { const k = kind === 'CARD' ? n+far : 'x'+far; return this.deps[k] = this.deps[k] || patch(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, ...(kind === 'CARD' ? { map: tx, side: 2 } : {}) }), [...(kind === 'CARD' ? ['CARD'] : []), ...(d.vrai && kind === 'CARD' && !far ? ['MORPH'] : []), ...(far ? ['FAR'] : [])], this.u); };
     const mesh = (o, mat, far, mo, ombre = true) => { const [g, row] = geo(o, mo), m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.castShadow = ombre; m.receiveShadow = true; m.customDepthMaterial = dep(far); m.visible = false; this.scene.add(m); return { m, row, n: 0 }; };
@@ -383,7 +390,7 @@ class Crowd {
       const dist = p.dist; this.sp.center.set(p.pos.x, p.pos.y + .9, p.pos.z); const near = dist < 22;
       p.visible = dist < this.maxDist && row < MAXP && !(dist < 2.2 && this.pres > 0 && !p.moi && (p.pos.x-cp.x)**2+(p.pos.z-cp.z)**2 < this.pres*this.pres) && (near || this.fr.intersectsSphere(this.sp)); if (!p.visible) continue;
       if (dist < 25 || p.ik && dist < 38 || (this.frame + p.stagger) % (dist < 45 ? 2 : 4) === 0 || !p.posed) { p.pose(); p.posed = true; }
-      const de = dist/zo, k = de < this.lodDist ? 0 : de < this.lod2 ? 1 : 2, X = p.parts; p.lod = k; if (!k) this.n0++; else if (k === 1) this.n1++; for (const n of X.l) { const T = this.parts[n] || this.part(n), l = T.lods[k]; if (!l) continue; l.row.array[l.n++] = row; if (!k) { if (T.fur && !X.chapeau) T.fur.row.array[T.fur.n++] = row; if (T.barbe) T.barbe.row.array[T.barbe.n++] = row; } }
+      const de = dist/zo, k = de < this.lodDist ? 0 : de < this.lod2 ? 1 : 2, X = p.parts; p.lod = k; if (!k) this.n0++; else if (k === 1) this.n1++; for (const n of X.l) { if (p.sansTete && n[0] !== 'b') continue; const T = this.parts[n] || this.part(n), l = T.lods[k]; if (!l) continue; l.row.array[l.n++] = row; if (!k) { if (T.fur && !X.chapeau) T.fur.row.array[T.fur.n++] = row; if (T.barbe) T.barbe.row.array[T.barbe.n++] = row; } }
       // matrices de peau déjà placées dans le monde
       const c = Math.cos(p.yaw), s = Math.sin(p.yaw), S = p.scale, Q = p.Q, P = p.P, R = p.rest, fo = p.A; let o = row * W * 4;
       const cl = Math.cos(p.lean), sl = Math.sin(p.lean), cx = Math.cos(p.pitch), sx = Math.sin(p.pitch);
