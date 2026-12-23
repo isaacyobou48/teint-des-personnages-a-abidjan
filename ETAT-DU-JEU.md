@@ -30,6 +30,7 @@
 - Le jeu n'a jamais été essayé sur un vrai Mac ni sur un vrai PC Windows : les contrôles se font sur Linux, avec l'image calculée par le processeur. La fluidité sur un MacBook Pro 2017 reste à mesurer.
 - L'image n'atteint pas le niveau d'un jeu à gros budget. Le moteur (three.js) a été gardé parce qu'Unreal Engine 5 ne tourne pas correctement sur un MacBook Pro 2017 Intel.
 - Certains personnages secondaires ont encore un raccord visible au cou ou des cheveux trop lisses.
+- Le micro comprend bien le français courant, mais se trompe parfois sur les noms de quartiers (Adjamé, Port-Bouët) et sur le nouchi.
 - La conversation en ligne n'a été essayée qu'avec un serveur d'imitation, jamais avec une vraie clé.
 - Les applications ne sont pas signées auprès d'Apple ni de Microsoft : un avertissement s'affiche au premier lancement.
 
