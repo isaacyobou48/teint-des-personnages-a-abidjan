@@ -45,6 +45,12 @@ outils/tests/suite.sh "01 02 03" 300 0
 
 Le premier nombre est la durée maximale en secondes, le second le choix de réponse (0, 1 ou 2).
 
+Pour vérifier que chaque bouton de chaque page est visible et cliquable, à cinq tailles d’écran :
+
+```
+cd outils/tests && node jeu.cjs boutons.js 1280x720
+```
+
 ## Fabriquer les installeurs
 
 ```
