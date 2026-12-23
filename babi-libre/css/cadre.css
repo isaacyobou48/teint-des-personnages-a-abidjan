@@ -104,3 +104,16 @@
 @keyframes tirage{from{transform:translate(-56%,-40%) rotate(3deg) scale(.9);opacity:0}}
 body.vise #hud,body.vise #consigne,body.vise #sous{visibility:hidden!important}
 body.calme #viseur .fl.on{animation-duration:.2s;opacity:0}
+
+/* conversation libre */
+#cause{position:fixed;left:50%;bottom:4.2%;transform:translateX(-50%);width:min(74rem,57vw);background:linear-gradient(180deg,rgba(10,8,16,.62),rgba(10,8,16,.86));border-radius:1rem;padding:1.1rem 1.5rem 1rem;z-index:5;color:#fff;font:500 1.7rem/1.32 BC,Arial;box-shadow:0 .8rem 3rem rgba(0,0,0,.35)}#cause[hidden]{display:none}#cause.on{animation:cause .28s ease-out}@keyframes cause{from{opacity:0;transform:translate(-50%,1.4rem)}}
+#cause header{display:flex;align-items:baseline;gap:.9rem;margin-bottom:.35rem}#cause header b{font:700 1.9rem/1.1 BC;color:var(--or)}#cause header small{font-size:1.3rem;color:#cfc8d8}#cause header i{margin-left:auto;font:600 1.3rem/1 BC;color:#bdb5c9}#cause header i.ecoute{color:#7be08a}#cause header i.parle{color:#ffd27a}
+#cause .moi{color:#b9d8ff;font-size:1.5rem}#cause .moi:empty,#cause .lui:empty{display:none}#cause .moi::before{content:"Toi : ";opacity:.75}#cause .lui{font-size:1.95rem;margin-top:.15rem;text-wrap:pretty}
+#cause ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0 .2rem;padding:0}#cause ol[hidden],#cause.ecrit ol,#cause.mic ol{display:none}#cause ol button{width:100%;text-align:left;background:rgba(255,255,255,.09);border:.12rem solid transparent;border-radius:.55rem;padding:.55rem .8rem;color:#fff;font:500 1.5rem/1.2 BC;cursor:pointer}#cause ol button:hover,#cause ol button:focus-visible,#cause.pad ol .sel button{border-color:var(--or);background:rgba(255,179,26,.16);outline:0}
+#cause kbd{display:inline-block;min-width:2.1rem;text-align:center;background:rgba(255,255,255,.16);border-radius:.35rem;padding:.18rem .5rem;margin-right:.55rem;font:700 1.2rem/1.2 BC;color:#fff}
+#cause form{display:none;gap:.7rem;margin-top:.8rem}#cause.ecrit form{display:flex}#cause input{flex:1;background:rgba(255,255,255,.95);color:#15101f;border:0;border-radius:.55rem;padding:.75rem 1rem;font:500 1.7rem/1.2 BC,Arial;text-transform:none}#cause input:focus{outline:.2rem solid var(--or)}#cause form button{background:var(--or);color:#1a1206;border:0;border-radius:.55rem;padding:0 1.4rem;font:700 1.5rem/1 BC;cursor:pointer}
+#cause .vu{display:none;margin-top:.8rem}#cause.mic .vu{display:block}#cause .vu s{display:block;height:.7rem;border-radius:.4rem;background:rgba(255,255,255,.14);overflow:hidden}#cause .vu b{display:block;height:100%;width:2%;background:#59d06d;transition:width .07s}
+#cause footer{display:flex;gap:1.6rem;margin-top:.8rem;opacity:.86}#cause footer button{background:none;border:0;color:#e6e0ee;font:600 1.3rem/1 BC;cursor:pointer;padding:.2rem 0}#cause footer button[hidden]{display:none}#cause footer button:hover{color:var(--or)}
+#fondu{position:fixed;inset:0;background:#07050c;opacity:0;pointer-events:none;transition:opacity .6s;z-index:6;display:grid;place-items:center;color:#fff;font:600 2.2rem/1.4 BC}#fondu.on{opacity:1}
+.etat{font:600 1.5rem/1 BC;color:var(--dim)}.etat.ok{color:#59d06d}.telp .qui .ap{margin-left:auto;background:#2aa84a;color:#fff;border-radius:2rem;padding:.5rem 1.1rem;font:700 1.3rem/1 BC}
+body.vise #cause{visibility:hidden!important}

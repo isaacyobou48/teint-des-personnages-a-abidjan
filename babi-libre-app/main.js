@@ -1,6 +1,6 @@
-/* Babi Libre — application Mac et Windows : une fenêtre qui affiche le jeu, sans connexion internet, sauf le lecteur YouTube si le joueur choisit la station « Mes clips » */
+/* Babi Libre — application Mac et Windows : une fenêtre qui affiche le jeu, sans connexion internet, sauf si le joueur choisit la station « Mes clips » (lecteur YouTube) ou met sa clé pour les conversations en ligne (ia.js) */
 const { app, BrowserWindow, Menu, protocol, session, ipcMain, screen, shell } = require('electron');
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), parole = require('./parole'), ia = require('./ia');
 const JEU = path.join(__dirname, 'jeu'), ORIGINE = 'babi://jeu', MAC = process.platform === 'darwin';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:; frame-src https://www.youtube-nocookie.com";
@@ -53,7 +53,10 @@ else {
     /* YouTube demande qu’une application de bureau se présente par son identifiant */
     session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://www.youtube-nocookie.com/embed/*'] }, (d, cb) => cb({ requestHeaders: { ...d.requestHeaders, Referer: 'https://ci.babilibre.jeu/' } }));
     const ok = new Set(['pointerLock', 'fullscreen']);
-    session.defaultSession.setPermissionRequestHandler((_, p, cb) => cb(ok.has(p))); session.defaultSession.setPermissionCheckHandler((_, p) => ok.has(p));
+    /* le micro ne s’ouvre que pour la page du jeu, et seulement le son */
+    const jeu = u => String(u || '').startsWith(ORIGINE), son = d => d.mediaTypes ? d.mediaTypes.length > 0 && d.mediaTypes.every(t => t === 'audio') : d.mediaType === 'audio';
+    session.defaultSession.setPermissionRequestHandler((_, p, cb, d) => cb(ok.has(p) || p === 'media' && jeu(d.requestingUrl) && son(d))); session.defaultSession.setPermissionCheckHandler((_, p, o, d) => ok.has(p) || p === 'media' && jeu(o) && son(d));
+    const permis = e => jeu(e.senderFrame?.url); parole.branche(permis); ia.branche(permis);
     Menu.setApplicationMenu(MAC ? Menu.buildFromTemplate([
       { label: 'Babi Libre', submenu: [{ role: 'about', label: 'À propos de Babi Libre' }, { type: 'separator' }, { role: 'hide', label: 'Masquer Babi Libre' }, { type: 'separator' }, { role: 'quit', label: 'Quitter Babi Libre' }] },
       { label: 'Présentation', submenu: [{ label: 'Plein écran', accelerator: 'Ctrl+Command+F', click: basculer }, { role: 'minimize', label: 'Placer dans le Dock' }] },
