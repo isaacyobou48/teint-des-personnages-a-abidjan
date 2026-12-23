@@ -1,4 +1,4 @@
-"""Enseignes de marques inventées dans l’atlas assets/signs.webp : python3 enseignes.py <dossier des polices> (Poppins.ttf, Lobster.ttf, licences OFL)"""
+"""Enseignes de marques inventées dans l’atlas assets/signs.webp : python3 enseignes.py <dossier des polices> [noms] (Poppins.ttf, Lobster.ttf, licences OFL)"""
 import json, sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -48,6 +48,11 @@ def course(d, w, h):
     d.rectangle((0, 0, w, h), fill='#0c8f5a'); ecrit(d, (w*.05, h*.14, w*.95, h*.86), 'BABI COURSE', bl, w=800)
 def pastille(d, w, h):
     d.ellipse((w*.02, h*.03, w*.98, h*.97), fill='#12324f'); d.ellipse((w*.075, h*.11, w*.925, h*.89), fill='#f3bf12'); ecrit(d, (w*.17, h*.30, w*.83, h*.70), 'KPATA', '#12324f', w=800)
+def porte(d, w, h):
+    d.rectangle((0, 0, w, h), fill='#0c8f5a'); d.rectangle((0, h*.80, w, h), fill='#f3bf12'); ecrit(d, (w*.05, h*.10, w*.95, h*.52), 'BABI COURSE', bl, w=800); ecrit(d, (w*.10, h*.55, w*.90, h*.75), 'Commandez, on arrive', '#d7f5e6', w=600)
+SEUL = sys.argv[2:]; pose0 = pose
+def pose(n, f, k=.10):
+    if not SEUL or n in SEUL: pose0(n, f, k)
 for n, f in dict(vdot=pastille, moov=telco, moov2=telco2, orange=soleil, mtn=kpata, wave=vite, omoney=smoney, coca=bissap, total=energie, totem=totem).items(): pose(n, f)
-pose('yangot', course, .02); pose('yango', lambda d, w, h: d.rectangle((0, 0, w, h), fill='#0c8f5a'), .02)
+pose('yangot', course, .02); pose('yango', porte, .02)
 im.convert(MO).save(R+'/signs.webp', quality=92, method=6, exact=True)
