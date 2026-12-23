@@ -2,7 +2,7 @@
 const { app, BrowserWindow, Menu, protocol, session, ipcMain, screen, shell } = require('electron');
 const fs = require('fs'), path = require('path');
 const JEU = path.join(__dirname, 'jeu'), ORIGINE = 'babi://jeu', MAC = process.platform === 'darwin';
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:; frame-src https://www.youtube-nocookie.com";
 /* seuls serveurs joignables, et seulement depuis le cadre du lecteur : la page du jeu, elle, n’a aucun droit de connexion (CSP) */
 const YT = /(^|\.)(youtube-nocookie\.com|youtube\.com|ytimg\.com|googlevideo\.com|ggpht\.com|gstatic\.com|googleapis\.com|google\.com|doubleclick\.net)$/, hote = u => { try { return new URL(u); } catch { return { protocol: '', hostname: '' }; } }, permis = u => { const h = hote(u); return h.protocol === 'https:' && YT.test(h.hostname); };

@@ -70,7 +70,7 @@ PG.tel = id => { const s = boite(), cad = (h, c) => `<section class="pg telp"><d
 const bas = () => { const m = $('.telp main'); if (m) m.scrollTop = 1e5; };
 Object.assign(U.cmd, { telfil(i) { U.open('tel', i); bas(); }, telliste() { U.open('tel', null, true); }, telgps(x, z) { g.wp = [+x, +z]; const f = Object.values(boite().f).flat().find(q => q[3] && q[3][0] == x && q[3][1] == z); g.wpn = f?.[3][2] || 'Rendez-vous'; U.close(); U.toast('GPS : '+g.wpn, 'or'); }, telrep(id, i) { const s = boite(), q = s.at[id]?.[i]; if (!q) return; range(id, q[0], 1); mn += 1; if (q[1]) { range(id, q[1], 0); s.nl[id] = 0; } s.at[id] = 0; badge(); G.sfx.sms?.(1); g.save(); U.open('tel', id, true); bas(); } });
 /* l’accès depuis le menu pause */
-{ const p0 = PG.pause; PG.pause = o => p0(o).replace('<button data-a="va:missions">Missions</button>', `<button data-a="va:tel">Téléphone${nonLus() ? ` <i class="nb">${nonLus()}</i>` : ''}</button><button data-a="va:missions">Missions</button>`); }
+{ const p0 = PG.pause; PG.pause = o => p0(o).replace('<button data-a="va:missions">', `<button data-a="va:tel">${U.ik('tel')}Téléphone${nonLus() ? ` <i class="nb">${nonLus()}</i>` : ''}</button><button data-a="va:missions">`); }
 
 /* ================= qui écrit, et quand ================= */
 let tv = 40, calme = 0, wmax = 0, wt = 0, na = null; const lieu = m => m.p ? [Math.round(m.p[0]), Math.round(m.p[1]), `${m.t}`] : 0;
