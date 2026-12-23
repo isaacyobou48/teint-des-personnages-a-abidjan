@@ -1,5 +1,6 @@
 /* Babi Libre — véhicules : carrosseries procédurales, flotte instanciée, conduite */
 (() => {
+const PLQ = ['pbl', 'aa0', 'pl0', 'aa1', 'pl3']; let nq = 0; // plaques ABJ
 const G = window.G, T = THREE, L = G.L, GB = G.GB, V3 = T.Vector3, hex = G.hex;
 const lerp = (a, b, t) => a+(b-a)*t, cl = (x, a, b) => Math.max(a, Math.min(b, x)), sm = t => { t = cl(t, 0, 1); return t*t*(3-2*t); };
 const curve = P => x => { const n = P.length; if ((P[0][0] < P[n-1][0]) ? x <= P[0][0] : x >= P[0][0]) return P[0][1]; for (let i = 1; i < n; i++) { const a = P[i-1], b = P[i]; if ((x-a[0])*(x-b[0]) <= 0) return lerp(a[1], b[1], a[2] ? sm((x-a[0])/(b[0]-a[0])) : (x-a[0])/(b[0]-a[0])); } return P[n-1][1]; };
@@ -49,7 +50,7 @@ const car = o => {
   // face arrière
   const tl = o.tl || [.52, .60, .80]; for (const s of [1, -1]) { M.gloss(g); re(s*(tl[0]-.02), s, tl[1]-.02, tl[2]+.02, .004); si(s, .955, 1, tl[1]-.02, tl[2]+.02, .004); M.tail(g); re(s*tl[0], s*.985, tl[1], tl[2], .009); si(s, .965, .998, tl[1], tl[2], .009); M.head(g); re(s*(tl[0]+.06), s*(tl[0]+.16), tl[1]+.02, tl[1]+.055, .013, 2, 1); M.chrome(g); if (!o.van) { re(s*.55, s*.72, .06, .13, .012, 3); } }
   if (tl[3]) { M.tail(g); re(-tl[0], tl[0], (tl[1]+tl[2])/2-.018, (tl[1]+tl[2])/2+.018, .009, 8, 1); } M.dark(g); re(-.80, .80, .0, .20, .006, 8); { const p = F(1, 0, (tl[1]+tl[2])/2-.02); M.chrome(g); g.push(p[0], p[1]+.10, p[2]-.012, Math.PI, 1, Math.PI/2); g.cyl(0, 0, 0, .05, .05, .012, 12); g.pop(); }
-  const pf = F(0, 0, .30), pr = F(1, 0, o.pv ?? .42), sg = o.plate || 'pbl'; const sw = o.plate ? .52 : .46; g.sign(sg, 0, pf[1]-(o.pch ? .03 : 0), pf[2]+(o.pch ? .07 : .03), sw, .12, { ao: .95 }); g.sign(sg, 0, pr[1], pr[2]-.028, sw, .12, { yaw: Math.PI, ao: .95 }); M.dark(g); g.box(-.24, pr[1]-.065, pr[2]-.022, .24, pr[1]+.065, pr[2]+.05);
+  const pf = F(0, 0, .30), pr = F(1, 0, o.pv ?? .42), sg = o.plate || PLQ[nq++%5]; const sw = sg !== 'plate' ? .54 : .52; g.sign(sg, 0, pf[1]-(o.pch ? .03 : 0), pf[2]+(o.pch ? .07 : .03), sw, .12, { ao: .95 }); g.sign(sg, 0, pr[1], pr[2]-.028, sw, .12, { yaw: Math.PI, ao: .95 }); M.dark(g); g.box(-.24, pr[1]-.065, pr[2]-.022, .24, pr[1]+.065, pr[2]+.05);
   if (o.pch) { M.chrome(g); fr(-1, 1, .13, .27, .045, 14, 3); re(-1, 1, .13, .27, .045, 14, 3); for (const s of [1, -1]) { si(s, 0, .06, .13, .27, .035); si(s, .94, 1, .13, .27, .035); M.rub(g); fr(s*.44, s*.50, .10, .33, .07, 2, 2); re(s*.44, s*.50, .10, .33, .07, 2, 2); M.chrome(g); } } // pare-chocs chromés
   // essuie-glaces, antenne, barres de toit
   M.dark(g); for (const s of [-.5, .15]) { const a = Q(0, s, .04), b = Q(0, s+.42, .30); g.tube([a[0], a[1]+.02, a[2]+.03], [b[0], b[1]+.02, b[2]+.03], .008, 4); } if (o.rails) { M.metal(g); for (const s of [1, -1]) { const p = [.12, .5, .88].map(t => { const q = Q(t, s*.93, 1); return [q[0], q[1]+.05, q[2]]; }); g.path(p, .018, 6); for (const t of [.14, .5, .86]) { const q = Q(t, s*.93, 1); g.box(q[0]-.014, q[1]-.01, q[2]-.03, q[0]+.014, q[1]+.05, q[2]+.03); } } } else if (!o.van) { M.paint(g); const q = Q(.86, 0, 1); g.sph(0, q[1]+.01, q[2], .025, .05, .08, 6, 4); }
@@ -69,11 +70,11 @@ const sideSign = (b, id, z, y, w, h, c) => { const x = b.W/2+.012; b.g.sign(id, 
 
 def('corolla', { t: 'Toyota Corolla', col: ['#f1f2f2'], w: 'al', mk: mk(SED, { hl: [.50, .62, .76], gr: { k: 'h', u: .60, v: [.16, .50], n: 5 }, L: 4.63 }) });
 def('swift', { t: 'Suzuki Swift', col: ['#1f63c8'], w: 'al', mk: mk(HAT, { L: 3.86, wb: 2.45, H: 1.50, pil: 1, hl: [.55, .56, .82] }) });
-def('classec', { t: 'Mercedes Classe C', col: ['#15161a'], w: 'al2', v: 52, mk: mk(SED, { chr: 1, hl: [.50, .60, .82], gr: { k: 'h', u: .40, v: [.36, .78], n: 2 }, wb: 2.86, L: 4.75, H: 1.43, rd: .07 }) });
+def('classec', { t: 'Mercedes Classe C', col: ['#15161a'], w: 'al2', v: 52, mk: mk(SED, { plate: 'pbl', chr: 1, hl: [.50, .60, .82], gr: { k: 'h', u: .40, v: [.36, .78], n: 2 }, wb: 2.86, L: 4.75, H: 1.43, rd: .07 }) });
 def('serie5', { t: 'BMW Série 5', col: ['#20345c'], w: 'al2', v: 54, mk: mk(SED, { chr: 1, L: 4.94, wb: 2.97, W: 1.87, gr: { k: 'kid' }, hl: [.44, .62, .80], tl: [.42, .62, .80], H: 1.46 }) });
 def('tucson', { t: 'Hyundai Tucson', col: ['#8d9197'], w: 'al2', mk: mk(SUV, { L: 4.5, gr: { k: 'h', u: .74, v: [.42, .76], n: 5, c: 0 }, hl: [.74, .42, .62], tl: [.50, .60, .78, 1] }) });
 def('sportage', { t: 'Kia Sportage', col: ['#a81a1f'], w: 'al2', mk: mk(SUV, { H: 1.65, gr: { k: 'h', u: .56, v: [.60, .78], n: 2 }, hl: [.60, .56, .84] }) });
-def('range', { t: 'Range Rover Sport', col: ['#f0f1f1'], w: 'al2', v: 52, mk: mk(SUV, { L: 4.88, W: 1.98, H: 1.80, wb: 2.92, r: .40, roof: 1, pil: 1, rails: 0, hN: .98, hH: 1.18, hB: 1.19, hT: 1.22, hR: 1.18, gr: { k: 'bar', u: .44, v: [.62, .80], n: 3, c: 0 }, hl: [.50, .62, .82], tl: [.66, .60, .80, 1], clad: 0, cr: .18 }) });
+def('range', { t: 'Range Rover Sport', col: ['#f0f1f1'], w: 'al2', v: 52, mk: mk(SUV, { plate: 'pbl', L: 4.88, W: 1.98, H: 1.80, wb: 2.92, r: .40, roof: 1, pil: 1, rails: 0, hN: .98, hH: 1.18, hB: 1.19, hT: 1.22, hR: 1.18, gr: { k: 'bar', u: .44, v: [.62, .80], n: 3, c: 0 }, hl: [.50, .62, .82], tl: [.66, .60, .80, 1], clad: 0, cr: .18 }) });
 def('xtrail', { t: 'Nissan X-Trail', col: ['#31343a'], w: 'al', mk: mk(SUV, { L: 4.68, H: 1.73, gr: { k: 'h', u: .42, v: [.40, .76], n: 3 }, hl: [.50, .62, .80] }) });
 def('lexus', { t: 'Lexus ES 350', col: ['#b9bcc0'], w: 'al2', mk: mk(SED, { L: 4.96, wb: 2.87, W: 1.86, chr: 1, gr: { k: 'bar', u: .46, v: [.12, .78], n: 7 }, hl: [.54, .60, .78], tl: [.46, .62, .78, 1] }) });
 def('accord', { t: 'Honda Accord', col: ['#1b1c1f'], w: 'al', mk: mk(SED, { L: 4.9, wb: 2.83, W: 1.86, rl: 1.02, gr: { k: 'h', u: .52, v: [.56, .74], n: 2 }, chr: 1 }) });

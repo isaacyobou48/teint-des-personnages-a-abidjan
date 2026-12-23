@@ -156,10 +156,10 @@ const pick = a => a[Math.random()*a.length|0];
 const MECHES = { dread: 'c_dread', junior: 'c_junior', fafro: 'c_fafro', fbun: 'c_fbun', flong: 'c_flong', f01: 'c_f01', fvoile: 'c_fvoile' };
 const GARS = ['m12', 'm18', 'mm1', 'mm6', 'mix1', 'dread', 'junior', 'cap17', 'jr'], FEMMES = ['f01', 'fafro', 'fbun', 'flong'], T3 = [TON.nuit, TON.cacao, TON.noix];
 const CAST = G.CAST = {
-  kevin: { s: 'm', h: 'isaac', b: 'isaac', x: ['x_chaine'], t: TON.noix, k: 1.03 }, aicha: { s: 'f', h: 'aicha', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.noix, k: 1.0 },
+  kevin: { s: 'm', h: 'isaac', b: 'isaac', x: ['x_chaine', 'x_soleil'], t: TON.noix, k: 1.03 }, aicha: { s: 'f', h: 'aicha', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.noix, k: 1.0 },
   moussa: { pau: .24, s: 'm', h: 'cap17', b: 'chemise', t: TON.cacao }, junior: { s: 'm', h: 'jr', b: 'cuir', x: ['x_or', 'x_lunettes'], t: TON.cacao }, dago: { s: 'm', h: 'dago', b: 'boubou', x: ['k_chapeau'], t: TON.nuit, k: .98, poil: [.74, .72, .69] },
   bigsam: { s: 'm', h: 'sam', b: 'costume', t: TON.nuit, k: 1.08 }, zadi: { s: 'f', h: 'f01', b: 'tailleur', t: TON.cacao }, capi: { s: 'm', h: 'mm1', b: 'bureau', x: ['k_capitaine'], t: TON.nuit }, buzz: { s: 'm', h: 'dread', b: 'veste', t: TON.noix }, yacou: { s: 'm', h: 'mix1', b: 'foot', t: TON.cacao, k: .97 },
-  aude: { s: 'f', h: 'flong', b: 'robe', x: ['x_creoles'], t: TON.ambre, k: 1.0 }, eli: { s: 'm', h: 'm12', b: 'chemisette', t: TON.noix, k: 1.01 },
+  aude: { s: 'f', h: 'flong', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.ambre, k: 1.0, poil: [.30, .19, .08] }, eli: { s: 'm', h: 'm12', b: 'chemisette', t: TON.noix, k: 1.01 },
   serge: { s: 'm', h: 'mm6', b: 'cuir', x: ['x_or', 'x_lunettes'], t: TON.cacao, k: 1.05 }, armand: { s: 'm', h: 'mm1', b: 'costume', x: ['x_lunettes'], t: TON.nuit, k: 1.02, poil: [.62, .61, .59] },
   /* seconds rôles : la même personne d'une scène à l'autre */
   desire: { s: 'm', h: 'm18', b: 'costume', x: ['x_or'], t: TON.noix, k: 1.03 }, kouame: { s: 'm', h: 'mm1', b: 'bureau', x: ['x_lunettes'], t: TON.nuit, k: 1.02, poil: [.40, .39, .37] }, demarcheur: { s: 'm', h: 'm12', b: 'chemise', t: TON.ambre, k: .98 }, nanan: { s: 'f', h: 'fbun', b: 'robe', x: ['k_foulard', 'x_creoles'], t: TON.nuit, k: 1.0 },
