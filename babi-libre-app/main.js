@@ -1,9 +1,11 @@
-/* Babi Libre — application Mac et Windows : une fenêtre qui affiche le jeu, sans connexion internet */
-const { app, BrowserWindow, Menu, protocol, session, ipcMain, screen } = require('electron');
+/* Babi Libre — application Mac et Windows : une fenêtre qui affiche le jeu, sans connexion internet, sauf le lecteur YouTube si le joueur choisit la station « Mes clips » */
+const { app, BrowserWindow, Menu, protocol, session, ipcMain, screen, shell } = require('electron');
 const fs = require('fs'), path = require('path');
 const JEU = path.join(__dirname, 'jeu'), ORIGINE = 'babi://jeu', MAC = process.platform === 'darwin';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:";
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:; frame-src https://www.youtube-nocookie.com";
+/* seuls serveurs joignables, et seulement depuis le cadre du lecteur : la page du jeu, elle, n’a aucun droit de connexion (CSP) */
+const YT = /(^|\.)(youtube-nocookie\.com|youtube\.com|ytimg\.com|googlevideo\.com|ggpht\.com|gstatic\.com|googleapis\.com|google\.com|doubleclick\.net)$/, hote = u => { try { return new URL(u); } catch { return { protocol: '', hostname: '' }; } }, permis = u => { const h = hote(u); return h.protocol === 'https:' && YT.test(h.hostname); };
 
 app.setName('Babi Libre');
 app.setAboutPanelOptions({ applicationName: 'Babi Libre', applicationVersion: app.getVersion(), credits: 'Un jeu conçu par Isaac Yobou', copyright: '© 2026 Isaac Yobou' });
@@ -36,7 +38,7 @@ const ouvrir = () => {
   win.once('ready-to-show', () => { win.show(); win.focus(); });
   win.on('enter-full-screen', ecrire); win.on('leave-full-screen', ecrire); win.on('closed', () => { win = null; });
   const w = win.webContents;
-  w.setWindowOpenHandler(() => ({ action: 'deny' })); w.on('will-navigate', (e, u) => { if (!u.startsWith(ORIGINE)) e.preventDefault(); });
+  w.setWindowOpenHandler(({ url }) => { const h = hote(url); if (h.protocol === 'https:' && /^(www\.)?(youtube\.com|youtu\.be)$/.test(h.hostname)) shell.openExternal(url); return { action: 'deny' }; }); w.on('will-navigate', (e, u) => { if (!u.startsWith(ORIGINE)) e.preventDefault(); });
   w.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && !i.isAutoRepeat && i.key === 'F11') { e.preventDefault(); basculer(); } });
   win.loadURL(ORIGINE + '/index.html');
 };
@@ -47,7 +49,9 @@ else {
   app.on('window-all-closed', () => app.quit());
   app.whenReady().then(() => {
     protocol.handle('babi', servir); session.defaultSession.setSpellCheckerDictionaryDownloadURL('babi://jeu/aucun/'); session.defaultSession.setSpellCheckerEnabled(false); if (!MAC) session.defaultSession.setSpellCheckerLanguages([]);
-    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_, cb) => cb({ cancel: true }));
+    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (d, cb) => cb({ cancel: d.resourceType === 'mainFrame' || !permis(d.url) }));
+    /* YouTube demande qu’une application de bureau se présente par son identifiant */
+    session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://www.youtube-nocookie.com/embed/*'] }, (d, cb) => cb({ requestHeaders: { ...d.requestHeaders, Referer: 'https://ci.babilibre.jeu/' } }));
     const ok = new Set(['pointerLock', 'fullscreen']);
     session.defaultSession.setPermissionRequestHandler((_, p, cb) => cb(ok.has(p))); session.defaultSession.setPermissionCheckHandler((_, p) => ok.has(p));
     Menu.setApplicationMenu(MAC ? Menu.buildFromTemplate([
