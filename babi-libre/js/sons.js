@@ -25,6 +25,8 @@ const levres = h => { if (!h.q || !h.an) return; h.an.getFloatTimeDomainData(mes
 /* une réplique précise dite par un passant ; prête d’avance si besoin */
 S.parle = async (k, p, o = {}) => { if (!A || !LI?.v[k] || !g.opt.vo) return null; const b = await charge('v/'+k); return b ? emet(b, p, o) : null; };
 /* une réplique écrite, dite par quelqu’un dans la rue */
+/* phrases enregistrées par une vraie personne (dossier « moi », absent du dépôt public) : si elles manquent, la voix habituelle prend le relais */
+S.moi = async (k, p, o = {}) => { if (!A || !g.opt.vo || S.sansMoi) return null; const b = await charge('moi/'+k); if (!b) S.sansMoi = 1; return b ? emet(b, p, o) : null; };
 S.dis = async (i, t, p, o = {}) => { const k = nomFic(i, t); if (LI && !LI.v[k]) S.manque?.(i, t); return S.parle(k, p, { v: 1.05, r: 9, ...o }); };
 /* sonnerie de téléphone, placée dans la rue */
 let sonn = null; S.sonne = p => { if (!A) return; if (!sonn) { const f = A.sampleRate, N = [[0, 784], [.13, 988], [.26, 1175], [.45, 988], [.58, 1175], [.71, 1319], [.95, 1175], [1.08, 988], [1.21, 784]]; sonn = A.createBuffer(1, f*1.7|0, f); const d = sonn.getChannelData(0); for (const [t, h] of N) for (let i = 0; i < f*.22; i++) { const e = Math.exp(-i/f*16)*Math.min(1, i/60), j = (t*f|0)+i; if (j < d.length) d[j] += e*.32*(Math.sin(6.2832*h*i/f)+.4*Math.sin(12.566*h*i/f)); } } const h = joue(sonn, { v: 1.1, r: 9, p, to: VO }); h.p = p; fixes.push(h); h.fin.then(() => { const i = fixes.indexOf(h); if (i >= 0) fixes.splice(i, 1); }); };

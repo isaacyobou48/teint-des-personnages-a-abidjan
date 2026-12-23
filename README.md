@@ -1,15 +1,20 @@
 # teint-des-personnages-a-abidjan
 
 **BABI LIBRE — Abidjan, c’est notre terrain !**
-Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.0.0.
+Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.1.0.
 
 Isaac revient à Abidjan : 7 chapitres, 27 missions, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
+
+Depuis la version 2.1 : voyages dans six villes de l’intérieur (Yamoussoukro, Bouaké, Korhogo, Man, San-Pédro, Abengourou), messages reçus sur le téléphone, marchés et gares pleins de monde, habitants aux balcons, animaux, roue des armes, film d’ouverture et caméra cinéma.
+
+Le jeu marche sans Internet. Seule exception : la station de radio « Mes clips », qui affiche le lecteur officiel YouTube avec les liens du joueur. Les chansons ajoutées par le joueur (mp3 ou mp4) restent sur son ordinateur.
 
 ## Ce que contient le dépôt
 
 | Dossier | Contenu |
 |---|---|
 | `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 661 voix, musiques) |
+| `babi-libre/assets/sons/moi/` | absent du dépôt : voix enregistrées par de vraies personnes ; sans elles, le jeu prend la voix habituelle |
 | `babi-libre-app/` | l’application Mac et Windows (Electron) et `construire.sh`, qui fabrique les installeurs |
 | `scenario-babi-libre.md` | le scénario complet (dévoile les fins) |
 | `outils/tests/` | le programme qui joue les missions et contrôle le jeu |

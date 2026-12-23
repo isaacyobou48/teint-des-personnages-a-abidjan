@@ -10,7 +10,8 @@ encore enregistré auprès d’Apple :
   - descendez jusqu’à « Babi Libre » et cliquez sur « Ouvrir quand même ».
 Ensuite, le jeu s’ouvre normalement.
 
-Le jeu fonctionne sans connexion internet. Plein écran : Ctrl + Cmd + F.
+Le jeu fonctionne sans connexion internet (sauf la station « Mes clips »,
+qui passe par YouTube). Plein écran : Ctrl + Cmd + F.
 
 Votre musique dans la voiture et à moto : Paramètres > Audio > Ma musique
-> Ajouter des chansons. Touche R en conduisant pour changer de station.
+> Ajouter des chansons (fichiers mp3 ou vidéos mp4). Touche R en conduisant pour changer de station.

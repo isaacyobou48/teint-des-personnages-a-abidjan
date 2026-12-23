@@ -13,6 +13,19 @@ const place = (s, neuf) => { const f = g.focus, np = Math.min(s.np || 3, s.ligne
   else if (r < .84) { const n = (V.axe ? x : z) < (V.bz[0]+V.bz[1])/2, sc = X.scene({ k: 'seul', x, z, r: .3, dur: rnd(18, 70) }), q = X.nouveau(sc, x, z, (V.axe ? (n ? -PI/2 : PI/2) : n ? PI : 0)+rnd(-.7, .7), { cl: pick(['idle', 'idle2', 'idle', 'phone']) }); q.serre = 1; q.line = L; q.off = rnd(-.45, .45); }
   else { const sc = X.causerie(x, z, 2+(Math.random()*2|0), { dur: rnd(25, 80) }); for (const q of sc.m) { q.serre = 1; q.line = L; q.off = rnd(-.45, .45); } } };
 
+/* ---------- du monde autour du joueur, où qu’il aille ----------
+   les passants naissent hors de vue (derrière, au coin d’un mur) ou loin devant, et ceux qu’on laisse derrière soi sont remis sur le chemin */
+const V3 = THREE.Vector3, o1 = new V3(), v = { x: 0, z: 0, n: 0, t: 0, pr: 0 }, cache = (x, z) => !vu(x, z) || W.clear(g.camera.position, o1.set(x, W.ground(x, z)+1.5, z), .1) < .9;
+const s0 = P.spawn.bind(P), entre = (l, f, R1) => Math.min(l[0], l[2]) < f.x+R1 && Math.max(l[0], l[2]) > f.x-R1 && Math.min(l[1], l[3]) < f.z+R1 && Math.max(l[1], l[3]) > f.z-R1;
+P.but = () => Math.round((P.base || 60)*.42*cl(quota/Math.max(1, P.base || 60), .4, 1.35));
+P.spawn = init => { const f = g.focus; if (init && Math.random() < .45) return s0(true); const pres = init || v.pr < P.but(), R0 = init ? 5 : pres ? 13 : 46, R1 = pres ? 46 : 95, vit = hyp(v.x, v.z), B = W.blocks.filter(b => b.walk && f.x > b.x0-R1 && f.x < b.x1+R1 && f.z > b.z0-R1 && f.z < b.z1+R1), LL = W.lines.filter(l => entre(l, f, R1)); if (!B.length && !LL.length) return;
+  for (let k = 0; k < 26; k++) { let x, z, e; if (LL.length && (!B.length || Math.random() < .3)) { const l = pick(LL), t = Math.random(); x = l[0]+(l[2]-l[0])*t+(l[4] ? 0 : rnd(-1, 1)); z = l[1]+(l[3]-l[1])*t; e = { line: l, road: 1, ...(l[4] && { off: rnd(-l[4], l[4]) }) }; } else { const b = pick(B), i = b.sw*rnd(.27, .45), s = Math.random()*2*(b.x1-b.x0+b.z1-b.z0-4*i); [x, z] = P.at(b, s, i); e = { b, s, i }; }
+    const dx = x-f.x, dz = z-f.z, d = hyp(dx, dz); if (d < R0 || d > R1) continue; if (vit > 2 && (dx*v.x+dz*v.z)/(d*vit) < -.1 && Math.random() < .8) continue; if (!init && d < 52 && !cache(x, z)) continue; if (!init && !pres && d < 52) continue; if (pres) v.pr++; return P.add(x, z, e); } };
+const suivi = dt => { const f = g.focus; if ((v.t -= dt) > 0) return; const e = .25-v.t; v.t = .25; if (v.px !== undefined && hyp(f.x-v.px, f.z-v.pz) < 40) { const k = .35; v.x += ((f.x-v.px)/e-v.x)*k; v.z += ((f.z-v.pz)/e-v.z)*k; } else v.x = v.z = 0; v.px = f.x; v.pz = f.z; let n = 0; const L = []; for (const q of P.list) { const x = q.p.pos.x-f.x, z = q.p.pos.z-f.z, d = hyp(x, z); if (d < 46) n++; else if (!q.fix && (!q.serre || d > 80) && d > 60 && q.st !== 'down' && !(q.sc && (q.sc.fixe || q.sc.dial)) && !vu(q.p.pos.x, q.p.pos.z)) L.push([d, q]); } v.pr = n;
+  /* le quartier est complet mais le joueur est seul : on rappelle les plus éloignés, hors de vue */
+  const trop = P.list.length-P.max*1.04; if (trop > 0 || n < P.but()*.85 && P.list.length > P.max*.8) { L.sort((a, b) => b[0]-a[0]); for (const [, q] of L.slice(0, trop > 0 ? Math.min(12, Math.ceil(trop)) : 5)) { if (q.sc) { const s = q.sc; if (s.m.length > 1 || s.site) continue; X.quitte(q); X.fin(s); } P.drop(q); } } };
+const pu = P.update.bind(P); P.update = dt => { suivi(dt); pu(dt); };
+
 /* ---------- attroupement ---------- */
 const ring = { s: null, t: 0 }, GES = ['cheer', 'pump', 'cheer', 'clap', 'phone', 'wave', 'pump', 'cheer'];
 const attroupe = (pos, r = 26) => { const S = dans(pos.x, pos.z), N = S ? 30 : 14; let s = ring.s; if (s && (s.fin || !VIE.sc.includes(s))) s = ring.s = null; if (!s) { s = ring.s = X.scene({ k: 'attroupement', x: pos.x, z: pos.z, r: 4, dur: 60 }); s.fixe = 0; } s.x = pos.x; s.z = pos.z; ring.t = g.time+5;
