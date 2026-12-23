@@ -29,7 +29,7 @@ PL.ouverture = async () => { const pl = g.player; let i = -1, t = 99, fini; cons
     g.cine = (cam, dt) => { t += dt; if (i < 0 || t > OUV[i][0]) { if (++i >= OUV.length) { i = OUV.length-1; PL.passe = 1; } else { t = 0; cart(OUV[i][6]); const h = i < 3 ? 'jour' : 'soir'; if (g.ambT !== h) { g.ambT = h; G.setAmb(h, 1); } if (i === 3) { pl.p.play('idle', .01); } } } const q = OUV[i], u = sm(Math.min(1, t/q[0])*.92+.04);
       if (q[1]) { for (const [v, m, n] of [[cam.position, 1, 2], [b, 3, 4]]) v.set(mix(q[m][0], q[n][0], u), mix(q[m][1], q[n][1], u), mix(q[m][2], q[n][2], u)); for (const [v, m] of [[cam.position, 1], [b, 3]]) if (q[m][3]) v.y += W.ground(v.x, v.z); F.set(mix(cam.position.x, b.x, .35), 0, mix(cam.position.z, b.z, .35)); }
       else { const p = pl.p, w = p.yaw+mix(1.15, .34, u), r = mix(3.3, 1.55, u); p.bone('head', b); b.y -= mix(.32, .03, u); cam.position.set(b.x+sin(w)*r, b.y+mix(-.35, .02, u), b.z+cos(w)*r); F.copy(pl.pos); }
-      cam.up.set(0, 1, 0); cam.lookAt(b); main(cam, t, i === 3 ? .0035 : i === 2 ? .004 : .0012); pose(cam, q[5]); if (PL.passe) { PL.passe = 0; fini(); } }; });
+      cam.up.set(0, 1, 0); cam.lookAt(b); if (!q[1]) cam.rotateY(mix(.10, .20, u)); main(cam, t, i === 3 ? .0035 : i === 2 ? .004 : .0012); pose(cam, q[5]); if (PL.passe) { PL.passe = 0; fini(); } }; });
   await attend; await U.fadeP(() => { g.cine = null; g.focusF = null; g.noHud = 0; g.busy = 0; el.hidden = true; G.sons.sc = null; g.ambT = amb || 'jour'; G.setAmb(g.ambT, 1); g.cam.snap = 1; }); PL.on = 0; g.opt.ouv = 1; g.save(); };
 PL.update = () => { const I = G.in; if (PL.on && (I.p.has('agir') || I.p.has('saut') || I.p.has('pause') || I.p.has('poing') || I.p.has('veh'))) { PL.passe = 1; I.p.clear(); } };
 })();
