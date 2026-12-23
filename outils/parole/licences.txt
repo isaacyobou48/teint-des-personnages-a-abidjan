@@ -5,8 +5,8 @@ Voix : Supertonic 3, Supertone Inc. — https://huggingface.co/Supertone/superto
   (tromper, nuire, imiter une personne sans son accord…) : ces interdictions s’appliquent aussi à toute personne qui utilise ou redistribue ce dossier.
   Modifications : modèle converti en int8 pour sherpa-onnx ; 30 timbres obtenus en mélangeant ceux du modèle. Aucune voix d’une personne réelle n’a été copiée.
 
-Micro : NVIDIA NeMo Canary 180M Flash — https://huggingface.co/nvidia/canary-180m-flash
-  Licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/deed.fr). © NVIDIA. Modification : converti en int8 pour sherpa-onnx.
+Micro : Kroko ASR, modèle communautaire français (Banafo) — https://huggingface.co/Banafo/Kroko-ASR
+  Licence Creative Commons Attribution - Partage dans les mêmes conditions (CC BY-SA). Version sherpa-onnx utilisée sans modification : https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06
 
 Moteur : sherpa-onnx — https://github.com/k2-fsa/sherpa-onnx — licence Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
 Calcul : ONNX Runtime, Microsoft — https://github.com/microsoft/onnxruntime — licence MIT

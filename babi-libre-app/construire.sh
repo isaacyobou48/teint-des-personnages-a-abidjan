@@ -23,7 +23,7 @@ for r,d,f in os.walk(S,topdown=False):
     if q: o.append(f'RMDir "$INSTDIR\\{q[:-1]}"')
 open(L,'w',encoding='utf-8-sig').write('\n'.join(o)+'\n')
 P
-  cd "$ICI"; makensis -V2 -INPUTCHARSET UTF8 "-DVERSION=$V" "-DSOURCE=$W" "-DICONE=$ICI/icones/icone.ico" "-DCOTE=$ICI/icones/cote.bmp" "-DLISTE=$TMP/liste.nsh" "-DSORTIE=$TMP/Babi-Libre-Windows.exe" installeur.nsi
+  cd "$ICI"; LC_ALL=C.UTF-8 makensis -V2 -INPUTCHARSET UTF8 "-DVERSION=$V" "-DSOURCE=$W" "-DICONE=$ICI/icones/icone.ico" "-DCOTE=$ICI/icones/cote.bmp" "-DLISTE=$TMP/liste.nsh" "-DSORTIE=$TMP/Babi-Libre-Windows.exe" installeur.nsi
   mv "$TMP/Babi-Libre-Windows.exe" "$SORTIE/"; ls -la "$SORTIE/Babi-Libre-Windows.exe" ;;
 mac-*)
   A=${1#mac-}; D=$TMP/$1; rm -rf "$D"; mkdir -p "$D/vol";

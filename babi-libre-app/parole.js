@@ -9,7 +9,7 @@ const poste = (role, repos) => { let p = null, pret = false, file = [], cours = 
   return { allume() { allume(); veille(); }, fais(m, d = 20000) { return new Promise(res => { if (echecs >= 3) return res({}); let fini = 0; const e = { m: { ...m, n: ++num }, fin: r => { if (!fini) { fini = 1; clearTimeout(t); res(r); } } }, t = setTimeout(() => { file = file.filter(k => k !== e); if (cours === e) { const q = p; e.fin({}); q?.kill(); } else e.fin({}); }, d); file.push(e); allume(); veille(); suite(); }); }, vide() { file.forEach(e => e.fin({})); file = []; }, coupe() { const q = p; p = null; q?.kill(); } }; };
 const voix = poste('voix', 6*60e3), oreille = poste('oreille', 3*60e3), num = (x, a, b, d) => Number.isFinite(+x) ? Math.min(b, Math.max(a, +x)) : d;
 exports.hero = 18;
-exports.pret = () => { const m = fs.existsSync(path.join(D, 'moteur.js')); return { voix: +(m && a('voix', 'voix30.bin')), oreille: +(m && a('oreille', 'encoder.int8.onnx')), hero: exports.hero }; };
+exports.pret = () => { const m = fs.existsSync(path.join(D, 'moteur.js')); return { voix: +(m && a('voix', 'voix30.bin')), oreille: +(m && a('oreille', 'encoder.onnx')), hero: exports.hero }; };
 exports.branche = permis => { const h = (n, f) => ipcMain.handle(n, (e, x) => permis(e) ? f(x) : {});
   h('parole:etat', () => exports.pret()); h('parole:prepare', () => { if (exports.pret().voix) voix.allume(); return 1; });
   h('parole:dire', async x => { const t = String(x?.t || '').slice(0, 400).trim(); if (!t || !exports.pret().voix) return {}; const r = await voix.fais({ t, v: Math.round(num(x.v, 0, 29, 0)), s: num(x.s, .7, 1.6, 1.1) }); return { e: r.e, f: r.f }; });

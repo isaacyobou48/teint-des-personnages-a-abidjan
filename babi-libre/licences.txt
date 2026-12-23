@@ -426,6 +426,6 @@ CONVERSATIONS LIBRES (application Mac et Windows)
 
 Moteur de parole local, placé à côté du jeu dans le dossier « parole » (textes complets dans son sous-dossier « licences ») :
 - Voix : Supertonic 3 (Supertone Inc.), code sous licence MIT, modèle sous licence OpenRAIL-M avec interdictions d’usage ; timbres mélangés pour Babi Libre, aucune voix de personne réelle copiée.
-- Micro : NVIDIA NeMo Canary 180M Flash, licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/deed.fr), converti en int8.
+- Micro : Kroko ASR, modèle communautaire français (Banafo, https://huggingface.co/Banafo/Kroko-ASR), licence Creative Commons Attribution - Partage dans les mêmes conditions (CC BY-SA), converti pour sherpa-onnx et utilisé sans modification.
 - sherpa-onnx (k2-fsa), licence Apache 2.0 (texte plus haut) ; ONNX Runtime, Copyright (c) Microsoft Corporation, licence MIT (texte plus haut).
 Conversation en ligne facultative : @anthropic-ai/sdk, Copyright 2023 Anthropic, PBC, licence MIT (texte plus haut).
