@@ -113,7 +113,7 @@ C.repond = (q, txt, x, S) => {
 
   const retenu = C.retient(txt, A);
   /* ce que seule cette personne répond */
-  const propre = (q.rep || []).find(([k, L]) => L && (a(k) || k === 'logement' && /\b(maison|logement|appartement|studio|louer)\b/.test(A.s) || k === 'malade' && /\b(malade|mal|fievre|blesse|fatigue)\b/.test(A.s) || 0) && !(S.prop || []).includes(k));
+  const propre = (q.rep || []).find(([k, L]) => L && (k instanceof RegExp ? k.test(A.s) : a(k) || k === 'logement' && /\b(maison|logement|appartement|studio|louer)\b/.test(A.s) || k === 'malade' && /\b(malade|mal|fievre|blesse|fatigue)\b/.test(A.s) || 0) && !(S.prop || []).includes(k));
   /* ---- le reste, du plus précis au plus vague ---- */
   if (propre && !a('chemin', 'numero', 'rdv')) { (S.prop ||= []).push(propre[0]); r = o(propre[1], 'joie', 'main', 2); }
   else if (a('quisuisje')) r = q.sait_nom ? (() => { const f = (q.fa || []).filter(f => f.v).at(-1); return o([`Mais oui ! [Tu es|Vous êtes] @P.${f ? ` [Tu m’avais|Vous m’aviez] parlé de ${f.v.replace(/^(une?|mon|ma|mes) /i, m => ({ 'mon ': '[ton|votre] ', 'ma ': '[ta|votre] ', 'mes ': '[tes|vos] ' })[m.toLowerCase()] || m)}.` : ''}`, 'Comment oublier @P ? Je n’ai pas une si mauvaise mémoire.'], 'joie', 'montre', 2); })() : q.me?.length ? o(['[Ton|Votre] visage, oui. [Ton|Votre] nom, non. [Rappelle|Rappelez]-le-moi ?'], 'inquiet', 'tete') : o(['Franchement, non. On se connaît ?', 'Je ne crois pas. [Tu es|Vous êtes] qui ?'], 'surprise', 'hausse');

@@ -117,3 +117,6 @@ body.calme #viseur .fl.on{animation-duration:.2s;opacity:0}
 #fondu{position:fixed;inset:0;background:#07050c;opacity:0;pointer-events:none;transition:opacity .6s;z-index:6;display:grid;place-items:center;color:#fff;font:600 2.2rem/1.4 BC}#fondu.on{opacity:1}
 .etat{font:600 1.5rem/1 BC;color:var(--dim)}.etat.ok{color:#59d06d}.telp .qui .ap{margin-left:auto;background:#2aa84a;color:#fff;border-radius:2rem;padding:.5rem 1.1rem;font:700 1.3rem/1 BC}
 body.vise #cause{visibility:hidden!important}
+/* la discussion laisse le visage dégagé : panneau bas, compact, réponses sur trois colonnes */
+#cause{bottom:2.2%;width:min(82rem,64vw);padding:.8rem 1.3rem .75rem;background:linear-gradient(180deg,rgba(10,8,16,.42),rgba(10,8,16,.78))}#cause header{margin-bottom:.15rem}#cause header b{font-size:1.75rem}#cause .moi{font-size:1.35rem}#cause .lui{font-size:1.8rem;line-height:1.24}#cause ol{grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.55rem 0 .1rem}#cause ol button{font-size:1.32rem;padding:.42rem .6rem}#cause form{margin-top:.55rem}#cause footer{margin-top:.55rem}
+body.cause #radar,body.cause #quartier{visibility:hidden}

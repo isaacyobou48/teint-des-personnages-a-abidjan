@@ -84,7 +84,7 @@ const I = C.intentions = [
   ['blague', /\b(blague|fais moi rire|raconte (moi )?(un truc|quelque chose) (de )?drole|histoire drole)\b/],
   ['raconte', /\b(raconte|parle moi de (toi|ta vie|vous)|(ta|votre) vie|(ton|votre) histoire|une histoire|un souvenir|(ta|votre) journee|passe ta journee)\b/],
   ['nouvelles', /\b(quoi de neuf|du nouveau|les nouvelles|quelles nouvelles|rumeur|kongossa|affairage|il se passe quoi|qu est ce qui se passe|y a quoi (ici|dans le quartier)|ca dit quoi)\b/],
-  ['quartier', /\b((le|ce|ton|votre) quartier|ici c est comment|la vie ici|tu aimes (ici|abidjan|le quartier)|abidjan|la securite|c est dangereux|dangereux)\b/],
+  ['quartier', /\b((le|ce|ton|votre) quartier|ici c est comment|la vie (ici|a|au|dans|en)|(comment|c est) (est )?(comment )?(la vie|le quartier|la ville|l ambiance)|tu aimes (ici|abidjan|le quartier)|abidjan|la securite|c est dangereux|dangereux)\b/],
   ['politique', /\b(politique|president|election|vote|gouvernement|ministre|parti)\b/],
   ['religion', /\b(dieu|priere|prier|eglise|mosquee|imam|pasteur|religion|musulman|chretien)\b/],
   ['police', /\b(la police|policiers?|je suis recherche|les flics|cache moi)\b/],

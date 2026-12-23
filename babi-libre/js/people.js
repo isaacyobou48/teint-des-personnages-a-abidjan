@@ -173,6 +173,7 @@ const MECHES = { isaac: 'c_isaac', dread: 'c_dread', junior: 'c_junior', fafro: 
 const GARS = ['m12', 'm18', 'mm1', 'mm6', 'mix1', 'dread', 'junior', 'cap17', 'jr'], FEMMES = ['f01', 'fafro', 'fbun', 'flong'], T3 = [TON.nuit, TON.cacao, TON.noix];
 const CAST = G.CAST = {
   kevin: { s: 'm', h: 'isaac', b: 'isaac', x: ['k_casquette', 'x_cristal', 'x_foulard', 'x_poches'], t: [.415, .213, .088], k: 1.0, f: [1.0, .8] }, aicha: { s: 'f', h: 'aicha', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.noix, k: 1.0 },
+  abigael: { s: 'f', h: 'f01', b: 'tailleur', x: ['x_creoles'], t: TON.noix, k: 1.0 }, emmanuelle: { s: 'f', h: 'flong', b: 'ftee2', x: ['x_creoles'], t: TON.cacao, k: .98 },
   moussa: { pau: .24, s: 'm', h: 'cap17', b: 'chemise', t: TON.cacao }, junior: { s: 'm', h: 'jr', b: 'cuir', x: ['x_or', 'x_lunettes'], t: TON.cacao }, dago: { s: 'm', h: 'dago', b: 'boubou', x: ['k_chapeau'], t: TON.nuit, k: .98, poil: [.74, .72, .69] },
   bigsam: { s: 'm', h: 'sam', b: 'costume', t: TON.nuit, k: 1.08 }, zadi: { s: 'f', h: 'f01', b: 'tailleur', t: TON.cacao }, capi: { s: 'm', h: 'mm1', b: 'bureau', x: ['k_capitaine'], t: TON.nuit }, buzz: { s: 'm', h: 'dread', b: 'veste', t: TON.noix }, yacou: { s: 'm', h: 'mix1', b: 'foot', t: TON.cacao, k: .97 },
   aude: { s: 'f', h: 'flong', b: 'aicha', x: ['x_creoles', 'x_tresses'], t: TON.ambre, k: 1.0, poil: [.30, .19, .08] }, eli: { s: 'm', h: 'm12', b: 'chemisette', t: TON.noix, k: 1.01 },
@@ -378,7 +379,7 @@ class Crowd {
     /* foule serrée : on réserve le détail aux plus proches */
     const n0 = this.n0 || 0, n1 = this.n1 || 0; this.lodDist = Math.max(3.6, Math.min(7.5, this.lodDist+(n0 > 7 ? -.12 : n0 < 6 ? .06 : 0))); this.lod2 = Math.max(9, Math.min(21, this.lod2+(n1 > 20 ? -.25 : n1 < 16 ? .12 : 0))); this.n0 = this.n1 = 0;
     for (const p of L) {
-      p.tick(dt); if (p.hidden) { p.visible = false; continue; }
+      p.tick(dt); if (p.hidden || p.voile >= this.frame) { p.visible = false; continue; }
       const dist = p.dist; this.sp.center.set(p.pos.x, p.pos.y + .9, p.pos.z); const near = dist < 22;
       p.visible = dist < this.maxDist && row < MAXP && !(dist < 2.2 && this.pres > 0 && !p.moi && (p.pos.x-cp.x)**2+(p.pos.z-cp.z)**2 < this.pres*this.pres) && (near || this.fr.intersectsSphere(this.sp)); if (!p.visible) continue;
       if (dist < 25 || p.ik && dist < 38 || (this.frame + p.stagger) % (dist < 45 ? 2 : 4) === 0 || !p.posed) { p.pose(); p.posed = true; }
