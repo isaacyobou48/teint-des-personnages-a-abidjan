@@ -366,6 +366,8 @@ Bruits de rue : extraits du recueil ESC-50 (Karol J. Piczak), uniquement les pri
   vagues : Carlvus, Ryding, jareilly, monotraum, vhlam
   mouton : felix.blume, odilonmarcenaro, swiftoid
   orage : chrscrwfrd18, daveincamas, kijjaz, raoul_slayer
+Cris des animaux sauvages et de la ferme (lion, éléphant, hippopotame, vache, âne, perroquet…, version 2.2) : fabriqués par calcul pour Babi Libre, sans enregistrement extérieur.
+Carte de la Côte d’Ivoire : dessinée pour le jeu à partir des contours de Natural Earth (domaine public).
 Les chansons ajoutées par le joueur à « Ma musique » restent sur son ordinateur et ne sont pas distribuées avec le jeu.
 
 ======================================================================
