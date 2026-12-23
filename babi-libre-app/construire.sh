@@ -34,5 +34,5 @@ mac-*)
   mv "$APP" "$D/vol/"; ln -s /Applications "$D/vol/Applications"; cp "$ICI/lisez-moi-mac.txt" "$D/vol/À lire avant d’ouvrir.txt"; python3 "$ICI/fenetre_dmg.py" "$D/vol/.DS_Store"
   N=$(( $(du -sm "$D/vol" | cut -f1) * 112 / 100 + 20 )); truncate -s ${N}M "$D/v.img"; mkfs.hfsplus -v "Babi Libre" "$D/v.img" >/dev/null
   "$OUTILS/libdmg-hfsplus/b/hfs/hfsplus" --symlinks clone_link "$D/v.img" addall "$D/vol" / > "$D/hfs.log"
-  O=$SORTIE/Babi-Libre-Mac-$([ "$A" = arm64 ] && echo Apple-Silicon || echo Intel).dmg; "$OUTILS/libdmg-hfsplus/b/dmg/dmg" --compression lzma build "$D/v.img" "$D/v.dmg" > "$D/dmg.log"; mv "$D/v.dmg" "$O"; rm "$D/v.img"; ls -la "$O" ;;
+  O=$SORTIE/Babi-Libre-Mac-$([ "$A" = arm64 ] && echo Apple-Silicon || echo Intel).dmg; "$OUTILS/libdmg-hfsplus/b/dmg/dmg" --compression lzma --run-sectors 2048 build "$D/v.img" "$D/v.dmg" > "$D/dmg.log"; mv "$D/v.dmg" "$O"; rm "$D/v.img"; ls -la "$O" ;;
 esac
