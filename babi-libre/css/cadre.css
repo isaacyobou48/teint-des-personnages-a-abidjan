@@ -78,3 +78,29 @@
 .km{position:absolute;z-index:2;left:30rem;bottom:2.4rem;display:flex;align-items:center;gap:1.6rem;background:var(--noir);border:.14rem solid var(--or);border-radius:.8rem;padding:1.1rem 1.9rem;font:700 2rem/1 BC;white-space:nowrap}.km b{font:800 italic 2.5rem/1 BC;text-transform:uppercase}.km b span{color:var(--or)}.km u{width:.16rem;height:2rem;background:rgba(255,255,255,.4)}.km em{font-style:normal}
 .pays .fv{position:absolute;z-index:2;right:2.2rem;bottom:7rem;width:26rem;padding:1.5rem 1.7rem;gap:.9rem;align-self:auto;flex:none;overflow:visible}.pays .fv h2{font-size:3rem}.pays .fv h3{font-size:1.7rem}.pays .fv p{font-size:1.5rem}.pays .pied{left:auto;right:2.2rem;gap:2rem}.pays .ent{left:30rem}
 .cad>.pied,.cad .pied{left:30rem;right:3.2rem}.cad:not(.carte)>div.co{padding-bottom:6.4rem}
+
+/* ---------- le téléphone en appareil photo ---------- */
+#viseur{position:fixed;inset:0;z-index:30;color:#fff;font-family:var(--tx,inherit);pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6);background:linear-gradient(90deg,rgba(6,6,8,.92) 0,rgba(6,6,8,.92) 5.5vw,transparent 5.5vw,transparent 87vw,rgba(6,6,8,.92) 87vw)}
+#viseur[hidden]{display:none}
+#viseur .g{position:absolute;left:5.5vw;right:13vw;top:0;bottom:0;background:linear-gradient(90deg,transparent calc(33.3% - 1px),rgba(255,255,255,.22) 33.3%,transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(255,255,255,.22) 66.6%,transparent calc(66.6% + 1px)),linear-gradient(transparent calc(33.3% - 1px),rgba(255,255,255,.22) 33.3%,transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),rgba(255,255,255,.22) 66.6%,transparent calc(66.6% + 1px))}
+#viseur .tl{position:absolute;top:2.4rem;left:7.2vw;display:flex;gap:1.6rem;align-items:center;font-size:1.7rem}
+#viseur .tl b{background:#ffc81e;color:#15110a;padding:.3rem .9rem;border-radius:.6rem;letter-spacing:.08em;text-shadow:none}
+#viseur .cad{position:absolute;left:0;top:0;transition:transform .12s linear,width .12s linear,height .12s linear}
+#viseur .cad u{position:absolute;width:2.2rem;height:2.2rem;border:.35rem solid rgba(255,255,255,.85);border-right:0;border-bottom:0}
+#viseur .cad u:nth-child(2){right:0;transform:rotate(90deg)}#viseur .cad u:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}#viseur .cad u:nth-child(4){left:0;bottom:0;transform:rotate(270deg)}
+#viseur[data-e="3"] .cad u,#viseur[data-e="4"] .cad u{border-color:#ffc81e}
+#viseur p{position:absolute;left:5.5vw;right:13vw;bottom:7rem;margin:0;text-align:center;font-size:2.4rem;font-weight:700}
+#viseur[data-e="3"] p{color:#ffd64a}
+#viseur .ai{position:absolute;left:5.5vw;right:13vw;bottom:2.4rem;text-align:center;font-size:1.5rem;opacity:.92}
+#viseur .ai b{display:inline-block;background:rgba(10,10,13,.75);border:1px solid rgba(255,255,255,.35);border-radius:.5rem;padding:.15rem .7rem;margin:0 .4rem 0 1.4rem}
+#viseur .bt{position:absolute;right:6.5vw;top:50%;width:7rem;height:7rem;margin:-3.5rem -3.5rem 0 0;border-radius:50%;border:.45rem solid #fff}
+#viseur .bt s{position:absolute;inset:.45rem;border-radius:50%;background:#fff}
+#viseur[data-e="3"] .bt s{background:#ffc81e}
+#viseur .fl{position:absolute;inset:0;background:#fff;opacity:0}#viseur .fl.on{animation:eclair .45s ease-out}
+@keyframes eclair{0%{opacity:.95}100%{opacity:0}}
+#viseur figure{position:absolute;left:50%;top:46%;margin:0;transform:translate(-56%,-50%) rotate(-2deg);background:#f7f4ec;padding:1.4rem 1.4rem .4rem;box-shadow:0 2rem 5rem rgba(0,0,0,.6);animation:tirage .35s ease-out}
+#viseur figure[hidden]{display:none}#viseur canvas{display:block;width:min(56vw,96rem);height:auto}
+#viseur figcaption{color:#17140e;text-align:center;font-weight:800;font-size:2.8rem;padding:.7rem 0 .8rem;letter-spacing:.06em;text-shadow:none}
+@keyframes tirage{from{transform:translate(-56%,-40%) rotate(3deg) scale(.9);opacity:0}}
+body.vise #hud,body.vise #consigne,body.vise #sous{visibility:hidden!important}
+body.calme #viseur .fl.on{animation-duration:.2s;opacity:0}
