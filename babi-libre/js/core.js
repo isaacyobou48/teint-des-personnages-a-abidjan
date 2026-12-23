@@ -2,6 +2,8 @@
 (() => {
 const G = window.G = window.G || {}, T = THREE, V3 = T.Vector3;
 const SUN = G.SUN = new V3(-.62, .52, .56).normalize(), sv = `vec3(${SUN.x.toFixed(5)},${SUN.y.toFixed(5)},${SUN.z.toFixed(5)})`;
+/* direction de la lumière : même azimut que le soleil du ciel, hauteur propre à chaque ambiance (degrés) */
+const EL0 = Math.asin(SUN.y)*180/Math.PI, LUM = G.LUM = SUN.clone(), uEl = G.uEl = { value: EL0/90 }; G.hauteur = d => { const e = d*Math.PI/180, h = Math.cos(e)/Math.hypot(SUN.x, SUN.z); LUM.set(SUN.x*h, Math.sin(e), SUN.z*h); uEl.value = d/90; }; G.hauteur(49);
 G.time = { value: 0 }; G.night = { value: 0 }; G.skyMode = { value: 0 }; G.skyT = { value: new T.Vector3(1, 1, 1) };
 
 /* ---------- brume accordée au ciel ---------- */
@@ -147,7 +149,7 @@ vec3 gN; float gR, gMt;`)
 };
 /* rendu unique de la carte d’ombre du décor */
 G.bakeStatic = (renderer, scene, group, size, signTex, box) => {
-  const c = new T.OrthographicCamera(-1, 1, 1, -1, 1, 900), ctr = new V3((box[0]+box[1])/2, 0, (box[2]+box[3])/2); c.position.copy(ctr).addScaledVector(SUN, 450); c.lookAt(ctr); c.updateMatrixWorld();
+  const c = new T.OrthographicCamera(-1, 1, 1, -1, 1, 900), ctr = new V3((box[0]+box[1])/2, 0, (box[2]+box[3])/2); c.position.copy(ctr).addScaledVector(LUM, 450); c.lookAt(ctr); c.updateMatrixWorld();
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const x of [box[0], box[1]]) for (const z of [box[2], box[3]]) for (const y of [0, 14]) { const p = new V3(x, y, z).applyMatrix4(c.matrixWorldInverse); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
   Object.assign(c, { left: x0, right: x1, bottom: y0, top: y1 }); c.updateProjectionMatrix();
   const rt = new T.WebGLRenderTarget(size, size, { generateMipmaps: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter }), d = new T.DepthTexture(size, size, T.UnsignedIntType); d.minFilter = d.magFilter = T.LinearFilter; d.compareFunction = T.LessEqualCompare; rt.depthTexture = d;
@@ -159,9 +161,9 @@ G.bakeStatic = (renderer, scene, group, size, signTex, box) => {
 };
 /* ciel */
 G.makeSky = (tex) => {
-  const DEC = `uniform sampler2D tS; uniform float uE; vec3 skyc(vec3 d){ float a = atan(d.z, d.x)/6.2831853 + .5, e = asin(clamp(d.y, -1., 1.))/1.5707963; vec3 c = textureLod(tS, vec2(a, 1. - clamp(e, .004, .998)), 0.).rgb; c = pow(c, vec3(2.2)); return -log(max(1. - c, .012))/1.15; }`;
-  const m = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: { tS: { value: tex }, uE: { value: 1 }, uB: { value: 0 }, uMode: G.skyMode }, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }',
-    fragmentShader: `varying vec3 vD; uniform float uB, uMode; ${DEC}${HAZE} ${SKYG} float hs(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.7))) * 43758.5453); } void main(){ vec3 d = normalize(vD); vec3 c = skyc(d); if (uB > .5) { c = min(c, 2.2); c = mix(vec3(.23,.20,.165), c, smoothstep(-.03, .03, d.y)); } else { c = mix(gHaze(d), c, smoothstep(.0, .055, d.y)); float s = dot(d, ${sv}); c += vec3(14.,11.,7.5)*smoothstep(.99982, .99993, s); } if (uMode > .001) { c = skyGrade(c, d); if (uMode > 1.) { vec3 q = floor(d*210.); float st = step(.9985, hs(q)) * smoothstep(.05, .35, d.y); c += vec3(.8,.85,1.) * st * (uMode-1.) * .7; } } gl_FragColor = vec4(c, 1.); }` });
+  const DEC = `uniform sampler2D tS; uniform float uE, uEl; uniform vec3 uL; vec3 skyc(vec3 d){ float a = atan(d.z, d.x)/6.2831853 + .5, e = asin(clamp(d.y, -1., 1.))/1.5707963; vec3 c = textureLod(tS, vec2(a, 1. - clamp(e, .004, .998)), 0.).rgb; c = pow(c, vec3(2.2)); return -log(max(1. - c, .012))/1.15; }`;
+  const m = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: { tS: { value: tex }, uE: { value: 1 }, uB: { value: 0 }, uMode: G.skyMode, uEl, uL: { value: LUM } }, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }',
+    fragmentShader: `varying vec3 vD; uniform float uB, uMode; ${DEC}${HAZE} ${SKYG} float hs(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.7))) * 43758.5453); } void main(){ vec3 d = normalize(vD); vec3 c = skyc(d); if (uB > .5) { c = min(c, 2.2); c = mix(vec3(.23,.20,.165), c, smoothstep(-.03, .03, d.y)); } else { c = mix(gHaze(d), c, smoothstep(.0, .055, d.y)); float s = dot(d, uL); c += vec3(14.,11.,7.5)*smoothstep(.99982, .99993, s); s = max(s, 0.); c += (vec3(1., .84, .60)*pow(s, 420.)*1.1 + vec3(1., .90, .74)*pow(s, 26.)*.16)*step(uMode, 1.); } if (uB < .5) { float bl = clamp((c.b - c.r)*1.6, 0., 1.)*(1. - min(uMode, 1.)); c = mix(c, c*vec3(.62, .86, 1.16), bl); } if (uMode > .001) { c = skyGrade(c, d); if (uMode > 1.) { vec3 q = floor(d*210.); float st = step(.9985, hs(q)) * smoothstep(.05, .35, d.y); c += vec3(.8,.85,1.) * st * (uMode-1.) * .7; } } gl_FragColor = vec4(c, 1.); }` });
   const sky = new T.Mesh(new T.SphereGeometry(10, 48, 32), m); sky.frustumCulled = false; sky.renderOrder = 50; return sky;
 };
 G.rng = seed => { let s = seed >>> 0 || 1; const f = () => { s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 >>> 0; let t = s; t = Math.imul(t ^ (t >>> 13), 3266489909) >>> 0; return ((t ^ (t >>> 16)) >>> 0) / 4294967296; }; f.r = (a, b) => a + (b-a)*f(); f.i = n => Math.floor(f()*n); f.p = a => a[Math.floor(f()*a.length)]; f.s = v => v === undefined ? s : (s = v); return f; };

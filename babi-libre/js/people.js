@@ -1,7 +1,7 @@
 /* Personnages : maillages partagés, poses calculées sur le CPU, dessin instancié. */
 (() => {
 const G = window.G = window.G || {};
-const NB = 28, W = NB * 3 + 10, MAXP = 240;
+const NB = 28, W = NB * 3 + 10, MAXP = 400;
 const B = G.BONES = {}; // nom d'os -> index
 const V3 = THREE.Vector3;
 
@@ -314,8 +314,8 @@ class Crowd {
     for (const p of L) {
       p.tick(dt); if (p.hidden) { p.visible = false; continue; }
       const dist = p.dist; this.sp.center.set(p.pos.x, p.pos.y + .9, p.pos.z); const near = dist < 22;
-      p.visible = dist < this.maxDist && row < MAXP && (near || this.fr.intersectsSphere(this.sp)); if (!p.visible) continue;
-      if (dist < 25 || p.ik || (this.frame + p.stagger) % (dist < 45 ? 2 : 4) === 0 || !p.posed) { p.pose(); p.posed = true; }
+      p.visible = dist < this.maxDist && row < MAXP && !(dist < 2.2 && this.pres > 0 && !p.moi && (p.pos.x-cp.x)**2+(p.pos.z-cp.z)**2 < this.pres*this.pres) && (near || this.fr.intersectsSphere(this.sp)); if (!p.visible) continue;
+      if (dist < 25 || p.ik && dist < 38 || (this.frame + p.stagger) % (dist < 45 ? 2 : 4) === 0 || !p.posed) { p.pose(); p.posed = true; }
       const de = dist/zo, k = de < this.lodDist ? 0 : de < this.lod2 ? 1 : 2, X = p.parts; p.lod = k; if (!k) this.n0++; else if (k === 1) this.n1++; for (const n of X.l) { const T = this.parts[n] || this.part(n), l = T.lods[k]; if (!l) continue; l.row.array[l.n++] = row; if (!k) { if (T.fur && !X.chapeau) T.fur.row.array[T.fur.n++] = row; if (T.barbe) T.barbe.row.array[T.barbe.n++] = row; } }
       // matrices de peau déjà placées dans le monde
       const c = Math.cos(p.yaw), s = Math.sin(p.yaw), S = p.scale, Q = p.Q, P = p.P, R = p.rest; let o = row * W * 4;

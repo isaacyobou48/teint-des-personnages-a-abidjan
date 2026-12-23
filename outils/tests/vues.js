@@ -1,0 +1,7 @@
+/* photos de comparaison dans le vrai jeu : V="nom,x,z,yaw,amb,mode;…" mode : pied, course, moto ; Q=haute */
+const T = process.env.O || require('path').join(process.env.BABI_TRAVAIL || __dirname+'/../../travail', 'it/vue_');
+module.exports = async (p, shot, ev) => { for (const s of process.env.V.split(';')) { const [n, x, z, yaw, amb, mode] = s.split(','); const t0 = Date.now();
+ await ev(async a => { const g = G.game, h = g.player, R0 = g.post.render; g.post.render = () => {}; G.UI.seen = { pied: 9, ded: 9, arme: 9, volant: 9 }; g.opt.qual = 'haute'; g.quality(); g.opt.mini = 1; if (h.car) h.leave(true); await play(a.x, a.z, a.yaw, a.amb); g.cam.yaw = a.yaw; g.cam.snap = 1; await run(30, 1/20);
+  if (a.mode === 'moto') { const v = g.fleet.list.find(v => v.t.moto && !v.ai) || g.fleet.list.find(v => v.t.moto); v.pos.set(a.x, v.pos.y, a.z); v.yaw = a.yaw; h.enter(v); g.cam.yaw = a.yaw; g.cam.snap = 1; K('KeyW'); await run(46, 1/24); K(); } else if (a.mode === 'course') { K('KeyW', 'ShiftLeft'); await run(36, 1/24); K(); } else await run(24, 1/24); g.post.render = R0; await run(2, 1/24); },
+  { x: +x, z: +z, yaw: +yaw, amb: amb || 'jour', mode });
+ await shot(T+n); console.log(n, Date.now()-t0, 'ms', await ev(() => JSON.stringify({ c: G.game.post.info, peds: G.game.peds.list.length, near: G.game.peds.list.filter(q => q.p.pos.distanceTo(G.game.player.p.pos) < 25).length, v: G.game.player.car?.v }))); } };

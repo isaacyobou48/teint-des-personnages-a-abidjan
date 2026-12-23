@@ -5,14 +5,14 @@ G.ut = { cl, rnd, pick, ang, turn: (a, b, k) => a+cl(ang(b-a), -k, k) };
 
 /* ---------- réseau ---------- */
 const net = G.net = { nodes: [], edges: [] };
-G.buildNet = () => {
-  const R = W.roads.map(r => { const h = r.x1-r.x0 > r.z1-r.z0; return { h, c: h ? (r.z0+r.z1)/2 : (r.x0+r.x1)/2, a: h ? r.x0 : r.z0, b: h ? r.x1 : r.z1, w: h ? r.z1-r.z0 : r.x1-r.x0, k: r.k }; }).sort((p, q) => p.a-q.a), M = [];
+G.buildNet = (L = W.roads) => {
+  const R = L.map(r => { const h = r.x1-r.x0 > r.z1-r.z0; return { h, c: h ? (r.z0+r.z1)/2 : (r.x0+r.x1)/2, a: h ? r.x0 : r.z0, b: h ? r.x1 : r.z1, w: h ? r.z1-r.z0 : r.x1-r.x0, k: r.k }; }).sort((p, q) => p.a-q.a), M = [];
   for (const r of R) { const m = M.find(q => q.h === r.h && Math.abs(q.c-r.c) < 2 && r.a <= q.b+15 && r.b >= q.a-15); if (m) { m.a = Math.min(m.a, r.a); m.b = Math.max(m.b, r.b); m.w = Math.min(m.w, r.w); if (r.k < m.k) m.k = r.k; } else M.push({ ...r }); }
   const N = net.nodes; const node = (x, z) => { let n = N.find(q => hyp(q.x-x, q.z-z) < 3); if (!n) N.push(n = { i: N.length, x, z, e: [], r: 0 }); return n; };
   for (const r of M) r.p = []; for (const h of M) if (h.h) for (const v of M) if (!v.h && v.c > h.a-10 && v.c < h.b+10 && h.c > v.a-10 && h.c < v.b+10) { const n = node(v.c, h.c); n.r = Math.max(n.r, h.w/2, v.w/2); h.p.push([v.c, n]); v.p.push([h.c, n]); }
   for (const r of M) { r.p.sort((p, q) => p[0]-q[0]); if (r.b-r.a > 40) { if (!r.p.length || r.p[0][0]-r.a > 25) { const n = r.h ? node(r.a+3, r.c) : node(r.c, r.a+3); r.p.unshift([r.a+3, n]); } const q = r.p[r.p.length-1]; if (r.b-q[0] > 25) { const n = r.h ? node(r.b-3, r.c) : node(r.c, r.b-3); r.p.push([r.b-3, n]); } }
     for (let i = 1; i < r.p.length; i++) { const A = r.p[i-1][1], B = r.p[i][1]; if (A === B) continue; const L = hyp(A.x-B.x, A.z-B.z), e = { A, B, L, w: r.w, k: r.k, dv: Math.abs(A.x) < 1 && Math.abs(B.x) < 1 && Math.min(A.z, B.z) > -1230 && Math.max(A.z, B.z) < -920 ? 1 : 0 }; net.edges.push(e); A.e.push(e); B.e.push(e); } }
-  net.roads = M;
+  net.roads = (net.roads || []).concat(M);
 };
 const near = (x, z) => { let b = null, bd = 1e9; for (const e of net.edges) { const dx = e.B.x-e.A.x, dz = e.B.z-e.A.z, t = cl(((x-e.A.x)*dx+(z-e.A.z)*dz)/(e.L*e.L), 0, 1), px = e.A.x+dx*t, pz = e.A.z+dz*t, d = hyp(px-x, pz-z); if (d < bd) { bd = d; b = { e, t, x: px, z: pz, d }; } } return b; };
 net.near = near;
@@ -53,7 +53,7 @@ G.Traffic = Traffic;
 const SK = [[1, 1, 1], [1, 1, 1], [.96, .95, .94], [1.04, 1.03, 1.02]], TP = [[.92, .92, .9], [.8, .12, .1], [.12, .3, .62], [.95, .75, .15], [.12, .5, .3], [.2, .2, .22], [.85, .45, .12], [.5, .2, .5], [.62, .8, .9], [.9, .6, .6]], BT = [[.16, .2, .3], [.22, .2, .18], [.12, .12, .13], [.5, .42, .3], [.3, .34, .4], [.35, .25, .18]];
 G.randTint = f => ({ skin: pick(SK), top: pick(TP), bot: pick(BT), head: pick(TP), shoe: pick([[.9, .9, .9], [.2, .2, .2], [.5, .3, .2]]) });
 class Peds {
-  constructor(g) { this.g = g; this.list = []; this.max = 46; this.vend = []; this.t = 0; for (const s of W.spots) s.o = null; W.lines = [[147, -138, 147, 118], [153, 118, 153, -138], [150, -210, 150, -160], [-11.6, -136, -11.6, -26], [11.6, 26, 11.6, 118], [182, 474, 446, 474], [182, 468, 446, 468], ...(W.lignes || [])]; }
+  constructor(g) { this.g = g; this.list = []; this.max = 46; this.vend = []; this.t = 0; for (const s of W.spots) s.o = null; W.lines = [[150, -210, 150, -160], [-11.6, -136, -11.6, -26], [11.6, 26, 11.6, 118], [182, 474, 446, 474], [182, 468, 446, 468], ...(W.lignes || [])]; }
   type(x, z) { return G.VIE ? G.VIE.type(x, z) : pick(['man', 'man', 'manS', 'man', 'lady', 'ladyD', 'lady', 'ladyD', 'man', 'manS', 'junior', 'moussa']); }
   add(x, z, o = {}) { const t = o.type || this.type(x, z), p = this.g.crowd.add(t, { x, y: W.ground(x, z), z, yaw: rnd(0, 6), tint: G.randTint(), wax: Math.floor(Math.random()*4), scale: rnd(.95, 1.05), clip: 'walk', phone: 0 }); const q = { p, v: rnd(1.05, 1.6), st: 'walk', dir: Math.random() < .5 ? 1 : -1, hp: 40, off: rnd(-.9, .9), ...o }; q.clip = pick(t.startsWith('lad') || t === 'lady' ? ['walkF', 'walkF', 'walk'] : ['walk', 'walk', 'walk2']); p.ped = q; this.list.push(q); return q; }
   spawn(init) { const f = this.g.focus, near = init ? 9 : 55, far = init ? 85 : 95; const LL = Math.random() < (G.VIE?.z === 'Marché' ? .62 : .3) ? W.lines.filter(l => Math.min(l[0], l[2]) < f.x+far && Math.max(l[0], l[2]) > f.x-far && Math.min(l[1], l[3]) < f.z+far && Math.max(l[1], l[3]) > f.z-far) : []; if (LL.length) { const l = pick(LL), t = Math.random(), x = l[0]+(l[2]-l[0])*t, z = l[1]+(l[3]-l[1])*t, d = hyp(x-f.x, z-f.z); if (d > near && d < far) return this.add(x+rnd(-1, 1), z, { line: l, road: 1 }); } const B = W.blocks.filter(b => b.walk && f.x > b.x0-far && f.x < b.x1+far && f.z > b.z0-far && f.z < b.z1+far); if (!B.length) return; for (let k = 0; k < 8; k++) { const b = pick(B), i = b.sw*rnd(.27, .45), per = 2*(b.x1-b.x0+b.z1-b.z0-4*i), s = Math.random()*per, q = this.at(b, s, i), d = hyp(q[0]-f.x, q[1]-f.z); if (d > near && d < far) return this.add(q[0], q[1], { b, s, i }); } }
