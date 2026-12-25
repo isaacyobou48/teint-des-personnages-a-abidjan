@@ -6,20 +6,24 @@
 <meta name="claude:search" content="Babi Libre : jeu d’action 3D en monde ouvert à Abidjan, jouable sur MacBook et PC au clavier, à la souris ou à la manette. Chapitre 1 « Retour à Babi » en 10 missions, quatre activités, conduite, moto-taxi, combat, police, carte, garage et progression. Un jeu conçu par Isaac Yobou ; le nom du héros se change. Quartiers : Treichville, Plateau, Marcory, Port-Bouët, Adjamé, Cocody, Yopougon.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cadre.css">
 </head>
 <body>
 <canvas id="vue" tabindex="-1" aria-label="Vue du jeu"></canvas>
 <div id="hud" hidden>
+  <img id="marque" src="img/logo.webp" alt="">
   <section id="obj" class="box" hidden><h2></h2><p></p><div class="dist"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg><span></span></div><div class="chrono" hidden></div></section>
+  <section id="sante" aria-label="Santé"><div class="pers"><i></i><div><u><b></b></u><s><b></b></s></div></div><div class="pers" hidden><i></i><div><u><b></b></u></div></div></section>
   <section id="fric" class="box"><b></b><i id="etoiles" aria-label="Niveau de recherche"></i></section>
   <div id="boss" hidden><span></span><i><b></b></i></div>
   <div id="radar"><canvas id="mini" width="400" height="400"></canvas><div class="barre vie"><svg viewBox="0 0 24 24"><path d="M12 21S3 14.6 3 8.6A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 9 2.6C21 14.6 12 21 12 21z"/></svg><i><b></b></i></div><div class="barre nrj"><svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.8h-6z"/></svg><i><b></b></i></div></div>
-  <div id="vit" hidden><canvas width="380" height="380"></canvas><b>0</b><span>KM/H</span></div>
+  <div id="vit" hidden><canvas width="380" height="380"></canvas><b>0</b><span>KM/H</span><em>D</em></div>
   <div id="tarif" class="box" hidden><b></b><span></span></div>
   <div id="aide"></div>
   <div id="nomveh"></div>
   <div id="quartier"></div>
   <div id="radio" aria-live="polite"></div>
+  <div id="consigne" style="opacity:0"><svg class="ik" viewBox="0 0 24 24"></svg><span></span></div>
   <div id="inviter" hidden><kbd></kbd><span></span></div>
   <div id="tenir" hidden><span></span><i><b></b></i></div>
 </div>
@@ -29,7 +33,7 @@
 <div id="gros" hidden><h1></h1><p></p></div>
 <main id="ecran"></main>
 <div id="voile"></div>
-<div id="charge"><img src="img/titre.webp" alt="Babi Libre — Abidjan, c’est notre terrain !"><div class="cb"><p id="cmsg">Chargement…</p><i><b></b></i><small id="castuce"></small><small class="par">Un jeu conçu par Isaac Yobou</small></div></div>
+<div id="charge"><img src="img/logo.webp" alt="Babi Libre — Abidjan, c’est notre terrain !"><div class="cb"><p id="cmsg">Chargement 0 %</p><i><b></b></i><small id="castuce"></small><small class="par">Un jeu conçu par Isaac Yobou</small></div></div>
 <script src="js/three.min.js"></script>
 <script src="js/core.js"></script>
 <script src="js/people.js"></script>

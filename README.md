@@ -1,15 +1,30 @@
 # teint-des-personnages-a-abidjan
 
 **BABI LIBRE — Abidjan, c’est notre terrain !**
-Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.0.0.
+Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.3.0.
 
 Isaac revient à Abidjan : 7 chapitres, 27 missions, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
+
+Depuis la version 2.1 : voyages dans six villes de l’intérieur (Yamoussoukro, Bouaké, Korhogo, Man, San-Pédro, Abengourou), messages reçus sur le téléphone, marchés et gares pleins de monde, habitants aux balcons, animaux, roue des armes, film d’ouverture et caméra cinéma.
+
+Nouveau dans la version 2.2 : interface refaite d’après les maquettes d’Isaac Yobou, boutique Blanchon, 36 espèces d’animaux et leurs cris, le parc de la Comoé (éléphants, lions, hippopotames, crocodiles, chimpanzés… loin des villes), la route nationale, et cinq missions de plus : quatre dans le pays (« Sur la piste du nord », « Le convoi de Man », « Les quais de San-Pédro », « Safari photo ») et « Direction Plateau ».
+
+Nouveau dans la version 2.2.1 : la mission 6 ne se fige plus, et tous les personnages parlent avec des voix tirées de l’enregistrement d’Isaac Yobou (dans les installeurs seulement, pas dans ce dépôt public).
+
+Nouveau dans la version 2.3 :
+
+- **Taxi au téléphone** (« Babi Course », marque inventée) : commande, chauffeur qui roule vraiment jusqu’au joueur, appel, trajet, consignes dites ou écrites, prix, paiement fictif, note. Taxi compteur et wôrô-wôrô à héler dans la rue, avec négociation.
+- **Conversations libres** avec les habitants, au clavier ou au micro (voir plus bas).
+- **Isaac refait** d’après ses deux images, visages plus détaillés, habitacles en vue intérieure, quartier Blanchon (Bingerville) tracé d’après les données OpenStreetMap.
+
+Le jeu marche sans Internet et avec Internet. Deux choses seulement demandent une connexion : les conversations en ligne (facultatives) et la station « Mes clips », qui affiche le lecteur officiel YouTube avec les liens du joueur ; hors connexion, la radio du jeu prend le relais. Les chansons ajoutées par le joueur (mp3 ou mp4) restent sur son ordinateur.
 
 ## Ce que contient le dépôt
 
 | Dossier | Contenu |
 |---|---|
-| `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 661 voix, musiques) |
+| `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 754 voix, musiques) |
+| `babi-libre/assets/sons/moi/` | absent du dépôt : l’enregistrement d’Isaac Yobou et les voix des personnages qui en sont tirées ; sans ce dossier, le jeu prend les voix de `assets/sons/v/` |
 | `babi-libre-app/` | l’application Mac et Windows (Electron) et `construire.sh`, qui fabrique les installeurs |
 | `scenario-babi-libre.md` | le scénario complet (dévoile les fins) |
 | `outils/tests/` | le programme qui joue les missions et contrôle le jeu |
@@ -19,6 +34,15 @@ Isaac revient à Abidjan : 7 chapitres, 27 missions, 3 fins au choix, 13 commune
 | `outils/fabrication/` | les scripts qui ont servi pour les textures, les modèles et les animations, gardés pour mémoire |
 
 Les installeurs (`.dmg`, `.exe`) ne sont pas dans le dépôt : ils se refabriquent avec `construire.sh`, et GitHub refuse les fichiers de plus de 100 Mo.
+
+## Les conversations libres
+
+Touches : **E** aborder, **T** écrire, **V** parler au micro, **R** répondre, **Échap** quitter, **Flèche haut** téléphone.
+
+- **Sans connexion, gratuit** : le jeu comprend les phrases avec ses propres règles (`babi-libre/js/cerveau.js`), chaque habitant a une identité, un caractère et une mémoire. Dans l’application, un moteur de parole local (`babi-libre-app/parole.js`) dit les réponses et transcrit le micro. Ces voix sont synthétiques, en français standard ; les missions et les répliques de rue gardent les voix enregistrées.
+- **En ligne, facultatif et payant** : dans Paramètres, le joueur peut mettre sa propre clé du service Claude (Anthropic). Les réponses deviennent plus libres. Coût indicatif : de l’ordre d’un centime de dollar américain par réponse ou moins, payé directement au service. La clé est chiffrée sur l’ordinateur. Partent alors la fiche du personnage, la situation dans le jeu et le texte de la conversation, jamais le son du micro. Ce mode n’a été essayé qu’avec un serveur d’imitation.
+
+Pour joindre le moteur de parole aux installeurs : `PAROLE=…` avec `construire.sh` (voir `outils/parole/prepare.sh`).
 
 ## Jouer depuis les sources
 
@@ -37,6 +61,20 @@ outils/tests/suite.sh "01 02 03" 300 0
 ```
 
 Le premier nombre est la durée maximale en secondes, le second le choix de réponse (0, 1 ou 2).
+
+Pour jouer une mission comme un vrai joueur (à pied, au volant, avec la circulation et les dialogues) et relever la moindre erreur :
+
+```
+cd outils/tests && M=06 G=3 V=20 T=900 PAS=0.05 node jeu.cjs conduite.js 640x360
+```
+
+Pour vérifier la radio avec et sans connexion : `node jeu.cjs clips.js 1280x720`, puis la même commande avec `SANS=1` ou `REFUS=1`.
+
+Pour vérifier que chaque bouton de chaque page est visible et cliquable, à cinq tailles d’écran :
+
+```
+cd outils/tests && node jeu.cjs boutons.js 1280x720
+```
 
 ## Fabriquer les installeurs
 

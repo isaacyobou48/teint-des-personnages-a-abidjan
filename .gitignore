@@ -13,3 +13,5 @@ __pycache__/
 .env.*
 *.pem
 *.key
+# voix enregistrées par des personnes : jamais publiées sans leur accord
+/babi-libre/assets/sons/moi/

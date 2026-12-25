@@ -1,3 +1,5 @@
-/* Le jeu ne reçoit que deux commandes : quitter et plein écran */
-const { contextBridge, ipcRenderer } = require('electron');
-contextBridge.exposeInMainWorld('babiApp', { quitter: () => ipcRenderer.send('quitter'), plein: () => ipcRenderer.send('plein') });
+/* Ce que le jeu peut demander à l’application : quitter, plein écran, faire parler, écouter le micro, converser en ligne. Il ne voit jamais la clé enregistrée. */
+const { contextBridge, ipcRenderer: i } = require('electron'), v = (n, x) => i.invoke(n, x);
+contextBridge.exposeInMainWorld('babiApp', { quitter: () => i.send('quitter'), plein: () => i.send('plein'),
+  parole: { etat: () => v('parole:etat'), prepare: () => v('parole:prepare'), dire: x => v('parole:dire', x), coupe: () => v('parole:coupe'), ecoute: pcm => v('parole:ecoute', pcm).then(r => r.t || ''), micro: () => v('parole:micro') },
+  ia: { etat: () => v('ia:etat'), regle: x => v('ia:regle', x), parle: x => v('ia:parle', x), teste: () => v('ia:teste') } });
