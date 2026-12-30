@@ -1,29 +1,36 @@
-# BABI LIBRE 2.3 : ce qui marche, ce qui reste à faire
+# BABI LIBRE 2.4 : ce qui marche, ce qui reste à faire
 
 ## Ce qui marche dans le jeu
 
-| Partie | Dans la version 2.3 |
+| Partie | Dans la version 2.4 |
 |---|---|
 | Histoire | 7 chapitres, 27 missions, 3 fins, plus 4 missions dans le pays et « Direction Plateau » |
-| Ville | 13 communes stylisées, Blanchon (Bingerville) tracé d'après la vraie carte OpenStreetMap, 6 villes de l'intérieur |
+| Abidjan grandeur nature | la vraie carte à l'échelle 1 : rues, maisons, lagune, relief et distances réelles d'après OpenStreetMap, sur les 13 communes et Grand-Bassam ; on y entre par le menu Jouer, la carte ou une mission « Abidjan » |
+| Missions « Abidjan » | 350 missions dans de vraies rues, 25 par commune, de 25 sortes (course, livraison, filature, enquête, feu à éteindre, animal perdu, photo de monument…) ; chacune a été jouée jusqu'au bout par un robot de contrôle |
+| Monuments | 14 construits à leur vraie place : Palais de la Culture, Cap Sud, cathédrale Saint-Paul, mosquée du Plateau, Tour F, Cité administrative, Hôtel Ivoire, stade d'Ébimpé, stade Félix-Houphouët-Boigny, La Pyramide, ponts Alassane-Ouattara et Henri-Konan-Bédié, port, aéroport |
+| Animaux | 10 espèces refaites (zébu, vache, chien, berger, chat, chèvre, mouton, poule, coq, margouillat) : elles marchent, broutent, se couchent ; à voir et à croiser, pas encore à nourrir ni à adopter |
+| Décor | matières photographiées, vrai ciel, arbres et palmiers feuille par feuille, herbe en brins qui plie au vent et sous les pas, ombres collées aux pieds |
 | Taxi | commande au téléphone, chauffeur visible qui roule jusqu'au joueur, appel, montée, consignes en route, arrêt pour un ami, prix, paiement fictif, pourboire, note, historique ; taxi, moto-taxi et wôrô-wôrô à héler, avec négociation ; voiture, van ou moto ; aussi à Yamoussoukro |
 | Conversations | clavier et micro avec les habitants, mémoire, caractère, négociation, appels, rendez-vous ; sans connexion ou en ligne avec la clé du joueur |
-| Voix | missions et rue : voix tirées de l'enregistrement du créateur du jeu ; conversations libres : voix synthétiques en français standard |
-| Habitants | identité, humeur, relations, réputation par quartier, réactions aux chocs, chutes, entraide, marchés, chiens et moutons |
+| Voix | missions et rue : voix tirées de l'enregistrement du créateur du jeu ; conversations libres et missions « Abidjan » : voix synthétiques en français standard |
+| Habitants | identité, humeur, relations, réputation par quartier, réactions aux chocs, chutes, entraide, marchés ; pagnes et tenues refaits |
 | Météo | pluie, orage, harmattan, brouillard, jour et nuit |
 | Caméra | première et troisième personne, à pied et en véhicule |
 | Machines | réglages Légère, Moyenne, Haute, Automatique ; « Légère » choisi d'office sur puce graphique Intel intégrée |
 
 ## Ce qui n'existe pas encore
 
-- Stade Félix-Houphouët-Boigny : billets, tribune, match simulé (seul le stade d'Ebimpé existe comme décor).
-- Aéroport : enregistrement, embarquement, cabine, vol. L'aéroport est un décor ; le voyage entre villes se fait par la route ou en car.
-- Achat et location de logements, travaux, factures ; hôtels ; restaurants avec service à table complet.
+- Nourrir, caresser et adopter un animal.
+- Saisir, déplacer ou casser n'importe quel objet : seuls les objets des missions et des activités se prennent.
+- Changer chaque vêtement un par un ; seules des tenues complètes se choisissent.
+- Besoins du corps (faim, fatigue), banque, achat et location de logements, travaux, factures, hôtels, restaurants avec service à table complet.
+- Entrer dans les bâtiments d'Abidjan grandeur nature : les façades sont vraies, pas les intérieurs. Les boutiques visitables sont dans la ville de l'histoire.
+- SCIAM, CAISTAB, Postel et la CCIA : à leur place et à leur hauteur, mais encore en immeubles ordinaires.
+- Stade : billets, tribune, match simulé. Aéroport : enregistrement, embarquement, vol.
 - Location de voiture, concessionnaire, vidange, pneus, usure.
 - Cinéma, billard, bowling, basket, salle de sport, piscine, mariages, camping.
-- Gbaka, bus SOTRA, train, hélicoptère : pas de trajet comme passager.
-- Vraie carte pour les autres quartiers et les autres villes : Blanchon seulement aujourd'hui.
-- Bagages dans le coffre du taxi.
+- Gbaka, bus, bateau-bus, train, hélicoptère : pas de trajet comme passager.
+- Les autres villes du pays sur la vraie carte : elles restent stylisées.
 
 ## Limites connues
 
