@@ -48,22 +48,31 @@ const L = G.L = { flat:0, asphalt:1, lava:2, dirt:3, walk:4, brick:5, plaster:6,
 const TS = [.5, .2, .2, .25, .3333, .62, .25, .5, .8, .33, .25, .9, .62, .66, .0385, .0385], RG = [.8, .88, .82, .97, .9, .9, .92, .88, .55, .95, 1, .85, .9, .6, .55, .55];
 
 /* ---------- constructeur de géométrie ---------- */
-const tv = new V3(), tn = new V3(), e1 = new V3(), e2 = new V3();
+const tv = new V3(), tn = new V3(), e1 = new V3(), e2 = new V3(), e3 = new V3(), VF = new Float32Array(0), VI = new Int8Array(0), VU = new Uint8Array(0), plus = (a, n) => { const b = new a.constructor(n); b.set(a); return b; };
+/* les sommets vont droit dans des tableaux compacts qui grandissent : aucun petit tableau jetable, la mémoire reste légère au chargement */
+/* une fois la forme confiée à la carte graphique, la copie du processeur est rendue (sur un Mac Intel, c’est la même mémoire) */
+const libre = G.libre = g => { const f = function () { if (g.attributes.position === this) { if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox(); } this.array = null; }; for (const k in g.attributes) if (!g.attributes[k].isInstancedBufferAttribute) g.attributes[k].onUpload(f); g.index?.onUpload(f); return g; };
+/* images décodées à part, puis rendues dès qu’elles sont sur la carte graphique */
+const enImage = b => new Promise((r, j) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => { URL.revokeObjectURL(u); r(i); }; i.onerror = () => { URL.revokeObjectURL(u); j(Error('image')); }; i.src = u; });
+G.image = async u => { const q = await fetch(u); if (!q.ok) throw Error(u); const b = await q.blob(); try { return await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); } catch { return enImage(b); } };
+G.rend = t => { t.onUpdate = () => { const i = t.image, d = i?.data !== undefined || t.isDataArrayTexture; t.onUpdate = null; if (i) t.source.data = d ? { data: null, width: i.width, height: i.height, depth: i.depth } : { width: i.width, height: i.height }; }; return t; };
+G.menage = () => { try { window.gc?.(); } catch { /* seulement dans l’application */ } };
 class GB {
-  constructor(signs) { this.P = []; this.N = []; this.U = []; this.C = []; this.M = []; this.I = []; this.n = 0; this.m = new T.Matrix4(); this.st = []; this.s = signs === false ? null : new GB(false); if (this.s) this.s.m = this.m; this.mat(0); this.ao = 1; }
+  constructor(signs) { this.cap = 0; this.n = 0; this.I = new Uint32Array(96); this.ni = 0; this.P = this.U = VF; this.N = VI; this.C = this.M = VU; this.m = new T.Matrix4(); this.st = []; this.s = signs === false ? null : new GB(false); if (this.s) this.s.m = this.m; this.mat(0); this.ao = 1; }
   mat(layer, c = [1, 1, 1], o = {}) { this.l = layer; this.c = c; this.r = o.r ?? RG[layer]; this.me = o.m ?? 0; this.k = o.k ?? 0; this.ts = o.s ?? TS[layer]; this.b = o.b ?? 0; return this; }
   push(x = 0, y = 0, z = 0, yaw = 0, s = 1, rx = 0, rz = 0) { this.st.push(this.m.clone()); const q = new T.Quaternion().setFromEuler(new T.Euler(rx, yaw, rz, 'YXZ')); this.m.multiply(new T.Matrix4().compose(new V3(x, y, z), q, typeof s === 'number' ? new V3(s, s, s) : new V3(...s))); return this; }
   pop() { this.m.copy(this.st.pop()); return this; }
   v(x, y, z, nx, ny, nz, u, v, ao = 1) {
-    tv.set(x, y, z).applyMatrix4(this.m); this.P.push(tv.x, tv.y, tv.z); tn.set(nx, ny, nz).transformDirection(this.m); this.N.push(tn.x*127, tn.y*127, tn.z*127, 0); this.U.push(u, v);
-    const c = this.c, a = Math.sqrt(ao*this.ao); this.C.push(Math.min(255, c[0]*a*255), Math.min(255, c[1]*a*255), Math.min(255, c[2]*a*255), this.k*255); this.M.push(this.l, this.r*255, this.me*255, this.b*255); return this.n++;
+    const i = this.n++; if (i >= this.cap) this.place(i+1); tv.set(x, y, z).applyMatrix4(this.m); tn.set(nx, ny, nz).transformDirection(this.m); const { P, N, U, C, M, c } = this, i3 = i*3, i4 = i*4, a = Math.sqrt(ao*this.ao)*255;
+    P[i3] = tv.x; P[i3+1] = tv.y; P[i3+2] = tv.z; N[i4] = tn.x*127; N[i4+1] = tn.y*127; N[i4+2] = tn.z*127; U[i*2] = u; U[i*2+1] = v; C[i4] = Math.min(255, c[0]*a); C[i4+1] = Math.min(255, c[1]*a); C[i4+2] = Math.min(255, c[2]*a); C[i4+3] = this.k*255; M[i4] = this.l; M[i4+1] = this.r*255; M[i4+2] = this.me*255; M[i4+3] = this.b*255; return i;
   }
-  tri(a, b, c) { this.I.push(a, b, c); }
+  place(n) { const k = this.cap = Math.max(n, this.cap < 64 ? 64 : this.cap < 60000 ? this.cap*2 : Math.round(this.cap*1.5)); this.P = plus(this.P, k*3); this.N = plus(this.N, k*4); this.U = plus(this.U, k*2); this.C = plus(this.C, k*4); this.M = plus(this.M, k*4); }
+  tri(a, b, c) { const n = this.ni; if (n+3 > this.I.length) this.I = plus(this.I, Math.round(n*1.8)+96); const I = this.I; I[n] = a; I[n+1] = b; I[n+2] = c; this.ni = n+3; }
   /* quadrilatère a,b,c,d (sens trigo vu de face) ; uv en mètres × échelle */
   quad(a, b, c, d, o = {}) {
-    e1.set(b[0]-a[0], b[1]-a[1], b[2]-a[2]); e2.set(d[0]-a[0], d[1]-a[1], d[2]-a[2]); const w = e1.length(), h = e2.length(); const n = e1.clone().cross(e2).normalize(), t = this.ts, u0 = o.u || 0, v0 = o.v || 0, A = o.ao || [1, 1, 1, 1];
-    let uv = o.uv || [[u0, v0+h*t], [u0+w*t, v0+h*t], [u0+w*t, v0], [u0, v0]]; if (o.rot) uv = uv.map(p => [p[1], p[0]]);
-    const i = this.v(...a, n.x, n.y, n.z, ...uv[0], A[0]); this.v(...b, n.x, n.y, n.z, ...uv[1], A[1]); this.v(...c, n.x, n.y, n.z, ...uv[2], A[2]); this.v(...d, n.x, n.y, n.z, ...uv[3], A[3]); this.tri(i, i+1, i+2); this.tri(i, i+2, i+3); return this;
+    e1.set(b[0]-a[0], b[1]-a[1], b[2]-a[2]); e2.set(d[0]-a[0], d[1]-a[1], d[2]-a[2]); const w = e1.length(), h = e2.length(), n = e3.copy(e1).cross(e2).normalize(), x = n.x, y = n.y, z = n.z, A = o.ao, q = o.uv, R = o.rot; let u0, v0, u1, v1, u2, v2, u3, v3;
+    if (q) { u0 = q[0][0]; v0 = q[0][1]; u1 = q[1][0]; v1 = q[1][1]; u2 = q[2][0]; v2 = q[2][1]; u3 = q[3][0]; v3 = q[3][1]; } else { const t = this.ts; u0 = u3 = o.u || 0; v2 = v3 = o.v || 0; u1 = u2 = u0+w*t; v0 = v1 = v2+h*t; }
+    const i = this.v(a[0], a[1], a[2], x, y, z, R ? v0 : u0, R ? u0 : v0, A ? A[0] : 1); this.v(b[0], b[1], b[2], x, y, z, R ? v1 : u1, R ? u1 : v1, A ? A[1] : 1); this.v(c[0], c[1], c[2], x, y, z, R ? v2 : u2, R ? u2 : v2, A ? A[2] : 1); this.v(d[0], d[1], d[2], x, y, z, R ? v3 : u3, R ? u3 : v3, A ? A[3] : 1); this.tri(i, i+1, i+2); this.tri(i, i+2, i+3); return this;
   }
   /* boîte [x0,x1]×[y0,y1]×[z0,z1] ; f : faces à garder parmi 'xXyYzZ' ; ab : assombrissement du bas */
   box(x0, y0, z0, x1, y1, z1, o = {}) {
@@ -105,9 +114,10 @@ class GB {
     for (let j = 0; j < nr-1; j++) for (let i = 0; i < nc-1; i++) { const a = i0+j*nc+i, b = a+nc; if (o.flip) { this.tri(a, b, a+1); this.tri(a+1, b, b+1); } else { this.tri(a, a+1, b); this.tri(a+1, b+1, b); } } return this; }
   /* recalcul des normales (seuil d’arête) depuis le triangle i0 */
   smooth(i0 = 0, crease = .6) {
-    const I = this.I, P = this.P, map = new Map(), fn = []; for (let k = i0; k < I.length; k += 3) { const [a, b, c] = [I[k]*3, I[k+1]*3, I[k+2]*3]; e1.set(P[b]-P[a], P[b+1]-P[a+1], P[b+2]-P[a+2]); e2.set(P[c]-P[a], P[c+1]-P[a+1], P[c+2]-P[a+2]); const n = e1.clone().cross(e2); fn.push(n); for (const q of [a, b, c]) { const key = `${Math.round(P[q]*400)},${Math.round(P[q+1]*400)},${Math.round(P[q+2]*400)}`; (map.get(key) || map.set(key, []).get(key)).push(fn.length-1); } }
-    const un = fn.map(n => n.clone().normalize()); for (let k = i0; k < I.length; k += 3) { const f = (k-i0)/3; for (let j = 0; j < 3; j++) { const q = I[k+j]*3, key = `${Math.round(P[q]*400)},${Math.round(P[q+1]*400)},${Math.round(P[q+2]*400)}`; tn.set(0, 0, 0); for (const g of map.get(key)) if (un[g].dot(un[f]) > crease) tn.add(fn[g]); tn.normalize();
-      const s = I[k+j], i = this.n++; P.push(P[s*3], P[s*3+1], P[s*3+2]); this.N.push(tn.x*127, tn.y*127, tn.z*127, 0); this.U.push(this.U[s*2], this.U[s*2+1]); for (let c = 0; c < 4; c++) { this.C.push(this.C[s*4+c]); this.M.push(this.M[s*4+c]); } I[k+j] = i; } } return this;
+    const I = this.I, n3 = this.ni, nf = (n3-i0)/3, F = new Float32Array(nf*3), H = new Float32Array(nf*3), map = new Map(), P0 = this.P, cle = q => (Math.round(P0[q]*400)+65536)*17179869184+(Math.round(P0[q+1]*400)+65536)*131072+Math.round(P0[q+2]*400)+65536;
+    for (let k = i0, f = 0; k < n3; k += 3, f++) { const a = I[k]*3, b = I[k+1]*3, c = I[k+2]*3; e1.set(P0[b]-P0[a], P0[b+1]-P0[a+1], P0[b+2]-P0[a+2]); e2.set(P0[c]-P0[a], P0[c+1]-P0[a+1], P0[c+2]-P0[a+2]); e1.cross(e2); F[f*3] = e1.x; F[f*3+1] = e1.y; F[f*3+2] = e1.z; e1.normalize(); H[f*3] = e1.x; H[f*3+1] = e1.y; H[f*3+2] = e1.z; for (let j = 0; j < 3; j++) { const q = cle(I[k+j]*3), l = map.get(q); if (l) l.push(f); else map.set(q, [f]); } }
+    const L = []; for (let k = i0; k < n3; k++) L.push(map.get(cle(I[k]*3)));
+    for (let k = i0; k < n3; k++) { const f = ((k-i0)/3 | 0)*3, s = I[k], i = this.n++; if (i >= this.cap) this.place(i+1); tn.set(0, 0, 0); for (const g of L[k-i0]) { const h = g*3; if (H[h]*H[f]+H[h+1]*H[f+1]+H[h+2]*H[f+2] > crease) { tn.x += F[h]; tn.y += F[h+1]; tn.z += F[h+2]; } } tn.normalize(); const { P, N, U, C, M } = this; P[i*3] = P[s*3]; P[i*3+1] = P[s*3+1]; P[i*3+2] = P[s*3+2]; N[i*4] = tn.x*127; N[i*4+1] = tn.y*127; N[i*4+2] = tn.z*127; U[i*2] = U[s*2]; U[i*2+1] = U[s*2+1]; for (let c = 0; c < 4; c++) { C[i*4+c] = C[s*4+c]; M[i*4+c] = M[s*4+c]; } I[k] = i; } return this;
   }
   /* panneau de l’atlas : centré en (x,y,z), face +z locale */
   sign(id, x, y, z, w, h, o = {}) {
@@ -115,7 +125,7 @@ class GB {
     const e = .0004, [u0, v0, uw, vh] = r, a = o.crop || [0, 0, 1, 1], U0 = u0+e+(uw-2*e)*a[0], V0 = v0+e+(vh-2*e)*a[1], U1 = u0+e+(uw-2*e)*a[2], V1 = v0+e+(vh-2*e)*a[3];
     s.quad([-W/2, -H/2, 0], [W/2, -H/2, 0], [W/2, H/2, 0], [-W/2, H/2, 0], { uv: [[U0, V1], [U1, V1], [U1, V0], [U0, V0]] }); s.pop(); return this;
   }
-  geo() { const g = new T.BufferGeometry(); if (!this.n) return null; g.setAttribute('position', new T.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.Float32BufferAttribute(this.U, 2)); g.setAttribute('aC', new T.BufferAttribute(new Uint8Array(this.C), 4, true)); g.setAttribute('aM', new T.BufferAttribute(new Uint8Array(this.M), 4, false)); g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.I) : new Uint16Array(this.I), 1)); return g; }
+  geo() { const n = this.n; if (!n) return null; const g = new T.BufferGeometry(), I = this.I; g.setAttribute('position', new T.BufferAttribute(this.P.slice(0, n*3), 3)); g.setAttribute('normal', new T.BufferAttribute(this.N.slice(0, n*4), 4, true)); g.setAttribute('uv', new T.BufferAttribute(this.U.slice(0, n*2), 2)); g.setAttribute('aC', new T.BufferAttribute(this.C.slice(0, n*4), 4, true)); g.setAttribute('aM', new T.BufferAttribute(this.M.slice(0, n*4), 4, false)); g.setIndex(new T.BufferAttribute(n > 65535 ? I.slice(0, this.ni) : Uint16Array.from(I.subarray(0, this.ni)), 1)); return libre(g); }
 }
 G.GB = GB;
 

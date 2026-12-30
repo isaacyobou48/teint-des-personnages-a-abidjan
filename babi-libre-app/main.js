@@ -11,6 +11,7 @@ app.setName('Babi Libre');
 app.setAboutPanelOptions({ applicationName: 'Babi Libre', applicationVersion: app.getVersion(), credits: 'Un jeu conçu par Isaac Yobou', copyright: '© 2026 Isaac Yobou' });
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('force_high_performance_gpu');
+app.commandLine.appendSwitch('js-flags', '--expose-gc'); /* le jeu fait le ménage lui-même à la fin des chargements */
 app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('disable-background-networking');
 protocol.registerSchemesAsPrivileged([{ scheme: 'babi', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);

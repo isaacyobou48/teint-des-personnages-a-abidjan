@@ -16,7 +16,7 @@ const pt = G.patch, DEHORS = s => [s*12, .8, 0], HAUT = [0, 14, 0];
 const fabrique = t => {
   if (CA.G[t.name] !== undefined) return CA.G[t.name]; if (t.moto || t.boat || t.part || t.trail || t.name === 'autocar') return CA.G[t.name] = null;
   G.HD = 1; let d; try { d = t.mk(); } finally { G.HD = 0; } if (!d.o || !d.gl) return CA.G[t.name] = null;
-  const { o, Q, tz, zb, zt, zq, zp, gc, yt, g: b } = d, W2 = o.W/2, H = o.H, F = (a, u, v) => d.F(a, u, v, 1), van = !!o.van, S = GAR[STY[t.name] || 'base'], [cH, cB, cG, cS, cC, cT, cF, cuir] = S, i0 = b.I.length;
+  const { o, Q, tz, zb, zt, zq, zp, gc, yt, g: b } = d, W2 = o.W/2, H = o.H, F = (a, u, v) => d.F(a, u, v, 1), van = !!o.van, S = GAR[STY[t.name] || 'base'], [cH, cB, cG, cS, cC, cT, cF, cuir] = S, i0 = b.ni;
   const sol = gc+.09, yb = o.hB, zS = zb-(van ? 1.02 : 1.12), yS = Math.min(H-.955, sol+(van ? .44 : .36)), xS = van ? W2*.50 : W2*.415, ty = z => Math.min(yt(z), yb+.02);
   const plast = (c, r = .62) => b.mat(L.flat, c, { r }), tissu = (c, k = 1) => cuir ? b.mat(L.flat, c.map(v => v*k), { r: .46 }) : b.mat(L.fabric, c.map(v => v*k*1.35), { r: .95, s: 5 });
   /* rangées de sièges : [z, places] */
