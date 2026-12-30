@@ -1,7 +1,7 @@
 # teint-des-personnages-a-abidjan
 
 **BABI LIBRE — Abidjan, c’est notre terrain !**
-Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.3.0.
+Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.4.0.
 
 Isaac revient à Abidjan : 7 chapitres, 27 missions, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
 

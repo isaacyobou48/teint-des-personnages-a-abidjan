@@ -8,20 +8,20 @@
 | Abidjan grandeur nature | la vraie carte à l'échelle 1 : rues, maisons, lagune, relief et distances réelles d'après OpenStreetMap, sur les 13 communes et Grand-Bassam ; on y entre par le menu Jouer, la carte ou une mission « Abidjan » |
 | Missions « Abidjan » | 350 missions dans de vraies rues, 25 par commune, de 25 sortes (course, livraison, filature, enquête, feu à éteindre, animal perdu, photo de monument…) ; chacune a été jouée jusqu'au bout par un robot de contrôle |
 | Monuments | 14 construits à leur vraie place : Palais de la Culture, Cap Sud, cathédrale Saint-Paul, mosquée du Plateau, Tour F, Cité administrative, Hôtel Ivoire, stade d'Ébimpé, stade Félix-Houphouët-Boigny, La Pyramide, ponts Alassane-Ouattara et Henri-Konan-Bédié, port, aéroport |
-| Animaux | 10 espèces refaites (zébu, vache, chien, berger, chat, chèvre, mouton, poule, coq, margouillat) : elles marchent, broutent, se couchent ; à voir et à croiser, pas encore à nourrir ni à adopter |
-| Décor | matières photographiées, vrai ciel, arbres et palmiers feuille par feuille, herbe en brins qui plie au vent et sous les pas, ombres collées aux pieds |
+| Animaux | 10 espèces refaites (zébu, vache, chien, berger, chat, chèvre, mouton, poule, coq, margouillat) : elles marchent, broutent, se couchent ; on peut les caresser, leur donner à manger, et adopter un chien ou un chat qui suit le joueur partout |
+| Objets | chaises, casiers, fûts, bidons, bancs, tables, poubelles, ballons : ils ont un poids, on les pousse, on les renverse, on les porte, on les pose, on les lance, on s'assoit dessus, une voiture les fait voler |
+| Décor | matières photographiées, vrai ciel, arbres et palmiers feuille par feuille, herbe en brins qui plie au vent et sous les pas, ombres collées aux pieds, pelouses et jardins au Plateau et à l'aéroport ; la nuit, les lampadaires proches éclairent vraiment le sol, les murs et les gens ; derrière les vitres, des pièces en perspective |
 | Taxi | commande au téléphone, chauffeur visible qui roule jusqu'au joueur, appel, montée, consignes en route, arrêt pour un ami, prix, paiement fictif, pourboire, note, historique ; taxi, moto-taxi et wôrô-wôrô à héler, avec négociation ; voiture, van ou moto ; aussi à Yamoussoukro |
 | Conversations | clavier et micro avec les habitants, mémoire, caractère, négociation, appels, rendez-vous ; sans connexion ou en ligne avec la clé du joueur |
 | Voix | missions et rue : voix tirées de l'enregistrement du créateur du jeu ; conversations libres et missions « Abidjan » : voix synthétiques en français standard |
 | Habitants | identité, humeur, relations, réputation par quartier, réactions aux chocs, chutes, entraide, marchés ; pagnes et tenues refaits |
 | Météo | pluie, orage, harmattan, brouillard, jour et nuit |
 | Caméra | première et troisième personne, à pied et en véhicule |
-| Machines | réglages Légère, Moyenne, Haute, Automatique ; « Légère » choisi d'office sur puce graphique Intel intégrée |
+| Machines | réglages Légère, Moyenne, Haute, Automatique ; « Légère » choisi d'office sur puce graphique Intel intégrée ; dans ce réglage la netteté s'adapte à la machine ; le jeu prend 1,3 Go au lieu de 3,5 à l'écran titre, 1,9 Go au lieu de 3,2 dans la vraie ville (mesuré sur Linux) ; si la carte graphique décroche, la partie est sauvegardée et le jeu se relance au même endroit |
 
 ## Ce qui n'existe pas encore
 
-- Nourrir, caresser et adopter un animal.
-- Saisir, déplacer ou casser n'importe quel objet : seuls les objets des missions et des activités se prennent.
+- Casser les objets, ouvrir chaque porte, chaque tiroir ou chaque robinet : seuls les objets listés plus haut se manipulent, et certains meubles de la maison d'Isaac.
 - Changer chaque vêtement un par un ; seules des tenues complètes se choisissent.
 - Besoins du corps (faim, fatigue), banque, achat et location de logements, travaux, factures, hôtels, restaurants avec service à table complet.
 - Entrer dans les bâtiments d'Abidjan grandeur nature : les façades sont vraies, pas les intérieurs. Les boutiques visitables sont dans la ville de l'histoire.

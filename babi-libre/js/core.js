@@ -50,7 +50,9 @@ if (uMb1.y > uMb0.y) { vec3 wP = cameraPosition + (vec4(-vViewPosition, 0.)*view
 SC.lights_fragment_begin = SC.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight );\n directLight.color *= gStatic;')
   .replace(/^/, '\nfloat gStatic = staticSun(vViewPosition, normalize(vNormal));\n');
 /* tout matériau éclairé passe par ici */
-G.lit = (mat, fn) => { const prev = mat.onBeforeCompile; mat.onBeforeCompile = (s, r) => { s.uniforms.uSS = SS.map; s.uniforms.uSM = SS.mat; s.uniforms.uSSon = SS.on; s.uniforms.uSSpx = SS.px; s.uniforms.uTime = G.time; s.uniforms.uNight = G.night; s.uniforms.uEau = G.eau; s.uniforms.uAverse = G.averse; s.uniforms.uLu = G.uLu; s.uniforms.tAb = G.ABR.map; s.uniforms.uAbB = G.ABR.b; s.uniforms.uMb0 = MA.b0; s.uniforms.uMb1 = MA.b1; s.uniforms.uMs = MA.s; s.uniforms.uMt = MA.t; s.uniforms.uMr = MA.r; s.uniforms.uMc = MA.c; s.uniforms.uLp = LP.s; s.uniforms.uLq = LP.c; if (prev) prev.call(mat, s, r); if (fn) fn(s); }; return mat; };
+const COMMUN = s => { s.uniforms.uSS = SS.map; s.uniforms.uSM = SS.mat; s.uniforms.uSSon = SS.on; s.uniforms.uSSpx = SS.px; s.uniforms.uTime = G.time; s.uniforms.uNight = G.night; s.uniforms.uEau = G.eau; s.uniforms.uAverse = G.averse; s.uniforms.uLu = G.uLu; s.uniforms.tAb = G.ABR.map; s.uniforms.uAbB = G.ABR.b; s.uniforms.uMb0 = MA.b0; s.uniforms.uMb1 = MA.b1; s.uniforms.uMs = MA.s; s.uniforms.uMt = MA.t; s.uniforms.uMr = MA.r; s.uniforms.uMc = MA.c; s.uniforms.uLp = LP.s; s.uniforms.uLq = LP.c; };
+T.MeshStandardMaterial.prototype.onBeforeCompile = function (s) { COMMUN(s); }; /* même un matériau tout simple reçoit ces réglages : sans eux la carte graphique refuse de le dessiner */
+G.lit = (mat, fn) => { const prev = mat.onBeforeCompile; mat.onBeforeCompile = (s, r) => { COMMUN(s); if (prev) prev.call(mat, s, r); if (fn) fn(s); }; return mat; };
 
 /* ---------- couches de texture ---------- */
 const L = G.L = { flat:0, asphalt:1, lava:2, dirt:3, walk:4, brick:5, plaster:6, block:7, tin:8, fabric:9, grass:10, wood:11, camo:12, roof:13, tw1:14, tw2:15 };
