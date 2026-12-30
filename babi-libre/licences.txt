@@ -429,3 +429,19 @@ Moteur de parole local, placé à côté du jeu dans le dossier « parole » (te
 - Micro : Kroko ASR, modèle communautaire français (Banafo, https://huggingface.co/Banafo/Kroko-ASR), licence Creative Commons Attribution - Partage dans les mêmes conditions (CC BY-SA), converti pour sherpa-onnx et utilisé sans modification.
 - sherpa-onnx (k2-fsa), licence Apache 2.0 (texte plus haut) ; ONNX Runtime, Copyright (c) Microsoft Corporation, licence MIT (texte plus haut).
 Conversation en ligne facultative : @anthropic-ai/sdk, Copyright 2023 Anthropic, PBC, licence MIT (texte plus haut).
+
+======================================================================
+ABIDJAN GRANDEUR NATURE
+
+Rues, bâtiments, lagune, lieux et noms de la vraie ville :
+- © contributeurs OpenStreetMap, https://www.openstreetmap.org/copyright (Open Database License, ODbL).
+- Overture Maps Foundation, https://overturemaps.org (données tirées d’OpenStreetMap sous ODbL ; bâtiments complétés par Microsoft ML Buildings, ODbL, et Google Open Buildings, CC BY 4.0).
+- Hauteur des bâtiments : Open Buildings 2.5D Temporal, Google Research, CC BY 4.0.
+- Hauteur des arbres : carte mondiale de la canopée à 1 m, Meta et World Resources Institute, CC BY 4.0.
+- Relief : Terrain Tiles (Mapzen, registre des données ouvertes d’AWS), d’après SRTM, NASA et USGS.
+- Couleur du sol : contient des données Copernicus Sentinel-2 modifiées, Union européenne.
+
+Les données ont été simplifiées et rangées pour le jeu. Les façades, les monuments et les objets sont des reconstitutions faites pour Babi Libre : ils ressemblent aux lieux sans en être des copies exactes.
+
+Objets et matières photographiés : Poly Haven, https://polyhaven.com, CC0.
+
