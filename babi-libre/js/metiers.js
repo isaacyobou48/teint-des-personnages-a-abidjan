@@ -132,7 +132,7 @@ const LAVE = { k: 'laveur', r: .6, g: [[0, 0, 0, 'idle', 'lave', J]], ob: [['sea
 const ecole = init => { const c = X.coin(init ? 10 : 50, init ? 70 : 80, .4); if (!c) return; const b = c[2], n = 2+(Math.random()*3|0), f = Math.random() < .5, d = Math.random() < .5 ? 1 : -1; for (let i = 0; i < n; i++) { const x = c[0]+rnd(-.9, .9), z = c[1]+rnd(-.9, .9); if (!X.sansMur(x, z, .35)) continue; const q = P.add(x, z, { b, i: b.sw*rnd(.3, .44), dir: d, v: 1.25, type: f ? pick(['fille', 'lady']) : 'junior', clip: 'walk' }); q.dir = d; q.p.scale = rnd(.80, .92); q.ecole = 1; q.p.tint = { ...q.p.tint, top: f ? [.32, .50, .80] : [.78, .68, .46], bot: f ? [.32, .50, .80] : [.70, .60, .40], shoe: [.15, .13, .12] }; q.main = [.20, .22, .30]; } };
 
 /* ================= à chaque instant ================= */
-let tc = 0, te = 5, tv = 0, premier = 1; const u0 = VIE.update; VIE.update = dt => { u0(dt); G.OB.debut(); if (!g.int) tour(dt); G.FAUNE?.(dt); G.OB.fin(); };
+let tc = 0, te = 5, tv = 0, premier = 1; const u0 = VIE.update; VIE.update = dt => { u0(dt); G.OB.debut(); G.ANI?.debut(); if (!g.int) tour(dt); G.FAUNE?.(dt); G.OB.fin(); G.ANI?.fin(); };
 const tour = dt => { const f = g.focus; if (hyp(f.x-(tour.x ?? 1e9), f.z-(tour.z ?? 0)) > 60) premier = 1; tour.x = f.x; tour.z = f.z;
   if ((tc -= dt) < 0) { tc = .35; const N = Math.round((g.opt.qual === 'basse' ? 6 : g.opt.qual === 'moyenne' ? 11 : 18)*(1-.45*nuit())); for (let i = 0; i < (premier ? 60 : 3) && SC.length < N; i++) cherche(premier); if (premier || Math.random() < .3) auto(premier); if ((te -= .35) < 0 && nuit() < .3 && g.peds.base > 40) { te = rnd(9, 18); if (P.list.filter(q => q.ecole).length < 7) ecole(premier); } premier = 0;
     /* les marchands et les gens attablés */

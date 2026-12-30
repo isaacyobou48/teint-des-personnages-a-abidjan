@@ -445,3 +445,17 @@ Les données ont été simplifiées et rangées pour le jeu. Les façades, les m
 
 Objets et matières photographiés : Poly Haven, https://polyhaven.com, CC0.
 
+======================================================================
+ANIMAUX
+
+Modèles numérisés ou sculptés par leurs auteurs, sous licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Ils ont été redressés, allégés, repeints en partie et rendus souples pour Babi Libre.
+- Vache : « Cow brown », Nyilonelycompany, https://sketchfab.com/3d-models/29f7d53eae024e4d86d0d1360d32fa5d
+- Zébu : « Boi Zebu/ bull Zebu », plinioranhel, https://sketchfab.com/3d-models/edcd0d2bd8ba4294b49cb9092c21a30e
+- Chien du quartier : « доберман dog », victory_mirosya, https://sketchfab.com/3d-models/2f9986e6ba4345fdabf71ed43c1086dd
+- Berger : « Dog rigged », Nyilonelycompany, https://sketchfab.com/3d-models/c421cc55801544d1b40d30478fb9d88f
+- Chat : « 3d modelling my cat: Fripouille », guillaume bolis, https://sketchfab.com/3d-models/0ab14bf98e754f8d90fe1bf1c84ca66c
+- Poule : « chicken », polyplant3d, https://sketchfab.com/3d-models/fef7c1969ee2420ea0e1481c3b4e6ec0
+- Coq : « Chicken- Free », animated3d.us, https://sketchfab.com/3d-models/f0acb761248b489689ef87c726d43959
+- Margouillat : « Model 59A - Sling tailed Agama », DigitalLife3D, https://sketchfab.com/3d-models/22f56f22ae564cdc8ef0242c7b08456b
+
+La chèvre, le mouton et les autres animaux ont été sculptés pour Babi Libre.
