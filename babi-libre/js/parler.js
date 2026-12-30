@@ -97,7 +97,7 @@ const traduit = (c, r, x) => { const q = c.q, n = +r.nombre || 0, a = { k: null 
 const fuit = q => { if (q.st === 'down') return; X.quitte?.(q); q.st = 'flee'; q.ft = 7; q.fy = vers(pl().pos, q.p.pos)+rnd(-.4, .4); };
 const agit = (c, a) => { const q = c.q, p = c.p, n = PA.nom(q) || inconnu(q); switch (a.k) {
   case 'gps': g.wp = [a.x, a.z]; g.wpn = G.nom(a.n); U.toast('GPS : '+G.nom(a.n), 'or'); G.sfx.ui?.(); if (p) p.vise = [a.x, a.z]; break;
-  case 'achat': g.gain(-a.p, 5); G.sfx.cash?.(); pl().hp = Math.min(pl().max, pl().hp+8); pl().en = Math.min(100, pl().en+25); U.toast(`Acheté : ${a.n} · −${nf(a.p)} FCFA`, 'vert'); setTimeout(() => geste(pl().p, 'prend', 1.2), 500); g.stats.marche = (g.stats.marche || 0)+1; break;
+  case 'achat': g.gain(-a.p, 5); G.sfx.cash?.(); pl().hp = Math.min(pl().max, pl().hp+8); pl().en = Math.min(100, pl().en+25); U.toast(`Acheté : ${a.n} · −${nf(a.p)} FCFA`, 'vert'); G.COMPA?.achete(a.n); setTimeout(() => geste(pl().p, 'prend', 1.2), 500); g.stats.marche = (g.stats.marche || 0)+1; break;
   case 'donne': { const v = Math.min(a.p, g.money); if (v > 0) { g.gain(-v, 10); geste(pl().p, 'donne', 1.3); U.toast(`Donné : ${nf(v)} FCFA`, ''); H.reput(q.z, 1.2); } break; }
   case 'recoit': g.gain(a.p); setTimeout(() => geste(pl().p, 'prend', 1.2), 600); U.toast(`Reçu : ${nf(a.p)} FCFA`, 'vert'); break;
   case 'numero': q.tel = 1; TEL.contact?.(q); U.toast(`${n} : numéro enregistré dans le téléphone`, 'or'); break;
