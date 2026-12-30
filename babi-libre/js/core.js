@@ -32,6 +32,15 @@ float staticSun(vec3 vp, vec3 vn){ if (uSSon < .5) return 1.; vec3 w = cameraPos
 ` + SC.lights_pars_begin;
 /* lumière d’une maison ouverte : le jour entre par chaque fenêtre, les ampoules éclairent leur pièce */
 const NM = 12, MA = G.MA = { b0: { value: new T.Vector3() }, b1: { value: new T.Vector3() }, s: { value: Array.from({ length: NM }, () => new T.Vector4()) }, t: { value: Array.from({ length: NM }, () => new T.Vector4()) }, r: { value: Array.from({ length: NM }, () => new T.Vector4()) }, c: { value: Array.from({ length: NM }, () => new T.Vector3()) } };
+/* lampadaires : les plus proches éclairent pour de vrai le sol, les murs, les gens et les voitures ; les autres gardent leur tache de lumière */
+const NL = 8, LP = { s: { value: Array.from({ length: NL }, () => new T.Vector4()) }, c: { value: Array.from({ length: NL }, () => new T.Vector3()) } }, LC = new Float32Array(300*6), LI = []; let ln = 0;
+G.RAMPE = { u: LP, begin() { ln = 0; }, add(x, y, z, sol, d, k) { if (ln < 300) { LC[ln*6] = x; LC[ln*6+1] = y; LC[ln*6+2] = z; LC[ln*6+3] = sol; LC[ln*6+4] = d; LC[ln*6+5] = k; LI[ln] = ln; ln++; } },
+  fin(L, nt, max) { LI.length = ln; LI.sort((a, b) => LC[a*6+4]-LC[b*6+4]); const R = Math.min(58, ln > max ? Math.sqrt(LC[LI[max]*6+4]) : 58); for (let i = 0; i < Math.max(ln, NL); i++) { let w = 0; if (i < ln) { const o = LI[i]*6, d = Math.sqrt(LC[o+4]); if (i < max) { w = Math.min(1, Math.max(0, (R-d)/(R*.3))); const h = Math.abs(Math.sin(LC[o]*12.9898+LC[o+2]*78.233)*43758.5453) % 1; LP.s.value[i].set(LC[o], LC[o+1], LC[o+2], w*nt*LC[o+5]); h < .3 ? LP.c.value[i].set(.92, .90, .84) : LP.c.value[i].set(1, .66, .33); } if (d < 95 && w < 1) L.pool(LC[o], LC[o+3], LC[o+2], 0, 16, 16, [1, .62, .28], nt*.5*(1-w)); } else if (i < NL) LP.s.value[i].w = 0; } for (let i = max; i < NL; i++) LP.s.value[i].w = 0; }, noir() { for (const v of LP.s.value) v.w = 0; } };
+SC.lights_pars_begin = `uniform vec4 uLp[${NL}]; uniform vec3 uLq[${NL}];\n` + SC.lights_pars_begin;
+SC.lights_fragment_end += `
+if (uLp[0].w > 0.) { vec3 wP = cameraPosition + (vec4(-vViewPosition, 0.)*viewMatrix).xyz, wN = normalize((vec4(normal, 0.)*viewMatrix).xyz), wV = normalize(cameraPosition - wP), E = vec3(0.), Sp = vec3(0.); float a2 = pow(max(material.roughness, .16), 4.);
+  for (int i = 0; i < ${NL}; i++) { if (uLp[i].w <= 0.) break; vec3 D = uLp[i].xyz - wP; float d2 = dot(D, D); if (d2 > 700.) continue; vec3 l = D/sqrt(d2); float k = uLp[i].w*smoothstep(700., 120., d2)/(d2 + 6.)*smoothstep(.02, .50, l.y), nl = dot(wN, l), nh = max(dot(wN, normalize(l + wV)), 0.), q = nh*nh*(a2 - 1.) + 1.; E += uLq[i]*k*clamp(nl*.92 + .08, 0., 1.); Sp += uLq[i]*k*max(nl, 0.)*min(a2/(q*q), 60.)*.25; }
+  reflectedLight.directDiffuse += diffuseColor.rgb*(1. - metalnessFactor)*E; reflectedLight.directSpecular += material.specularColor*Sp; }`;
 SC.lights_pars_begin = `uniform vec3 uMb0, uMb1, uMc[${NM}]; uniform vec4 uMs[${NM}], uMt[${NM}], uMr[${NM}];
 ` + SC.lights_pars_begin;
 SC.lights_fragment_end += `
@@ -41,7 +50,7 @@ if (uMb1.y > uMb0.y) { vec3 wP = cameraPosition + (vec4(-vViewPosition, 0.)*view
 SC.lights_fragment_begin = SC.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight );\n directLight.color *= gStatic;')
   .replace(/^/, '\nfloat gStatic = staticSun(vViewPosition, normalize(vNormal));\n');
 /* tout matériau éclairé passe par ici */
-G.lit = (mat, fn) => { const prev = mat.onBeforeCompile; mat.onBeforeCompile = (s, r) => { s.uniforms.uSS = SS.map; s.uniforms.uSM = SS.mat; s.uniforms.uSSon = SS.on; s.uniforms.uSSpx = SS.px; s.uniforms.uTime = G.time; s.uniforms.uNight = G.night; s.uniforms.uEau = G.eau; s.uniforms.uAverse = G.averse; s.uniforms.uLu = G.uLu; s.uniforms.tAb = G.ABR.map; s.uniforms.uAbB = G.ABR.b; s.uniforms.uMb0 = MA.b0; s.uniforms.uMb1 = MA.b1; s.uniforms.uMs = MA.s; s.uniforms.uMt = MA.t; s.uniforms.uMr = MA.r; s.uniforms.uMc = MA.c; if (prev) prev.call(mat, s, r); if (fn) fn(s); }; return mat; };
+G.lit = (mat, fn) => { const prev = mat.onBeforeCompile; mat.onBeforeCompile = (s, r) => { s.uniforms.uSS = SS.map; s.uniforms.uSM = SS.mat; s.uniforms.uSSon = SS.on; s.uniforms.uSSpx = SS.px; s.uniforms.uTime = G.time; s.uniforms.uNight = G.night; s.uniforms.uEau = G.eau; s.uniforms.uAverse = G.averse; s.uniforms.uLu = G.uLu; s.uniforms.tAb = G.ABR.map; s.uniforms.uAbB = G.ABR.b; s.uniforms.uMb0 = MA.b0; s.uniforms.uMb1 = MA.b1; s.uniforms.uMs = MA.s; s.uniforms.uMt = MA.t; s.uniforms.uMr = MA.r; s.uniforms.uMc = MA.c; s.uniforms.uLp = LP.s; s.uniforms.uLq = LP.c; if (prev) prev.call(mat, s, r); if (fn) fn(s); }; return mat; };
 
 /* ---------- couches de texture ---------- */
 const L = G.L = { flat:0, asphalt:1, lava:2, dirt:3, walk:4, brick:5, plaster:6, block:7, tin:8, fabric:9, grass:10, wood:11, camo:12, roof:13, tw1:14, tw2:15 };
