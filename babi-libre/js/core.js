@@ -161,12 +161,12 @@ vec3 gN; float gR, gMt;`)
 };
 /* rendu unique de la carte d’ombre du décor */
 G.bakeStatic = (renderer, scene, group, size, signTex, box) => {
-  const c = new T.OrthographicCamera(-1, 1, 1, -1, 1, 900), ctr = new V3((box[0]+box[1])/2, 0, (box[2]+box[3])/2); c.position.copy(ctr).addScaledVector(LUM, 450); c.lookAt(ctr); c.updateMatrixWorld();
-  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const x of [box[0], box[1]]) for (const z of [box[2], box[3]]) for (const y of [0, 14]) { const p = new V3(x, y, z).applyMatrix4(c.matrixWorldInverse); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+  const c = new T.OrthographicCamera(-1, 1, 1, -1, 1, 900), by = G.solBase || 0, ctr = new V3((box[0]+box[1])/2, by, (box[2]+box[3])/2); c.position.copy(ctr).addScaledVector(LUM, 450); c.lookAt(ctr); c.updateMatrixWorld();
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const x of [box[0], box[1]]) for (const z of [box[2], box[3]]) for (const y of by ? [by-6, by+22] : [0, 14]) { const p = new V3(x, y, z).applyMatrix4(c.matrixWorldInverse); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
   Object.assign(c, { left: x0, right: x1, bottom: y0, top: y1 }); c.updateProjectionMatrix();
   const rt = new T.WebGLRenderTarget(size, size, { generateMipmaps: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter }), d = new T.DepthTexture(size, size, T.UnsignedIntType); d.minFilter = d.magFilter = T.LinearFilter; d.compareFunction = T.LessEqualCompare; rt.depthTexture = d;
   const mW = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide }), mS = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide, map: signTex, alphaTest: .4 }); mW.fog = mS.fog = false; mW.polygonOffset = mS.polygonOffset = true; mW.polygonOffsetFactor = mS.polygonOffsetFactor = 1.5; mW.polygonOffsetUnits = mS.polygonOffsetUnits = 2;
-  const sc = new T.Scene(), old = [], par = group.parent; sc.add(group); group.traverse(o => { if (o.isMesh) { old.push([o, o.material, o.frustumCulled]); o.material = o.userData.sign ? mS : mW; if (o.isInstancedMesh) o.frustumCulled = false; } });
+  const sc = new T.Scene(), old = [], par = group.parent; sc.add(group); group.traverse(o => { if (o.isMesh && !o.userData.loin) { old.push([o, o.material, o.frustumCulled]); o.material = o.userData.sign ? mS : o.userData.omb || mW; if (o.isInstancedMesh) o.frustumCulled = false; } });
   const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(rt); renderer.clear(); renderer.render(sc, c); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au;
   for (const [o, m, f] of old) { o.material = m; o.frustumCulled = f; } par.add(group);
   SS.mat.value.set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse); SS.map.value = d; SS.px.value = 1/size; SS.on.value = 1; G.ssRT = rt;
