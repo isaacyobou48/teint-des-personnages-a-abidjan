@@ -209,3 +209,4 @@ body.roue #radar,body.roue #obj{opacity:.35}body.roue #aide{opacity:0!important}
 #noms span{position:fixed;transform:translate(-50%,-100%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:.35rem;pointer-events:none;color:#fff;font-weight:600;font-size:1.45rem;letter-spacing:.01em;white-space:nowrap;text-shadow:0 .1rem .3rem rgba(0,0,0,.85),0 0 .8rem rgba(0,0,0,.5)}
 #noms span[hidden]{display:none}
 #noms i{width:.85rem;height:.85rem;border:.16rem solid #fff;transform:rotate(45deg);box-shadow:0 0 .4rem rgba(0,0,0,.6)}
+body:has(#rep:not([hidden])) #aide{opacity:0!important}

@@ -184,7 +184,7 @@ class Fleet {
     for (const m of this.all) { m.visible = m.count > 0; if (m.visible) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } } this.drawn = vis;
   }
 }
-const m2 = new T.Matrix4(), m3 = new T.Matrix4(), p1 = new V3(), cp = new V3();
+const m2 = new T.Matrix4(), m3 = new T.Matrix4(), p1 = new V3(), cp = Object.assign(new V3(), { phy: 1 });
 
 /* ---------- conduite ---------- */
 const KP = 9.81; let vid = 0;

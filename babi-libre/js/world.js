@@ -8,7 +8,7 @@ W.at = at; W.portes = []; const PM = new V3(), porte = (g, s, x) => { PM.set(x, 
 const far = new GB(), pick = a => a[Math.floor(R()*a.length)];
 
 /* ---------- collisions : boîtes orientées et cylindres dans une grille de 8 m ---------- */
-const CG = 8, cellAdd = (x0, z0, x1, z1, o) => { for (let i = Math.floor(x0/CG); i <= Math.floor(x1/CG); i++) for (let j = Math.floor(z0/CG); j <= Math.floor(z1/CG); j++) { const k = i*4096+j; (W.grid.get(k) || W.grid.set(k, []).get(k)).push(o); } };
+const CG = W.CG = 8, cellAdd = (x0, z0, x1, z1, o) => { for (let i = Math.floor(x0/CG); i <= Math.floor(x1/CG); i++) for (let j = Math.floor(z0/CG); j <= Math.floor(z1/CG); j++) { const k = i*4096+j; (W.grid.get(k) || W.grid.set(k, []).get(k)).push(o); } };
 W.box = (x, z, hx, hz, yaw = 0, h = 4, tag) => { const c = Math.cos(yaw), s = Math.sin(yaw), ex = Math.abs(c)*hx+Math.abs(s)*hz, ez = Math.abs(s)*hx+Math.abs(c)*hz, o = { x, z, hx, hz, c, s, h, tag }; cellAdd(x-ex-1.5, z-ez-1.5, x+ex+1.5, z+ez+1.5, o); return o; };
 W.cyl = (x, z, r, h = 3) => { const o = { x, z, r, h }; cellAdd(x-r-1.5, z-r-1.5, x+r+1.5, z+r+1.5, o); return o; };
 /* repousse un disque ; renvoie la normale du dernier contact */
