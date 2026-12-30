@@ -1,6 +1,6 @@
 /* Babi Libre — Abidjan grandeur nature (2) : la vraie ville défile autour du joueur, à l’échelle 1 */
 (() => {
-const G = window.G, T = THREE, V3 = T.Vector3, W = G.W, g = G.game, hyp = Math.hypot, fl = Math.floor, cl = (x, a, b) => Math.max(a, Math.min(b, x)), CE = 128, ZR = 1900;
+const G = window.G, T = THREE, V3 = T.Vector3, W = G.W, g = G.game, hyp = Math.hypot, fl = Math.floor, cl = (x, a, b) => Math.max(a, Math.min(b, x)), CE = 128, ZR = 2100;
 const N = G.GN = { on: 0, pret: 0 }; let C, M, D, mats, grp, ouv, nid = 0; const att = new Map();
 const vrai = N.vrai = p => p.z > ZR; N.cel = (x, z) => fl((z-M.z0)/CE)*M.nx+fl((x-M.x0)/CE);
 

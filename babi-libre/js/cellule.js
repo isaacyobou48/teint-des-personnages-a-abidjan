@@ -289,6 +289,8 @@ const NPUB = 8; function mobilier(E, O, S, ci, q, r, col) {
   r.feu = Float32Array.from(F); E.yb = -99;
 }
 const rues = ci => icl.subarray(ico[ci], ico[ci+1]);
-const api = { D, init, cellule, bloc, rues, relief, pts, suit, dist, lis, berge, terre, trottoir, hautE, Ecr, C, ECH, PAN, idx: () => [ico, icl], N };
+/* une maison de la carte : centre, cap, demi-côtés, hauteur, genre */
+const bat = (i, ox, oz) => { const a = D.ba[i], b = D.bb[i]; return { x: ox+(a & 1023)/8, z: oz+(a >>> 10 & 1023)/8, yaw: (a >>> 20 & 1023)/1024*2*PI, w: (b & 511)/4, d: (b >>> 9 & 511)/4, h: (b >>> 18 & 255)/2, t: b >>> 26 }; };
+const api = { D, bat, init, cellule, bloc, rues, relief, pts, suit, dist, lis, berge, terre, trottoir, hautE, Ecr, C, ECH, PAN, idx: () => [ico, icl], N };
 return api;
 };
