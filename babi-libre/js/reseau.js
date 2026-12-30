@@ -2,7 +2,7 @@
 (() => {
 const G = window.G, W = G.W, N = G.GN, g = G.game, net = G.net, hyp = Math.hypot, fl = Math.floor, { cl, rnd, pick } = G.ut; let C, D, M;
 /* classe de la rue → rôle dans la circulation du jeu, vitesse (m/s), allure des voitures */
-const KL = ['a', 'a', 'a', 'b', 'b', 'c', 'c', 'c', 'm', 'm', '', '', '', '', 'c', '', ''], VIT = [22, 18, 13, 11.5, 10.5, 8, 6.5, 4, 4, 3, 1, 1, 1, 1, 5, 1, 1], VF = [1.7, 1.45, 1.15, 1, .95, .72, .6, .4, .42, .35, 0, 0, 0, 0, .5, 0, 0], roule = e => D.ec[e] < 10 || D.ec[e] === 14, seul = e => D.ef[e] >> 6 & 1;
+const KL = ['a', 'a', 'a', 'b', 'b', 'c', 'c', 'c', 'm', 'm', '', '', '', '', 'c', '', ''], VIT = [22, 18, 13, 11.5, 10.5, 8, 6.5, 4, 4, 3, 1, 1, 1, 1, 5, 1, 1], VF = [1.7, 1.45, 1.15, 1, .95, .72, .6, .4, .42, .35, 0, 0, 0, 0, .5, 0, 0], roule = e => !D.hs?.[e] && (D.ec[e] < 10 || D.ec[e] === 14), seul = e => D.ef[e] >> 6 & 1;
 N.nomRue = e => D.j.noms[D.en[e]] || '';
 
 /* ---------- itinéraires dans toute la ville ---------- */
