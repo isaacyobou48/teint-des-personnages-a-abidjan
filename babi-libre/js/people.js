@@ -196,7 +196,7 @@ const CAST = G.CAST = {
 /* ---------- foule ---------- */
 const VERT_PARS = `
 attribute vec4 aBI; attribute vec4 aBW; attribute float aSlot; attribute float aRow;
-uniform highp sampler2D uPose; varying vec3 vTint; varying vec3 vTon; varying float vSlot; varying vec2 vWax; varying vec4 vEt; varying float vAge;
+uniform highp sampler2D uPose; varying vec3 vTint; varying vec3 vTon; varying float vSlot; varying vec2 vWax; varying vec4 vEt; varying float vAge; varying float vHaut;
 #ifdef MORPH
 attribute vec4 aM0; attribute vec4 aM1; attribute vec4 aM2; attribute vec4 aM3; attribute vec4 aM4; attribute vec4 aM5;
 #endif
@@ -209,8 +209,9 @@ mat4 sm = (boneM(aBI.x)*aBW.x + boneM(aBI.y)*aBW.y)/(aBW.x + aBW.y);
 mat4 sm = (boneM(aBI.x)*aBW.x + boneM(aBI.y)*aBW.y + boneM(aBI.z)*aBW.z + boneM(aBI.w)*aBW.w)/(aBW.x + aBW.y + aBW.z + aBW.w); /* la somme doit faire exactement 1 : à 20 km de l’origine, le moindre écart se voit */
 #endif
 `;
-const FRAG_PARS = ` uniform float uNet; uniform vec4 uKey; uniform float uAmbK;
-varying vec3 vTint; varying vec3 vTon; varying float vSlot; varying vec2 vWax; uniform sampler2D uDet, uFur, uWax, uPrint; uniform vec4 uPrR; varying vec4 vEt; varying float vAge; float gSkin = 0., gGou = 0., gBou = 0.; vec2 gGn = vec2(0.); vec4 gN = vec4(.5, .5, 0., 1.); float gRough = .85; float gEye = 0.;
+const FRAG_PARS = ` uniform vec3 uMoy, uCou; uniform vec2 uYc; varying float vHaut; /* accord des peaux : visage, cou et corps viennent de textures différentes */ uniform float uNet; uniform vec4 uKey; uniform float uAmbK;
+varying vec3 vTint; varying vec3 vTon; varying float vSlot; varying vec2 vWax; uniform sampler2D uDet, uFur, uWax, uPrint; uniform vec4 uPrR; varying vec4 vEt; varying float vAge; float gSkin = 0., gGou = 0., gBou = 0.; vec2 gGn = vec2(0.); vec4 gN = vec4(.5, .5, 0., 1.); float gRough = .85; float gEye = 0.; float gCou = 0.;
+float tram(){ return fract(52.9829189*fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))); }
 float h21(vec2 p){ p = fract(p*vec2(127.1, 311.7)); p += dot(p, p+34.5); return fract(p.x*p.y); }
 float vno(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h21(i), h21(i+vec2(1., 0.)), f.x), mix(h21(i+vec2(0., 1.)), h21(i+vec2(1., 1.)), f.x), f.y); }
 /* gouttes de sueur ou de pluie : une bille par case, présente selon la quantité */
@@ -246,17 +247,17 @@ gN = texture2D(normalMap, vNormalMapUv);
  #ifdef VRAI
  else { gSkin = 1.; tc.rgb *= vTon; float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(vec3(ly), tc.rgb, .78)*.95; tc.rgb *= 1.-vAge*.10*smoothstep(.45, .8, vno(vMapUv*vec2(9., 70.)+vEt.w*37.)); gRough = mix(.66, .30, gN.b); float mo = max(vEt.x*.9, vEt.y); gRough = mix(gRough, .24, mo*.62); if (mo > .05) { gouttes(vMapUv*vec2(150., 112.), mo*.55); gouttes(vMapUv*vec2(251., 190.)+4.3, mo*.7); gRough = mix(gRough, .06, gGou); tc.rgb *= 1.-.10*mo; } }
  #else
- else { gSkin = 1.; float l = dot(tc.rgb, vec3(.3, .6, .1)); float poil = 1.-smoothstep(.06, .20, l); tc.rgb *= vTon; { float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(vec3(ly), tc.rgb, .70)*.95; } gSkin = 1.-poil; peau(tc.rgb, gSkin, vMapUv); gRough = mix(mix(.64, .40, gN.b), .85, poil); { float mo = max(vEt.x*.9, vEt.y); gRough = mix(gRough, .27, mo*.62*gSkin); if (mo > .05) { gouttes(vMapUv*vec2(74., 82.), mo*.55); gouttes(vMapUv*vec2(121., 131.)+4.3, mo*.7); gGou *= gSkin; gRough = mix(gRough, .06, gGou); tc.rgb *= 1.-.10*mo; } } }
+ else { gSkin = 1.; { float ba = smoothstep(uYc.x, uYc.y, vHaut); tc.rgb *= mix(uCou, uMoy, ba); tc.rgb = mix(vec3(.467, .244, .149), tc.rgb, .12+.88*smoothstep(uYc.x-.02, uYc.y, vHaut)); gCou = 1.-ba; gN.xy = mix(vec2(.5), gN.xy, ba); } float l = dot(tc.rgb, vec3(.3, .6, .1)); float poil = 1.-smoothstep(.06, .20, l); tc.rgb *= vTon; { float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(vec3(ly), tc.rgb, .70)*.95; } poil *= 1.-gCou; gSkin = 1.-poil; peau(tc.rgb, gSkin*(1.-gCou), vMapUv); gRough = mix(mix(mix(.64, .40, gN.b), .60, gCou), .85, poil); { float mo = max(vEt.x*.9, vEt.y); gRough = mix(gRough, .27, mo*.62*gSkin); if (mo > .05) { gouttes(vMapUv*vec2(74., 82.), mo*.55); gouttes(vMapUv*vec2(121., 131.)+4.3, mo*.7); gGou *= gSkin; gRough = mix(gRough, .06, gGou); tc.rgb *= 1.-.10*mo; } } }
  #endif
 #elif defined(FUR)
- { float h = fract(vSlot), l = dot(tc.rgb, vec3(.3, .6, .1)), dens = max(1.-smoothstep(.07, .17, l), (1.-smoothstep(.16, .42, (tc.r-tc.b)/max(tc.r, .01)))*step(.3, vTint.r)); float f = texture2D(uFur, vMapUv*vec2(11., 12.)).r, gris = step(.3, vTint.r), cov = smoothstep(0., .16, f*dens*mix(1., .70, gris)-h*.92-.05); if (cov < .06) discard; tc = vec4(vTint*(mix(.18, .26, gris)+1.1*h)*(.6+.8*f)*mix(1., mix(.75, 1.15, h21(floor(vMapUv*vec2(420., 210.)))), gris), cov); gRough = .8; }
+ { float h = fract(vSlot), l = dot(tc.rgb, vec3(.3, .6, .1)), dens = max(1.-smoothstep(.07, .17, l), (1.-smoothstep(.16, .42, (tc.r-tc.b)/max(tc.r, .01)))*step(.3, vTint.r)); float f = texture2D(uFur, vMapUv*vec2(11., 12.)).r, gris = step(.3, vTint.r), cov = smoothstep(0., .16, f*dens*mix(1., .70, gris)-h*.92-.05); if (cov < mix(.06+.50*tram()*(1.-h), .06, uNet)) discard; tc = vec4(vTint*mix(vec3(1.), vec3(1.06, .97, .86), gris)*(mix(.18, .26, gris)+1.1*h)*(.6+.8*f)*mix(1., mix(.75, 1.15, h21(floor(vMapUv*vec2(420., 210.)))), gris), cov); gRough = .8; }
 #elif defined(CARD)
  { float al = tc.a;
  #ifdef VRAI
  { vec2 q = vMapUv*2048.; float mp = .5*log2(max(1., max(dot(dFdx(q), dFdx(q)), dot(dFdy(q), dFdy(q))))); al *= 1.+mp*.30; }
- if (al < mix(.42, .10, uNet)) discard; tc.rgb *= vTint; tc.a = clamp(al*1.15, 0., 1.); gRough = .46;
+ /* sans lissage matériel (réglage léger), un tramage fin remplace la coupe nette : barbe et sourcils gardent leurs pointes */ if (al < mix(.16+.62*tram(), .10, uNet)) discard; tc.rgb *= vTint; tc.a = clamp(al*1.15, 0., 1.); gRough = .46;
  #else
- if (al < .34) discard; tc.rgb *= vTint; tc.a = smoothstep(.30, .72, al); gRough = .58;
+ if (al < mix(.16+.40*tram(), .34, uNet)) discard; tc.rgb *= vTint; tc.a = smoothstep(.30, .72, al); gRough = .58;
  #endif
  }
 #else
@@ -268,7 +269,7 @@ gN = texture2D(normalMap, vNormalMapUv);
  #ifdef WAX
  if (vSlot > 4.5 && vSlot < 5.5) { vec2 w = vMapUv*vec2(3.6, 3.6), k = (fract(w)*.985+.0075+vWax)*.5; ti *= textureGrad(uWax, k, dFdx(w)*.5, dFdy(w)*.5).rgb*1.25; }
  #endif
- tc.rgb *= mix(ti, vTon, sk); { float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(tc.rgb, mix(vec3(ly), tc.rgb, .70)*.95, sk); } gSkin = sk; peau(tc.rgb, sk, vMapUv); gRough = mix(vSlot > 3.5 && vSlot < 4.5 ? .55 : .88, .60, sk);
+ tc.rgb *= mix(ti, vTon*uMoy, sk); { float ly = dot(tc.rgb, vec3(.3, .6, .1)); tc.rgb = mix(tc.rgb, mix(vec3(ly), tc.rgb, .70)*.95, sk); } gSkin = sk; peau(tc.rgb, sk, vMapUv); gRough = mix(vSlot > 3.5 && vSlot < 4.5 ? .55 : .88, .60, sk);
  #ifdef LUSTRE
  gRough = mix(.88, .30, gN.b);
  #endif
@@ -291,7 +292,7 @@ const NORF = `
  #ifdef VRAI
  vec2 d = texture2D(uDet, vMapUv*vec2(150., 112.)).xy*2.-1.; nq += d*(.10+.25*vAge)+gGn*.55*gGou;
  #else
- vec2 d = texture2D(uDet, vMapUv*vec2(34., 38.)).xy*2.-1.; nq += d*(.34+.34*vAge)*gSkin+gGn*.55*gGou;
+ vec2 d = texture2D(uDet, vMapUv*vec2(34., 38.)).xy*2.-1.; nq += d*mix(.34+.34*vAge, .20, gCou)*gSkin+gGn*.55*gGou;
  #endif
  }
  #elif !defined(FAR)
@@ -310,6 +311,7 @@ const patch = (mat, D, U) => {
         { float w0 = texelFetch(uPose, ivec2(${NB*3}, int(aRow)), 0).w, w1 = texelFetch(uPose, ivec2(${NB*3+1}, int(aRow)), 0).w; vEt = vec4(xt.z, xt.w, w1, w0); vAge = texelFetch(uPose, ivec2(${NB*3+2}, int(aRow)), 0).w; } vTint = aSlot > 7.5 ? texelFetch(uPose, ivec2(${NB*3+6}, int(aRow)), 0).rgb : aSlot > 5.5 ? vec3(1.) : texelFetch(uPose, ivec2(${NB*3} + int(aSlot + .5), int(aRow)), 0).rgb;`)
       .replace('#include <beginnormal_vertex>', SKIN + '\nvec3 objectNormal = normalize(mat3(sm) * normal);')
       .replace('#include <begin_vertex>', (depth ? SKIN : '') + `
+        vHaut = position.y;
         vec3 pm = position;
         #ifdef MORPH
         { vec4 f1 = texelFetch(uPose, ivec2(${NB*3+8}, int(aRow)), 0), f2 = texelFetch(uPose, ivec2(${NB*3+9}, int(aRow)), 0); if (aSlot > 8.5 && aSlot < 9.5) pm += (aM0.xyz*f2.y + aM1.xyz*f2.z)*.03; else { vec4 f3 = texelFetch(uPose, ivec2(${NB*3+10}, int(aRow)), 0); pm += (aM0.xyz*f1.x + aM1.xyz*f1.y + aM2.xyz*f1.z + aM3.xyz*f1.w + aM4.xyz*f2.x + vec3(aM0.w, aM1.w, aM2.w)*f3.x + vec3(aM3.w, aM4.w, aM5.x)*f3.y + aM5.yzw*f3.z)*.03; } }
@@ -382,7 +384,7 @@ class Crowd {
   /* une partie du corps n'est préparée qu'à son premier emploi */
   part(n) {
     if (this.parts[n]) return this.parts[n]; const A = this.A, [n0, sous] = n.split('~'), d = A.gens.parts[n0]; if (!d) { console.warn('partie', n); return this.parts[n] = { lods: [], all: [] }; } const kind = n[0] === 'h' ? 'HEAD' : n[0] === 'c' ? 'CARD' : 'BODY', T = this.parts[n] = { lods: [], kind };
-    const pg = n === 'x_pagne', to = pg && toile(), tx = pg ? to[0] : sous ? this.part(n0).tx : A.tex(n0+'_c', true), nx = pg ? to[1] : sous ? this.part(n0).nx : d.t[1] ? A.tex(n0+'_n', false) : null, mk = D => { const m = (G.lit || (x => x))(patch(new THREE.MeshStandardMaterial({ map: tx, normalMap: nx, roughness: .86, metalness: 0, side: kind === 'CARD' || DOUBLE.test(n) || kind === 'HEAD' && !D.includes('FUR') && !D.includes('FAR') ? 2 : 0 }), D, this.u)); if (D.includes('FUR') || D.includes('CARD')) m.alphaToCoverage = true; if (D.includes('CRISTAL')) m.transparent = true; m.envMapIntensity = this.mats[0]?.envMapIntensity ?? 1; this.mats.push(m); return m; };
+    const pg = n === 'x_pagne', to = pg && toile(), tx = pg ? to[0] : sous ? this.part(n0).tx : A.tex(n0+'_c', true), nx = pg ? to[1] : sous ? this.part(n0).nx : d.t[1] ? A.tex(n0+'_n', false) : null, v3 = a => new V3(...(a || [1, 1, 1])), uP = { ...this.u, uMoy: { value: v3(d.moy) }, uCou: { value: v3(d.cou || d.moy) }, uYc: { value: new THREE.Vector2(...(d.ycou || [0, 1])) } }, mk = D => { const m = (G.lit || (x => x))(patch(new THREE.MeshStandardMaterial({ map: tx, normalMap: nx, roughness: .86, metalness: 0, side: kind === 'CARD' || DOUBLE.test(n) || kind === 'HEAD' && !D.includes('FUR') && !D.includes('FAR') ? 2 : 0 }), D, uP)); if (D.includes('FUR') || D.includes('CARD')) m.alphaToCoverage = true; if (D.includes('CRISTAL')) m.transparent = true; m.envMapIntensity = this.mats[0]?.envMapIntensity ?? 1; this.mats.push(m); return m; };
     const base = [kind, ...(d.vrai ? ['VRAI'] : []), ...(nx ? ['NMAP'] : []), ...(d.wax ? ['WAX'] : []), ...(d.print ? ['PRINT'] : []), ...(/^x_(chaine|or|creoles)$/.test(n) ? ['METAL'] : /^x_(lunettes|soleil)$/.test(n) ? ['LISSE'] : n === 'x_cristal' ? ['CRISTAL'] : LUSTRE.test(n) ? ['LUSTRE'] : [])], m0 = mk([...base, ...(kind === 'HEAD' || d.vrai ? ['MORPH'] : [])]), m2 = mk([...base.filter(x => x !== 'NMAP' || kind === 'BODY'), 'FAR']);
     const dep = far => { const k = kind === 'CARD' ? n+far : 'x'+far; return this.deps[k] = this.deps[k] || patch(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, ...(kind === 'CARD' ? { map: tx, side: 2 } : {}) }), [...(kind === 'CARD' ? ['CARD'] : []), ...(d.vrai && kind === 'CARD' && !far ? ['MORPH'] : []), ...(far ? ['FAR'] : [])], this.u); };
     const mesh = (o, mat, far, mo, ombre = true) => { const [g, row] = geo(o, mo), m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.castShadow = ombre; m.receiveShadow = true; m.customDepthMaterial = dep(far); m.visible = false; this.scene.add(m); return { m, row, n: 0 }; };
