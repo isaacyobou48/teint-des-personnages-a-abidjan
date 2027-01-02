@@ -3,7 +3,7 @@
 **BABI LIBRE — Abidjan, c’est notre terrain !**
 Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.4.0.
 
-Isaac revient à Abidjan : 7 chapitres, 27 missions, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
+Isaac revient à Abidjan : 7 chapitres, 27 missions d’histoire, 350 missions en ville, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
 
 Depuis la version 2.1 : voyages dans six villes de l’intérieur (Yamoussoukro, Bouaké, Korhogo, Man, San-Pédro, Abengourou), messages reçus sur le téléphone, marchés et gares pleins de monde, habitants aux balcons, animaux, roue des armes, film d’ouverture et caméra cinéma.
 
@@ -16,6 +16,15 @@ Nouveau dans la version 2.3 :
 - **Taxi au téléphone** (« Babi Course », marque inventée) : commande, chauffeur qui roule vraiment jusqu’au joueur, appel, trajet, consignes dites ou écrites, prix, paiement fictif, note. Taxi compteur et wôrô-wôrô à héler dans la rue, avec négociation.
 - **Conversations libres** avec les habitants, au clavier ou au micro (voir plus bas).
 - **Isaac refait** d’après ses deux images, visages plus détaillés, habitacles en vue intérieure, quartier Blanchon (Bingerville) tracé d’après les données OpenStreetMap.
+
+Nouveau dans la version 2.4 :
+
+- **Abidjan grandeur nature** : treize communes et Grand-Bassam à l’échelle 1, d’après les vraies rues et les vrais bâtiments d’OpenStreetMap ; la lagune, les ponts, les communes et leurs distances sont à leur place. On y entre par le menu Jouer, la carte ou une mission « Abidjan ».
+- **350 missions** dans cette ville (25 métiers ou services × 14 communes), en plus des 27 missions de l’histoire.
+- **Quatorze monuments** modelés d’après les images d’Isaac Yobou (cathédrale, Pyramide, Hôtel Ivoire, Tour F, Cap Sud, stades, ponts, aéroport…).
+- **Animaux** tirés de scans et de sculptures libres ; on peut les caresser, les nourrir et adopter un chien ou un chat. Objets qu’on pousse, porte, lance et range.
+- Peau accordée du visage aux mains, pièces éclairées derrière les vitres, lampadaires qui éclairent vraiment, pelouses, reprise automatique si la carte graphique décroche.
+- Ce qui est terminé et ce qui manque encore est dit dans `ETAT-DU-JEU.md`.
 
 Le jeu marche sans Internet et avec Internet. Deux choses seulement demandent une connexion : les conversations en ligne (facultatives) et la station « Mes clips », qui affiche le lecteur officiel YouTube avec les liens du joueur ; hors connexion, la radio du jeu prend le relais. Les chansons ajoutées par le joueur (mp3 ou mp4) restent sur son ordinateur.
 
