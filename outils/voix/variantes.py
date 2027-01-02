@@ -1,10 +1,10 @@
 import os; DEPOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); TRAVAIL=os.environ.get('BABI_TRAVAIL',DEPOT+'/travail')
 """refait les répliques mal comprises : plusieurs essais, on garde le plus clair"""
 import sys,os,glob; from fabrique import *; from oreille import *
-i,n=int(sys.argv[1]),int(sys.argv[2]); O=H+'vx/'; seuil=float(sys.argv[3]) if len(sys.argv)>3 else .36; L=[]
+i,n=int(sys.argv[1]),int(sys.argv[2]); O=H+'vx/'; seuil=float(sys.argv[3]) if len(sys.argv)>3 else .36; L=[]; SEUL=set(sys.argv[4].split(',')) if len(sys.argv)>4 else None
 for f in sorted(glob.glob(O+'*.asr')):
     c,*_=open(f).read().split('\t')
-    if float(c)>=seuil: L.append((f[:-4],float(c)))
+    if float(c)>=seuil and (not SEUL or os.path.basename(f)[:-4] in SEUL): L.append((f[:-4],float(c)))
 r=rec(1); ses(1); B=dict(P)
 for j,(f,c0) in enumerate(L):
     if j%n!=i or os.path.exists(f+'.var'): continue

@@ -341,7 +341,8 @@ Apache License
 --------------------------------------------------------------------
 Voix, musiques et bruits (version 1.3)
 --------------------------------------------------------------------
-Voix : fabriquées par synthèse avec Kokoro-82M (hexgrad, licence Apache 2.0), puis retravaillées pour le jeu (timbres mélangés, accent, rythme). Aucune voix de personne réelle n'est imitée. Texte de la licence : https://www.apache.org/licenses/LICENSE-2.0
+Voix de la version 2.2.1 : la voix de tous les personnages vient d'un enregistrement d'Isaac Yobou, fourni pour ce jeu. Les répliques ont été dites par le modèle Chatterbox Multilingual (Resemble AI, licence MIT, Copyright (c) 2025 Resemble AI : https://github.com/resemble-ai/chatterbox), à partir de cet enregistrement, dont le timbre a été changé pour chaque personnage avec Praat (Paul Boersma et David Weenink). L'enregistrement a été nettoyé avec DeepFilterNet (Hendrik Schröter, licences MIT et Apache 2.0). Les voix portent une marque inaudible qui les signale comme voix de synthèse. Elles ne doivent pas être réutilisées hors du jeu sans l'accord d'Isaac Yobou.
+Voix des versions précédentes, encore utilisées si les nouvelles manquent : fabriquées par synthèse avec Kokoro-82M (hexgrad, licence Apache 2.0), puis retravaillées pour le jeu (timbres mélangés, accent, rythme). Aucune voix de personne réelle n'est imitée. Texte de la licence : https://www.apache.org/licenses/LICENSE-2.0
 Musiques : compositions originales écrites pour Babi Libre. Instruments : FluidR3 GM (Frank Wen, licence MIT) et percussions Versilian Community Sample Library (Versilian Studios, CC0 1.0).
 Bruits de rue : extraits du recueil ESC-50 (Karol J. Piczak), uniquement les prises placées par leurs auteurs sur Freesound sous CC0 1.0 (domaine public). Merci à :
   avion : UncleSigmund, blaukreuz, conleec, laribum, mffm, zolopher
@@ -366,6 +367,9 @@ Bruits de rue : extraits du recueil ESC-50 (Karol J. Piczak), uniquement les pri
   vagues : Carlvus, Ryding, jareilly, monotraum, vhlam
   mouton : felix.blume, odilonmarcenaro, swiftoid
   orage : chrscrwfrd18, daveincamas, kijjaz, raoul_slayer
+Cris des animaux sauvages et de la ferme (lion, éléphant, hippopotame, vache, âne, perroquet…, version 2.2) : fabriqués par calcul pour Babi Libre, sans enregistrement extérieur.
+Carte de la Côte d’Ivoire : dessinée pour le jeu à partir des contours de Natural Earth (domaine public).
+Vraies rues et vrais bâtiments (Blanchon, Bingerville, et les autres zones tirées d’une carte réelle) : © contributeurs OpenStreetMap, sous licence Open Database License (ODbL) 1.0 (https://www.openstreetmap.org/copyright, https://opendatacommons.org/licenses/odbl/1-0/) ; données réunies par Overture Maps Foundation (https://overturemaps.org). La base de données tirée de cette carte (fichiers js/carte-*.js) reste sous la même licence ODbL.
 Les chansons ajoutées par le joueur à « Ma musique » restent sur son ordinateur et ne sont pas distribuées avec le jeu.
 
 ======================================================================
@@ -383,3 +387,103 @@ Sous licence SIL Open Font License 1.1 (texte complet plus haut) :
 
 Sous licence Apache 2.0 (texte complet plus haut, police Permanent Marker) :
 - Luckiest Guy — Astigmatic (https://fonts.google.com/specimen/Luckiest+Guy)
+
+======================================================================
+IMAGE
+
+- Courbe de couleurs « AgX » : d’après le travail de Troy Sobotka et l’adaptation de three.js (licence MIT, texte plus haut).
+- Netteté : d’après AMD FidelityFX Super Resolution 1 (FSR 1), Copyright (c) 2021 Advanced Micro Devices, Inc., licence MIT.
+
+======================================================================
+VISAGE DU PERSONNAGE PRINCIPAL
+
+Forme de base et expressions : ICT-FaceKit (https://github.com/USC-ICT/ICT-FaceKit), modifiées pour Babi Libre.
+
+MIT License
+
+Copyright (c) 2020 USC Institute for Creative Technologies
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+======================================================================
+CONVERSATIONS LIBRES (application Mac et Windows)
+
+Moteur de parole local, placé à côté du jeu dans le dossier « parole » (textes complets dans son sous-dossier « licences ») :
+- Voix : Supertonic 3 (Supertone Inc.), code sous licence MIT, modèle sous licence OpenRAIL-M avec interdictions d’usage ; timbres mélangés pour Babi Libre, aucune voix de personne réelle copiée.
+- Micro : Kroko ASR, modèle communautaire français (Banafo, https://huggingface.co/Banafo/Kroko-ASR), licence Creative Commons Attribution - Partage dans les mêmes conditions (CC BY-SA), converti pour sherpa-onnx et utilisé sans modification.
+- sherpa-onnx (k2-fsa), licence Apache 2.0 (texte plus haut) ; ONNX Runtime, Copyright (c) Microsoft Corporation, licence MIT (texte plus haut).
+Conversation en ligne facultative : @anthropic-ai/sdk, Copyright 2023 Anthropic, PBC, licence MIT (texte plus haut).
+
+======================================================================
+ABIDJAN GRANDEUR NATURE
+
+Rues, bâtiments, lagune, lieux et noms de la vraie ville :
+- © contributeurs OpenStreetMap, https://www.openstreetmap.org/copyright (Open Database License, ODbL).
+- Overture Maps Foundation, https://overturemaps.org (données tirées d’OpenStreetMap sous ODbL ; bâtiments complétés par Microsoft ML Buildings, ODbL, et Google Open Buildings, CC BY 4.0).
+- Hauteur des bâtiments : Open Buildings 2.5D Temporal, Google Research, CC BY 4.0.
+- Hauteur des arbres : carte mondiale de la canopée à 1 m, Meta et World Resources Institute, CC BY 4.0.
+- Relief : Terrain Tiles (Mapzen, registre des données ouvertes d’AWS), d’après SRTM, NASA et USGS.
+- Couleur du sol : contient des données Copernicus Sentinel-2 modifiées, Union européenne.
+
+Les données ont été simplifiées et rangées pour le jeu. Les façades, les monuments et les objets sont des reconstitutions faites pour Babi Libre : ils ressemblent aux lieux sans en être des copies exactes.
+
+Objets et matières photographiés : Poly Haven, https://polyhaven.com, CC0.
+
+======================================================================
+ANIMAUX
+
+Modèles numérisés ou sculptés par leurs auteurs, sous licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Ils ont été redressés, allégés, repeints en partie et rendus souples pour Babi Libre.
+- Vache : « Cow brown », Nyilonelycompany, https://sketchfab.com/3d-models/29f7d53eae024e4d86d0d1360d32fa5d
+- Zébu : « Boi Zebu/ bull Zebu », plinioranhel, https://sketchfab.com/3d-models/edcd0d2bd8ba4294b49cb9092c21a30e
+- Chien du quartier : « доберман dog », victory_mirosya, https://sketchfab.com/3d-models/2f9986e6ba4345fdabf71ed43c1086dd
+- Berger : « Dog rigged », Nyilonelycompany, https://sketchfab.com/3d-models/c421cc55801544d1b40d30478fb9d88f
+- Chat : « 3d modelling my cat: Fripouille », guillaume bolis, https://sketchfab.com/3d-models/0ab14bf98e754f8d90fe1bf1c84ca66c
+- Poule : « chicken », polyplant3d, https://sketchfab.com/3d-models/fef7c1969ee2420ea0e1481c3b4e6ec0
+- Coq : « Chicken- Free », animated3d.us, https://sketchfab.com/3d-models/f0acb761248b489689ef87c726d43959
+- Margouillat : « Model 59A - Sling tailed Agama », DigitalLife3D, https://sketchfab.com/3d-models/22f56f22ae564cdc8ef0242c7b08456b
+
+La chèvre, le mouton et les autres animaux ont été sculptés pour Babi Libre.
+
+======================================================================
+CODE À VISER (QR) — « qrcode-generator », Kazuhiko Arase
+https://github.com/kazuhikoarase/qrcode-generator
+
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Le mot « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.

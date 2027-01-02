@@ -1,0 +1,19 @@
+/* Babi Libre — côté application : fait tourner le moteur de parole dans deux processus séparés (la voix, l’oreille). S’il s’arrête, le jeu continue sans lui. */
+const { app, utilityProcess, ipcMain, systemPreferences } = require('electron'), fs = require('fs'), path = require('path');
+const D = app.isPackaged ? path.join(process.resourcesPath, 'parole') : process.env.BABI_PAROLE || path.join(__dirname, 'parole'), a = (...p) => fs.existsSync(path.join(D, 'modeles', ...p));
+/* un processus, une file d’attente : une demande à la fois, ce qui n’est pas commencé peut être annulé */
+const poste = (role, repos) => { let p = null, pret = false, file = [], cours = null, num = 0, echecs = 0, dodo = null; const suite = () => { if (cours || !pret || !file.length) return; cours = file.shift(); p.postMessage(cours.m); }; const tombe = () => { p = null; pret = false; clearTimeout(dodo); const c = cours; cours = null; c?.fin({}); if (file.length) { if (++echecs < 3) allume(); else { file.forEach(e => e.fin({})); file = []; } } };
+  const allume = () => { if (p || echecs >= 3) return; const q = p = utilityProcess.fork(path.join(D, 'moteur.js'), [role], { serviceName: 'Babi Libre '+role, stdio: 'ignore', env: process.platform === 'linux' ? { ...process.env, LD_LIBRARY_PATH: path.join(D, 'node_modules', 'sherpa-onnx-linux-x64') } : process.env }); q.on('message', m => { if (p !== q) return; if (m.pret) { pret = true; echecs = 0; suite(); return; } if (cours && m.n === cours.m.n) { const c = cours; cours = null; c.fin(m); suite(); } }); q.on('exit', () => { if (p === q) tombe(); }); };
+  /* au repos longtemps, le moteur rend sa mémoire */
+  const veille = () => { clearTimeout(dodo); dodo = setTimeout(() => { if (cours || file.length) return veille(); const q = p; p = null; pret = false; q?.kill(); }, repos); };
+  return { allume() { allume(); veille(); }, fais(m, d = 20000) { return new Promise(res => { if (echecs >= 3) return res({}); let fini = 0; const e = { m: { ...m, n: ++num }, fin: r => { if (!fini) { fini = 1; clearTimeout(t); res(r); } } }, t = setTimeout(() => { file = file.filter(k => k !== e); if (cours === e) { const q = p; e.fin({}); q?.kill(); } else e.fin({}); }, d); file.push(e); allume(); veille(); suite(); }); }, vide() { file.forEach(e => e.fin({})); file = []; }, coupe() { const q = p; p = null; q?.kill(); } }; };
+const voix = poste('voix', 6*60e3), oreille = poste('oreille', 3*60e3), num = (x, a, b, d) => Number.isFinite(+x) ? Math.min(b, Math.max(a, +x)) : d;
+exports.hero = 18;
+exports.pret = () => { const m = fs.existsSync(path.join(D, 'moteur.js')); return { voix: +(m && a('voix', 'voix30.bin')), oreille: +(m && a('oreille', 'encoder.onnx')), hero: exports.hero }; };
+exports.branche = permis => { const h = (n, f) => ipcMain.handle(n, (e, x) => permis(e) ? f(x) : {});
+  h('parole:etat', () => exports.pret()); h('parole:prepare', () => { if (exports.pret().voix) voix.allume(); return 1; });
+  h('parole:dire', async x => { const t = String(x?.t || '').slice(0, 400).trim(); if (!t || !exports.pret().voix) return {}; const r = await voix.fais({ t, v: Math.round(num(x.v, 0, 29, 0)), s: num(x.s, .7, 1.6, 1.1) }); return { e: r.e, f: r.f }; });
+  h('parole:coupe', () => { voix.vide(); return 1; });
+  h('parole:ecoute', async x => { if (!(x instanceof Float32Array) || x.length > 16000*20 || !exports.pret().oreille) return { t: '' }; const r = await oreille.fais({ pcm: x }, 30000); return { t: String(r.t || '').slice(0, 400) }; });
+  /* le joueur ouvre le micro : l’oreille se prépare pendant qu’il parle, et le Mac demande l’autorisation la première fois */
+  h('parole:micro', async () => { if (exports.pret().oreille) oreille.allume(); return process.platform === 'darwin' ? systemPreferences.askForMediaAccess('microphone') : true; }); app.on('will-quit', () => { voix.coupe(); oreille.coupe(); }); };

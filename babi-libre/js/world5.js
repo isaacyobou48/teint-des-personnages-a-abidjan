@@ -122,6 +122,26 @@ magasin({ id: 'mama', nom: 'Boutique Mama Africa', x: 62, z: -640, yaw: PI, w: 2
   // « Abidjan c’est la vie ! »
   g.mat(L.block, [.66, .65, .63]); g.box(14.6, 0, -.4, 19.2, 6.6, .2, { ab: .7 }); mg.q('cestlavie', 16.9, 3.55, .24, 3.3, 5.6, { e: .9 }); box(14.6, -.4, 19.2, .2, 6); B.jardiniere(14.8, .4, 19, 1.8, .4); B.palme(-16.6, 2.4, .95); });
 
+/* ---------- Blanchon, prêt-à-porter, Marcory ---------- */
+magasin({ id: 'blanchon', nom: 'Blanchon', x: 236.7, z: -78, yaw: -PI/2, w: 26, d: 13, h: 10, porte: 0, avant: 4.2 }, (B, g) => { const { mg, vi, box } = B, NO = [.050, .048, .052], no = (...a) => { g.mat(L.flat, NO, { r: .34, m: .2 }); g.box(...a); }, or = (...a) => { g.mat(L.flat, [.80, .58, .28], { r: .24, m: .7 }); g.box(...a); };
+  B.murs([.46, .40, .36]); B.sol(-13.4, 0, 13.4, 1.6, L.walk, null, .012);
+  // étage : pierre brune, trois grandes fenêtres et leurs volets
+  g.mat(L.block, [.50, .43, .38]); g.quad([-13, 5.3, .02], [13, 5.3, .02], [13, 10, .02], [-13, 10, .02]); g.mat(L.block, [.62, .55, .48]); g.box(-13.3, 9.8, -.4, 13.3, 10.4, .5); g.box(-13.1, 5.3, 0, 13.1, 5.5, .22);
+  for (const a of [-9.6, -3.2, 3.2, 9.6]) { g.mat(L.block, [.66, .59, .52]); g.box(a-1.45, 6.0, 0, a+1.45, 9.3, .10, { f: 'xXyYZ' }); g.mat(L.flat, a === 3.2 || a === -9.6 ? [.24, .155, .075] : [.055, .07, .085], { b: a === 3.2 || a === -9.6 ? .95 : 0, r: .1, m: .3 }); g.box(a-1.2, 6.2, .06, a+1.2, 9.05, .13, { f: 'Z' }); no(a-.05, 6.2, .12, a+.05, 9.05, .19); no(a-1.2, 8.1, .12, a+1.2, 8.18, .19); no(a-1.4, 6.0, .1, a+1.4, 6.08, .5); g.mat(L.flat, NO, { r: .4 }); for (let i = 0; i <= 9; i++) g.tube([a-1.35+i*.3, 6.05, .46], [a-1.35+i*.3, 6.95, .46], .016, 4); g.tube([a-1.38, 6.95, .46], [a+1.38, 6.95, .46], .026, 5); }
+  // bandeau noir et enseigne blanche
+  no(-13.2, 3.95, 0, 13.2, 5.35, .85); or(-13.25, 3.88, 0, 13.25, 3.96, .92); or(-13.25, 5.34, 0, 13.25, 5.40, .92); mg.q('blanchon', 0, 4.66, 1.0, 7.4, 0, { e: 1.35, ep: 2, tr: [.25, .24, .23] });
+  g.mat(L.flat, [1, .82, .52], { b: .95 }); for (let a = -11.6; a <= 11.7; a += 2.32) { g.push(a, 3.87, .55, 0, 1, PI); g.cyl(0, 0, 0, .10, .10, .02, 10); g.pop(); }
+  // enseigne en drapeau, lisible depuis le trottoir
+  no(-12.96, 4.05, .85, -12.84, 5.15, 3.5); { const m0 = mg.m; mg.m = m0.clone().multiply(new T.Matrix4().compose(new T.Vector3(-12.9, 0, 2.2), new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), PI/2), new T.Vector3(1, 1, 1))); mg.q('blanchon', 0, 4.6, .075, 2.4, 0, { e: 1.35 }); mg.q('blanchon', 0, 4.6, -.075, 2.4, 0, { e: 1.35, yaw: PI }); mg.m = m0; }
+  // piliers, vitrines, porte
+  for (const a of [-12.9, -2.6, 2.6, 12.9]) { no(a-.42, 0, -.1, a+.42, 3.9, .42); or(a-.45, 0, .40, a-.39, 3.9, .46); or(a+.39, 0, .40, a+.45, 3.9, .46); box(a-.42, 0, a+.42, .42, 4); }
+  for (const [a0, a1, n] of [[-12.5, -3.0, 1], [-2.2, 2.2, 1], [3.0, 12.5, 1]]) B.hall(a0, a1, 3.9, 2.5, [a0 === -2.2 ? 'vblancp' : 'vblanc'], n, { al: NO, pas: 4.8, im: 3.3, e: 1.42 }); B.portes(0, 2.5, 3);
+  // mannequins et portants dans les vitrines
+  const M = [['aicha', [.95, .94, .92], [.14, .19, .32], 0], ['fete', [.60, .12, .14], [1, 1, 1], 1.4], ['ftee', [.07, .07, .08], [.70, .60, .46], .7], ['robe', [1, 1, 1], [1, 1, 1], 2.2, 3], ['isaac', [.075, .075, .08], [.12, .13, .18], 0, 0, 1], ['cuir', [.10, .09, .09], [.14, .18, .28], .8, 0, 1], ['chemise', [.92, .90, .85], [.60, .50, .36], 1.6, 0, 1], ['fete', [.10, .22, .20], [1, 1, 1], .3]];
+  for (const [i, a] of [-11.4, -9.5, -7.4, -4.4, 4.4, 6.6, 8.7, 11.3].entries()) { const [b, top, bot, mt, wax = 0, h] = M[i], q = B.P(a, -.95-(i%2)*.35); g.mat(L.flat, [.88, .86, .82], { r: .3 }); g.cyl(a, .02, -.95-(i%2)*.35, .42, .40, .10, 18); W.spots.push({ x: q[0], z: q[1], y: KH+.12, yaw: B.yaw+[.3, -.2, .15, -.35, .25, -.1, .2, -.4][i], clip: 'idle', T: [h ? 'kevin' : 'lady'], manq: b, mt, wax, tint: { top, bot, shoe: [.2, .19, .18], skin: [1, 1, 1] } }); }
+  for (const a of [-5.9, 5.5, 10]) { g.mat(L.flat, [.80, .58, .28], { r: .24, m: .7 }); g.tube([a-.8, 0, -1.9], [a-.8, 1.7, -1.9], .02, 6); g.tube([a+.8, 0, -1.9], [a+.8, 1.7, -1.9], .02, 6); g.tube([a-.8, 1.7, -1.9], [a+.8, 1.7, -1.9], .018, 6); for (let i = 0; i < 8; i++) g.sign('cl'+[0, 7, 11, 2, 5, 1, 0, 11][(i+(a > 6 ? 3 : 0))%8], a-.65+i*.18, 1.28, -1.9, .74, .83, { yaw: PI/2-.25, ao: .95 }); }
+  for (const a of [-13.9, 13.9]) { bac(g, a, .8, 1.2, [.10, .10, .105]); B.cyl(a, .8, .42, 1); } g.mat(L.fabric, [.10, .10, .105], { s: 3 }); g.box(-1.5, .02, .2, 1.5, .035, 1.5, { f: 'Y' }); });
+
 /* mise en place des enseignes et des vitres, après la ville */
 const pose0 = W.pose; W.pose = scene => { pose0(scene); for (const [m, v] of POSE) for (const o of [m.mesh(), v.mesh()]) if (o) { o.matrixAutoUpdate = false; scene.add(o); (W.vitrines = W.vitrines || []).push(o); } };
 })();
