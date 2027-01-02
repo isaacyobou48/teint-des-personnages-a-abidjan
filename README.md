@@ -1,7 +1,7 @@
 # teint-des-personnages-a-abidjan
 
 **BABI LIBRE — Abidjan, c’est notre terrain !**
-Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac et PC. Conçu par **Isaac Yobou**. Version 2.4.0.
+Un jeu d’action 3D en monde ouvert, à Abidjan, pour Mac, PC et téléphone. Conçu par **Isaac Yobou**. Version 2.5.0.
 
 Isaac revient à Abidjan : 7 chapitres, 27 missions d’histoire, 350 missions en ville, 3 fins au choix, 13 communes, taxis et gbakas, commerces, rencontres de rue, voix et musique. Le nom du héros se change librement.
 
@@ -24,6 +24,13 @@ Nouveau dans la version 2.4 :
 - **Quatorze monuments** modelés d’après les images d’Isaac Yobou (cathédrale, Pyramide, Hôtel Ivoire, Tour F, Cap Sud, stades, ponts, aéroport…).
 - **Animaux** tirés de scans et de sculptures libres ; on peut les caresser, les nourrir et adopter un chien ou un chat. Objets qu’on pousse, porte, lance et range.
 - Peau accordée du visage aux mains, pièces éclairées derrière les vitres, lampadaires qui éclairent vraiment, pelouses, reprise automatique si la carte graphique décroche.
+
+Nouveau dans la version 2.5 :
+
+- **Jouer sur téléphone** : commandes à l’écran (manche, caméra au doigt, boutons qui changent selon la situation : à pied, arme en main, au volant, en taxi, appareil photo, tirs au but, concert, conversation), image et mémoire réglées pour téléphone.
+- **Application Android** (`babi-libre-android/`) : tout le jeu dans un fichier `.apk`, sans connexion.
+- **« Jouer sur téléphone »** dans le menu du Mac et du PC : l’ordinateur prête le jeu à un iPhone ou à un Android du même Wi-Fi ; on vise un code avec l’appareil photo. L’adresse contient un code secret tiré au hasard, et le partage ne s’allume que sur demande.
+
 - Ce qui est terminé et ce qui manque encore est dit dans `ETAT-DU-JEU.md`.
 
 Le jeu marche sans Internet et avec Internet. Deux choses seulement demandent une connexion : les conversations en ligne (facultatives) et la station « Mes clips », qui affiche le lecteur officiel YouTube avec les liens du joueur ; hors connexion, la radio du jeu prend le relais. Les chansons ajoutées par le joueur (mp3 ou mp4) restent sur son ordinateur.
@@ -35,6 +42,7 @@ Le jeu marche sans Internet et avec Internet. Deux choses seulement demandent un
 | `babi-libre/` | le jeu : `index.html`, `js/`, `css/`, `img/`, `assets/` (décor, personnages, 1 754 voix, musiques) |
 | `babi-libre/assets/sons/moi/` | absent du dépôt : l’enregistrement d’Isaac Yobou et les voix des personnages qui en sont tirées ; sans ce dossier, le jeu prend les voix de `assets/sons/v/` |
 | `babi-libre-app/` | l’application Mac et Windows (Electron) et `construire.sh`, qui fabrique les installeurs |
+| `babi-libre-android/` | l’application Android et `construire.sh`, qui fabrique le fichier `.apk` (la clé de signature n’est pas dans le dépôt) |
 | `scenario-babi-libre.md` | le scénario complet (dévoile les fins) |
 | `outils/tests/` | le programme qui joue les missions et contrôle le jeu |
 | `outils/voix/` | les scripts qui fabriquent les voix, les ambiances et la musique |
@@ -42,7 +50,7 @@ Le jeu marche sans Internet et avec Internet. Deux choses seulement demandent un
 | `outils/installeurs/` | les contrôles des installeurs Mac et Windows |
 | `outils/fabrication/` | les scripts qui ont servi pour les textures, les modèles et les animations, gardés pour mémoire |
 
-Les installeurs (`.dmg`, `.exe`) ne sont pas dans le dépôt : ils se refabriquent avec `construire.sh`, et GitHub refuse les fichiers de plus de 100 Mo.
+Les installeurs (`.dmg`, `.exe`, `.apk`) ne sont pas dans le dépôt : ils se refabriquent avec `construire.sh`, et GitHub refuse les fichiers de plus de 100 Mo.
 
 ## Les conversations libres
 
@@ -97,6 +105,21 @@ OUTILS=… ZIPS=… TMP=… babi-libre-app/construire.sh mac-arm64    # ou mac-x
 - `TMP` : dossier de travail. Pour Windows, il faut aussi NSIS et 7-Zip.
 
 Les applications ne sont pas enregistrées auprès d’Apple : au premier lancement, macOS demande une confirmation dans Réglages Système > Confidentialité et sécurité.
+
+### Android
+
+```
+JEU=…/app/jeu ANDROID=… BASE=… CLE=… MDP=… SORTIE=… TMP=… babi-libre-android/construire.sh
+```
+
+Il faut `javac` et les paquets Ubuntu `aapt`, `dalvik-exchange`, `zipalign`, `apksigner` et `libandroid-23-java`, ainsi que les classes d’Android 14 (`org.robolectric:android-all`, Maven Central). Garder la même clé d’une version à l’autre : sans elle, Android refuse la mise à jour et il faut désinstaller, ce qui efface la partie.
+
+### Tester sur un téléphone simulé
+
+```
+cd outils/tests/telephone && node tel.cjs pied.cjs 844x390@2
+ANDROID=…/app/jeu node tel.cjs application-android.cjs 844x390@2    # mêmes règles que dans l’application Android
+```
 
 ## Outils et dossier de travail
 

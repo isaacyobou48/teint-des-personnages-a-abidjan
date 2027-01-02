@@ -1,8 +1,8 @@
-# BABI LIBRE 2.4 : ce qui marche, ce qui reste à faire
+# BABI LIBRE 2.5 : ce qui marche, ce qui reste à faire
 
 ## Ce qui marche dans le jeu
 
-| Partie | Dans la version 2.4 |
+| Partie | Dans la version 2.5 |
 |---|---|
 | Histoire | 7 chapitres, 27 missions, 3 fins, plus 4 missions dans le pays et « Direction Plateau » |
 | Abidjan grandeur nature | la vraie carte à l'échelle 1 : rues, maisons, lagune, relief et distances réelles d'après OpenStreetMap, sur les 13 communes et Grand-Bassam ; on y entre par le menu Jouer, la carte ou une mission « Abidjan » |
@@ -17,6 +17,9 @@
 | Habitants | identité, humeur, relations, réputation par quartier, réactions aux chocs, chutes, entraide, marchés ; pagnes et tenues refaits |
 | Météo | pluie, orage, harmattan, brouillard, jour et nuit |
 | Caméra | première et troisième personne, à pied et en véhicule |
+| Téléphone | commandes à l'écran : manche, caméra au doigt, boutons selon la situation (à pied, arme, volant, taxi, objets portés, appareil photo, tirs au but, concert, conversation, dialogues), carte qu'on agrandit à deux doigts ; taille des boutons réglable ; vibrations ; image et mémoire réduites pour téléphone |
+| Android | application complète en un fichier (Android 8 ou plus récent), sans connexion ; la voix française du téléphone lit les conversations ; le bouton retour ouvre la pause ; si la mémoire manque, le jeu se rouvre avec des images plus légères |
+| iPhone et Android par Wi-Fi | bouton « Jouer sur téléphone » dans le menu du Mac et du PC : l'ordinateur prête le jeu au téléphone, la partie du téléphone est rangée sur l'ordinateur |
 | Machines | réglages Légère, Moyenne, Haute, Automatique ; « Légère » choisi d'office sur puce graphique Intel intégrée ; dans ce réglage la netteté s'adapte à la machine ; le jeu prend 1,3 Go au lieu de 3,5 à l'écran titre, 1,9 Go au lieu de 3,2 dans la vraie ville (mesuré sur Linux) ; si la carte graphique décroche, la partie est sauvegardée et le jeu se relance au même endroit |
 
 ## Ce qui n'existe pas encore
@@ -34,6 +37,9 @@
 
 ## Limites connues
 
+- La version téléphone n'a jamais tourné sur un vrai téléphone : elle a été jouée sur un téléphone simulé (écran, doigts, mémoire), et l'application Android a été lancée avec les vraies classes d'Android 14 mais sans son écran. La fluidité, la chaleur et la batterie restent à mesurer. Un téléphone récent avec 6 Go de mémoire ou plus est conseillé.
+- Sur téléphone, on écrit aux habitants ou on choisit une réponse : le micro n'est pas disponible.
+- Il n'y a pas d'application pour iPhone : Apple demande un compte développeur payant. L'iPhone passe par l'ordinateur et le Wi-Fi ; il faut iOS 18.4 ou plus récent pour avoir tous les sons. Sans l'ordinateur allumé, le jeu ne s'ouvre pas sur iPhone.
 - Le jeu n'a jamais été essayé sur un vrai Mac ni sur un vrai PC Windows : les contrôles se font sur Linux, avec l'image calculée par le processeur. La fluidité sur un MacBook Pro 2017 reste à mesurer.
 - L'image n'atteint pas le niveau d'un jeu à gros budget. Le moteur (three.js) a été gardé parce qu'Unreal Engine 5 ne tourne pas correctement sur un MacBook Pro 2017 Intel.
 - De très près, certains personnages secondaires gardent un léger raccord au cou ou des cheveux trop lisses.
@@ -46,5 +52,6 @@
 - Un essai sur le MacBook Pro 2017, avec une photo de l'écran si quelque chose cloche.
 - D'autres enregistrements avec l'accord de chaque personne, pour des voix ivoiriennes différentes, femmes comprises.
 - Des personnages 3D professionnels sous licence (visages scannés), si un budget existe.
-- Un compte développeur Apple (99 dollars par an) pour supprimer l'avertissement du Mac.
+- Un essai sur un vrai téléphone, avec sa marque et son modèle.
+- Un compte développeur Apple (99 dollars par an) pour supprimer l'avertissement du Mac et faire une vraie application iPhone.
 - L'accord écrit des artistes ou des maisons de disques pour mettre de vraies chansons dans le jeu.

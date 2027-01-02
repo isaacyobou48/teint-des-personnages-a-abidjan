@@ -1,9 +1,11 @@
 /* Babi Libre — application Mac et Windows : une fenêtre qui affiche le jeu, sans connexion internet, sauf si le joueur choisit la station « Mes clips » (lecteur YouTube) ou met sa clé pour les conversations en ligne (ia.js) */
 const { app, BrowserWindow, Menu, protocol, session, ipcMain, screen, shell } = require('electron');
-const fs = require('fs'), path = require('path'), parole = require('./parole'), ia = require('./ia');
+const fs = require('fs'), path = require('path'), parole = require('./parole'), ia = require('./ia'), telephone = require('./telephone');
 const JEU = path.join(__dirname, 'jeu'), ORIGINE = 'babi://jeu', MAC = process.platform === 'darwin';
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:; frame-src https://www.youtube-nocookie.com";
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', webmanifest: 'application/manifest+json', webp: 'image/webp', svg: 'image/svg+xml', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8', woff2: 'font/woff2' };
+const CSP = "default-src 'none'; script-src 'self'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; media-src blob: data:; manifest-src 'self'; frame-src https://www.youtube-nocookie.com";
+/* page prêtée à un téléphone par le Wi-Fi : mêmes règles, plus l’envoi de sa partie, au même endroit */
+const CSP_TEL = CSP;
 /* seuls serveurs joignables, et seulement depuis le cadre du lecteur : la page du jeu, elle, n’a aucun droit de connexion (CSP) */
 const YT = /(^|\.)(youtube-nocookie\.com|youtube\.com|ytimg\.com|googlevideo\.com|ggpht\.com|gstatic\.com|googleapis\.com|google\.com|doubleclick\.net)$/, hote = u => { try { return new URL(u); } catch { return { protocol: '', hostname: '' }; } }, permis = u => { const h = hote(u); return h.protocol === 'https:' && YT.test(h.hostname); };
 
@@ -57,7 +59,7 @@ else {
     /* le micro ne s’ouvre que pour la page du jeu, et seulement le son */
     const jeu = u => String(u || '').startsWith(ORIGINE), son = d => d.mediaTypes ? d.mediaTypes.length > 0 && d.mediaTypes.every(t => t === 'audio') : d.mediaType === 'audio';
     session.defaultSession.setPermissionRequestHandler((_, p, cb, d) => cb(ok.has(p) || p === 'media' && jeu(d.requestingUrl) && son(d))); session.defaultSession.setPermissionCheckHandler((_, p, o, d) => ok.has(p) || p === 'media' && jeu(o) && son(d));
-    const permis = e => jeu(e.senderFrame?.url); parole.branche(permis); ia.branche(permis);
+    const permis = e => jeu(e.senderFrame?.url); parole.branche(permis); ia.branche(permis); telephone.branche(permis, { JEU, TYPES, CSP: CSP_TEL });
     Menu.setApplicationMenu(MAC ? Menu.buildFromTemplate([
       { label: 'Babi Libre', submenu: [{ role: 'about', label: 'À propos de Babi Libre' }, { type: 'separator' }, { role: 'hide', label: 'Masquer Babi Libre' }, { type: 'separator' }, { role: 'quit', label: 'Quitter Babi Libre' }] },
       { label: 'Présentation', submenu: [{ label: 'Plein écran', accelerator: 'Ctrl+Command+F', click: basculer }, { role: 'minimize', label: 'Placer dans le Dock' }] },

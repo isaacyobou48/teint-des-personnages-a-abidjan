@@ -1,0 +1,1 @@
+{ "name": "Babi Libre", "short_name": "Babi Libre", "lang": "fr", "start_url": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#120a22", "theme_color": "#120a22", "icons": [{ "src": "img/icone-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }] }

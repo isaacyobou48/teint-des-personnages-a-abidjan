@@ -62,3 +62,8 @@ body.tac .pied button{min-height:3.8rem;padding-inline:1.8rem}
 .gvb .b span{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem}
 @media (max-height:540px){.jnl .bo{top:9.6rem;max-height:calc(100% - 10.6rem)}.jnl .ent{top:3.4rem;left:16rem}.jnl .logo{width:11rem}.jnl li{padding:.8rem 1.6rem .8rem 1.2rem;font-size:1.7rem;gap:1.2rem}.jnl li .ik{width:2rem;height:2rem}.jnl h2{font-size:2.2rem;margin-bottom:.7rem}.jnl ol{min-height:9rem}}
 body.tac #hud.jeu1>#tenir{top:auto;bottom:calc(var(--sb) + 1.4rem)}
+/* téléphone du taxi sur un petit écran : presque toute la hauteur, plus large, moins de cadre */
+@media (max-height:540px){body.tac #course{width:min(48rem,56vw);height:calc(100vh - 1.4rem);bottom:.7rem;right:calc(1rem + env(safe-area-inset-right))}body.tac #course .cop{padding:.5rem;border-radius:2rem}body.tac #course .qt{padding:.7rem 1.2rem}body.tac #course .qt button{padding:.2rem 1.4rem .5rem}body.tac #course main{gap:.7rem;padding:.8rem 1rem 1rem}body.tac #course .rac button{padding:.85rem 1.3rem}body.tac #course .li{padding:.95rem 1.1rem}body.tac #course footer{padding:.8rem 1.2rem .9rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}body.tac #course footer .bt{width:auto;flex:1;padding:1rem 1.6rem}body.telc.tac #tac .haut{visibility:hidden}}
+/* appareil photo : nos boutons passent devant le viseur et remplacent son déclencheur dessiné */
+#tac[data-ctx="photo"]{z-index:31}body.tac #viseur .bt{display:none}#tac[data-ctx="photo"] .haut{visibility:hidden}
+body.tac #ouv small{display:none}
